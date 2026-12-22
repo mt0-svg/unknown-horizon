@@ -89,6 +89,30 @@ theorem treeBound_iff (x₀ : E) {C : ℝ} : TreeBound (bodyGain B K x₀) (half
     exact h2
   rw [h1]
 
+/-- The trees give the same inequality with `sup_K` as with `- inf_K`: change the sign of every step. -/
+theorem infBound_iff_supBound (hne : K.Nonempty) (hb : BoundedOn B K) {C : ℝ} :
+    (∀ t : FairTree G, t.mean (halfRange B K) (fun S _ => -infOn B K S) 0 0
+      ≤ C * t.mean (halfRange B K) (fun _ V => √V) 0 0) ↔
+    ∀ t : FairTree G, t.mean (halfRange B K) (fun S _ => supOn B K S) 0 0
+      ≤ C * t.mean (halfRange B K) (fun _ V => √V) 0 0 := by
+  have hN : ∀ y : G, halfRange B K ((-1 : ℝ) • y) = |(-1 : ℝ)| * halfRange B K y := fun y => by
+    rw [neg_one_smul, halfRange_neg hne hb, abs_neg, abs_one, one_mul]
+  have e : ∀ (t : FairTree G) (φ : G → ℝ → ℝ),
+      (t.scale (-1)).mean (halfRange B K) φ 0 0 = t.mean (halfRange B K) (fun Z τ => φ (-Z) τ) 0 0 := fun t φ => by
+    have h := t.mean_scale hN φ 0 0
+    simpa only [smul_zero, mul_zero, neg_one_smul, neg_one_sq, one_mul, neg_zero] using h
+  have hs : ∀ S : G, supOn B K (-S) = -infOn B K S := fun S => by
+    have h := infOn_neg hne hb (-S)
+    rw [neg_neg] at h
+    rw [h, neg_neg]
+  constructor
+  · intro h t
+    have h1 := h (t.scale (-1))
+    simpa only [e, infOn_neg hne hb, neg_neg] using h1
+  · intro h t
+    have h1 := h (t.scale (-1))
+    simpa only [e, hs] using h1
+
 /-- A constant that bounds the trees is achieved. -/
 theorem bodyAchieves_of_treeBound (hc : Convex ℝ K) (hb : BoundedOn B K) {x₀ : E} (hx₀ : x₀ ∈ K) {C : ℝ} (hC : 0 ≤ C)
     (hT : TreeBound (bodyGain B K x₀) (halfRange B K) C) : BodyAchieves B K C := by
@@ -104,6 +128,27 @@ theorem treeBound_of_price_lt (hb : BoundedOn B K) {x₀ : E} (hx₀ : x₀ ∈ 
   have hC : 0 ≤ C := hC'.nonneg.trans h1.le
   exact ⟨hC, treeBound_of_achieves hb hx₀ hC' h1 hC⟩
 
+/-- A finite price bounds the trees. -/
+theorem treeBound_of_price_eq (hb : BoundedOn B K) {x₀ : E} (hx₀ : x₀ ∈ K) {C : ℝ}
+    (hC : bodyPrice B K = (C : EReal)) : 0 ≤ C ∧ TreeBound (bodyGain B K x₀) (halfRange B K) C := by
+  have hC0 : 0 ≤ C := by
+    have := bodyPrice_nonneg (B := B) (K := K)
+    rw [hC] at this
+    exact EReal.coe_nonneg.1 this
+  refine ⟨hC0, fun t => le_of_forall_pos_le_add fun ε hε => ?_⟩
+  set d := t.mean (halfRange B K) (fun _ V => √V) 0 0 with hd
+  have hd0 : 0 ≤ d := by
+    have := t.mean_mono (N := halfRange B K) (φ := fun _ _ => 0) (ψ := fun _ V => √V) (V := 0)
+      (fun _ τ _ => sqrt_nonneg τ) 0
+    rwa [t.mean_const] at this
+  have h1 := (treeBound_of_price_lt hb hx₀ (C := C + ε / (d + 1))
+    (by rw [hC]; exact EReal.coe_lt_coe_iff.2 (lt_add_of_pos_right C (by positivity)))).2 t
+  rw [← hd, add_mul] at h1
+  have h2 : ε / (d + 1) * d ≤ ε := by
+    rw [div_mul_eq_mul_div, div_le_iff₀ (by linarith)]
+    linarith
+  linarith
+
 /-- **The price of a convex body is the best constant of the trees.** -/
 theorem bodyPrice_eq_martingaleConst (hc : Convex ℝ K) (hne : K.Nonempty) (hb : BoundedOn B K) :
     bodyPrice B K = martingaleConst (fun S => -infOn B K S) (halfRange B K) := by
@@ -113,6 +158,22 @@ theorem bodyPrice_eq_martingaleConst (hc : Convex ℝ K) (hne : K.Nonempty) (hb 
   · obtain ⟨h1, h2⟩ := treeBound_of_price_lt hb hx₀ hC
     exact iInf₂_le C ⟨h1, (treeBound_iff x₀).1 h2⟩
 
+/-- **The price of a convex body is the best constant of the trees**, with `sup_K` in place of `- inf_K`. -/
+theorem bodyPrice_eq_martingaleConst_sup (hc : Convex ℝ K) (hne : K.Nonempty) (hb : BoundedOn B K) :
+    bodyPrice B K = martingaleConst (supOn B K) (halfRange B K) := by
+  rw [bodyPrice_eq_martingaleConst hc hne hb]
+  unfold martingaleConst
+  exact iInf_congr fun C => iInf_congr_Prop (and_congr_right' (infBound_iff_supBound hne hb)) fun _ => rfl
+
+/-- **A finite price satisfies the martingale inequality**, for `K` convex or not. For `K` convex this says that the infimum
+that defines `martingaleConst` is attained. -/
+theorem bodyPrice_bounds (hne : K.Nonempty) (hb : BoundedOn B K) {C : ℝ} (hC : bodyPrice B K = (C : EReal)) :
+    0 ≤ C ∧ ∀ t : FairTree G, t.mean (halfRange B K) (fun S _ => supOn B K S) 0 0
+      ≤ C * t.mean (halfRange B K) (fun _ V => √V) 0 0 := by
+  obtain ⟨x₀, hx₀⟩ := hne
+  obtain ⟨h1, h2⟩ := treeBound_of_price_eq hb hx₀ hC
+  exact ⟨h1, (infBound_iff_supBound ⟨x₀, hx₀⟩ hb).1 ((treeBound_iff x₀).1 h2)⟩
+
 /-- **A finite price is reached by one learner**, adaptive to `V_T`. -/
 theorem bodyPrice_attained (hc : Convex ℝ K) (hne : K.Nonempty) (hb : BoundedOn B K) {C : ℝ}
     (hC : bodyPrice B K = (C : EReal)) :
@@ -121,24 +182,7 @@ theorem bodyPrice_attained (hc : Convex ℝ K) (hne : K.Nonempty) (hb : BoundedO
         bodyRegret B K x g T ≤ C * √(1 + bodyEnergy B K g T)
           + (4 * C + 28) * (1 + bodyEnergy B K g T) ^ (1 / 4 : ℝ) := by
   obtain ⟨x₀, hx₀⟩ := hne
-  have hC0 : 0 ≤ C := by
-    have := bodyPrice_nonneg (B := B) (K := K)
-    rw [hC] at this
-    exact EReal.coe_nonneg.1 this
-  have hT : TreeBound (bodyGain B K x₀) (halfRange B K) C := fun t => by
-    refine le_of_forall_pos_le_add fun ε hε => ?_
-    set d := t.mean (halfRange B K) (fun _ V => √V) 0 0 with hd
-    have hd0 : 0 ≤ d := by
-      have := t.mean_mono (N := halfRange B K) (φ := fun _ _ => 0) (ψ := fun _ V => √V) (V := 0)
-        (fun _ τ _ => sqrt_nonneg τ) 0
-      rwa [t.mean_const] at this
-    have h1 := (treeBound_of_price_lt hb hx₀ (C := C + ε / (d + 1))
-      (by rw [hC]; exact EReal.coe_lt_coe_iff.2 (lt_add_of_pos_right C (by positivity)))).2 t
-    rw [← hd, add_mul] at h1
-    have h2 : ε / (d + 1) * d ≤ ε := by
-      rw [div_mul_eq_mul_div, div_le_iff₀ (by linarith)]
-      linarith
-    linarith
+  obtain ⟨hC0, hT⟩ := treeBound_of_price_eq hb hx₀ hC
   exact body_anytime hc hx₀ hb hC0 hT
 
 theorem not_treeBound_of_lt (hc : Convex ℝ K) (hb : BoundedOn B K) {x₀ : E} (hx₀ : x₀ ∈ K) (C : ℝ) (hC : 0 ≤ C)

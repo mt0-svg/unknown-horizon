@@ -21,7 +21,8 @@
     "UnknownHorizon.defect_le_limsup",
     "UnknownHorizon.defect_le_limsup_randomized",
     "UnknownHorizon.smooth_upper",
-    "UnknownHorizon.smooth_achieves"
+    "UnknownHorizon.smooth_achieves",
+    "UnknownHorizon.price_le_smooth"
   ],
   "permitted_axioms": [
     "propext",

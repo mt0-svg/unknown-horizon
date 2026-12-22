@@ -1,0 +1,231 @@
+\section{Experts, from above: potentials}\label{sec:potentials}
+
+This section proves Theorem~\ref{thm:potential}, the inequality $C_k<\frac{\beta_k}2$ for $k\ge3$ of Theorem~\ref{thm:experts}, and Theorem~\ref{thm:polynomials}, by which polynomials prove every rational bound above the price. The costs are in $[0,1]^k$, and $S\in\R^k$ now stands for the vector of the total costs of the experts. The notation $\Psi'(y)[u]$, $\Psi''(y)[u,v]$, $\bar y$ and $\ind_J$ is that of Section~\ref{sec:introexperts}. As for the functions of one variable in \eqref{eq:circ}, $\Psi^\circ(y)=\Psi'(y)[y]-\Psi(y)$, and the derivative of $\sqrt W\,\Psi(z/\sqrt W)$ in $W$ is $-\Psi^\circ(z/\sqrt W)/(2\sqrt W)$.
+
+\subsection{One step}\label{sec:onestep}
+
+In the proofs of Sections~\ref{sec:potproof} and~\ref{sec:strict} the point where the potential is evaluated moves by a vector $u$ in each round, while the clock advances by $1$. The next lemma bounds what the potential gains.
+
+\begin{lemma}\label{lem:onestep}\leanmap{HorizonPrices.step_potential, HorizonPrices.taylor_le}{HorizonPrices/Upper/Step.lean}
+Let $\Psi$ be of class $C^2$ on $\R^k$, let $y,u\in\R^k$ and $W\ge1$, and for $0\le s\le1$ let
+\begin{equation}\label{eq:path}
+y_s=\frac{\sqrt W\,y+s\,u}{\sqrt{W+s^2}} .
+\end{equation}
+Let $c_1$ be a number such that, for $0\le s\le1$, $\Psi''(y_s)[u,u]\le\Psi^\circ(y_s)$ and $\abs{\Psi^\circ(y_s)}$, $\abs{\Psi''(y_s)[y_s,y_s]}$, $\abs{\Psi''(y_s)[y_s,u]}\le c_1$. Then
+\[
+\sqrt{W+1}\;\Psi(y_1)\le\sqrt W\,\Psi(y)+\Psi'(y)[u]+\frac{2c_1}W .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\rho=\sqrt{W+s^2}$ and $\psi(s)=\rho\,\Psi(y_s)$. As $\frac{d\rho}{ds}=\frac s\rho$ and $\frac{dy_s}{ds}=\frac u\rho-\frac s{\rho^2}y_s$,
+\begin{gather*}
+\psi'(s)=\Psi'(y_s)[u]-\frac s\rho\,\Psi^\circ(y_s),\qquad\frac d{ds}\Psi^\circ(y_s)=\Psi''(y_s)\!\left[\frac{dy_s}{ds},y_s\right],\\
+\psi''(s)=\frac{\Psi''(y_s)[u,u]-\Psi^\circ(y_s)}\rho-\frac{2s}{\rho^2}\,\Psi''(y_s)[y_s,u]+\frac{s^2}{\rho^3}\left(\Psi^\circ(y_s)+\Psi''(y_s)[y_s,y_s]\right) .
+\end{gather*}
+The first term is at most $0$, and $\frac s{\rho^2}$ and $\frac{s^2}{\rho^3}$ are at most $\frac1W$. So $\psi''\le\frac{4c_1}W$ on $[0,1]$, and $\psi(1)\le\psi(0)+\psi'(0)+\frac{2c_1}W$. This is \decl{HorizonPrices.step_potential} in the formalization.
+\end{proof}
+
+\subsection{Rounding the costs}\label{sec:rounding}
+
+It is enough to answer the costs in $\{0,1\}^k$, by an average over random roundings of the past. This is known for the value of the game with a known horizon \cite[Appendix~A]{GPS16}. We need it for bounds that hold at every time.
+
+\begin{lemma}\label{lem:rounding}\leanmap{HorizonPrices.exists_learner, HorizonPrices.sum_weight, HorizonPrices.sum_weight_one, HorizonPrices.avg_coord, HorizonPrices.avg_mono}{HorizonPrices/Upper/Average.lean}
+For every integer $t\ge0$ and every $S\in\R^k$ let $w_t(S)\in\R^k$ be weights, nonnegative and of sum $1$, and let $F_t(S)$, $a_t$ and $b_t$ be real numbers such that
+\begin{equation}\label{eq:round}
+\sum_{i\in J}w_t(S)_i+F_{t+1}(S+\ind_J)\le F_t(S)+a_t\quad(J\subset\{1,\dots,k\}),\qquad F_t(S)\ge-S_i-b_t\quad(i\le k).
+\end{equation}
+Then some learner has $\mathrm{Reg}_T\le F_0(0)+\sum_{t<T}a_t+b_T$ for every $T\ge0$ and every sequence of costs in $[0,1]^k$.
+\end{lemma}
+
+\begin{proof}
+Let $\ell_1,\ell_2,\dots$ be costs in $[0,1]^k$. Let $X_{t,i}$ be independent random variables with values in $\{0,1\}$ and means $\ell_{t,i}$, let $X_t=(X_{t,1},\dots,X_{t,k})$ and $Z_t=X_1+\dots+X_t$. In round $t+1$ the learner plays the weights $\E w_t(Z_t)$. This is a finite mean, which depends on $\ell_1,\dots,\ell_t$ only.
+
+The vector $X_{t+1}$ is $\ind_J$ for a random set $J$ independent of $Z_t$. So the cost of the learner in round $t+1$ is
+\[
+\sum_i\E w_t(Z_t)_i\;\ell_{t+1,i}=\E\sum_{i\in J}w_t(Z_t)_i\le\E F_t(Z_t)+a_t-\E F_{t+1}(Z_{t+1}) .
+\]
+Add over $t<T$. By the second part of \eqref{eq:round}, $\E F_T(Z_T)\ge-\sum_{t\le T}\ell_{t,i}-b_T$ for each $i$, in particular for the best expert. This is \decl{HorizonPrices.exists_learner} in the formalization.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:potential}}\label{sec:potproof}
+
+The learner of the theorem follows the potential, after it has lowered the total costs of the experts that are too far behind. For $S\in\R^k$ and $W>0$ consider
+\begin{equation}\label{eq:mincost}
+\Omega(y)=\max_i\left(\sqrt W\,y_i-S_i\right)+\sqrt W\left(\Psi(y)-\bar y\right)
+\end{equation}
+on the set of the $y$ whose \emph{spread} $\max y-\min y$ is at most $L$. Adding a multiple of $\ind$ to $y$ does not change $\Omega(y)$, so that we may ask that $\max_i(\sqrt W\,y_i-S_i)=0$: the vector $\sqrt W\,y$ is then a vector of costs, at most $S$ in each coordinate, whose spread is at most $L\sqrt W$. The minimum over these vectors keeps the weights nonnegative.
+
+\begin{proof}[Proof of Theorem~\ref{thm:potential}]
+\emph{The minimum.} A vector of spread at most $L$ is, up to a multiple of $\ind$, in the box $[0,L]^k$, and all the vectors of this box have a spread at most $L$. So $\Omega$ has a minimum over the vectors of spread at most $L$, reached at a point $y\in[0,L]^k$. We choose one for each $(S,W)$, call $F(S,W)$ the minimum, and let
+\[
+w_i=\frac1k-\partial_i\Psi(y)\qquad(i\le k).
+\]
+
+\emph{They are weights.} Suppose $y_j-y_i<L$ for every $j$. For small $\epsilon>0$ the spread of $y$ remains at most $L$ when $y_i$ is replaced by $y_i-\epsilon$, and the first term of $\Omega$ does not increase, so the second one does not decrease. Hence $w_i\ge0$. Now suppose that $y_i-y_j=L$ for some $i$ and $j$. Then $y_i$ is the largest coordinate, so $y_l-y_i\le0<L$ for every $l$ and $w_i\ge0$, against (iii). So the spread of $y$ is below $L$ and $w_i\ge0$ for every $i$. As $\Psi'(y)[\ind]=0$, the sum of the $w_i$ is $1$.
+
+\emph{Room at the edge.} The set of the $y\in[0,L]^k$ with $\partial_i\Psi(y)\le\frac1k$ for every $i$ is compact, and by (iii) the spread is below $L$ on it. So there is $\delta>0$ such that the spread of these $y$ is at most $L-\delta$. This holds for all the points where the minima are reached.
+
+\emph{One round.} Let $W\ge1$ with $\delta\sqrt W\ge1$, let $y$ be the point chosen for $(S,W)$, and let $J$ be a set of experts. The points $y_s$ of \eqref{eq:path} with $u=\ind_J$ are in $[0,L+1]^k$, and their spread is at most
+\[
+\frac{(L-\delta)\sqrt W+1}{\sqrt{W+s^2}}\le L .
+\]
+Let $c_1$ bound $\abs{\Psi^\circ(x)}$, $\abs{\Psi''(x)[x,x]}$ and $\abs{\Psi''(x)[x,\ind_J]}$ for $x\in[0,L+1]^k$ and all $J$. By (i), Lemma~\ref{lem:onestep} applies. As $\sqrt{W+1}\,y_1=\sqrt W\,y+\ind_J$, the first term of \eqref{eq:mincost} is the same at $y_1$ for $(S+\ind_J,W+1)$ as at $y$ for $(S,W)$, and
+\[
+F(S+\ind_J,W+1)\le F(S,W)+\Psi'(y)[\ind_J]-\frac{\abs J}k+\frac{2c_1}W=F(S,W)-\sum_{i\in J}w_i+\frac{2c_1}W .
+\]
+
+\emph{The sum.} By (ii), $\Omega(y)\ge\sqrt W\,y_i-S_i+\sqrt W(-y_i-P)$ for every $i$, so $F(S,W)\ge-S_i-P\sqrt W$. Let $W_0=2+\delta^{-2}$. Lemma~\ref{lem:rounding} applies to $F_t(S)=F(S,W_0+t)$, with the weights above, $a_t=\frac{2c_1}{W_0+t}$ and $b_t=P\sqrt{W_0+t}$. Moreover $F_0(0)\le\sqrt{W_0}\,\Psi(0)$, and
+\[
+\sum_{t<T}\frac1{W_0+t}\le\sum_{t<T}\frac1{t+2}\le\log(1+T),\qquad P\sqrt{W_0+T}\le P\sqrt T+\abs P\sqrt{W_0} .
+\]
+So the claim holds with $c_0=2c_1+\sqrt{W_0}\,(\abs{\Psi(0)}+\abs P)$. The bound on $C_k$ follows, since $\log(1+T)=o(\sqrt T)$. The two claims are \decl{HorizonPrices.experts_upper_of_potential} and \decl{HorizonPrices.expertPrice_le_of_potential} in the formalization.
+\end{proof}
+
+The numbers $\delta$ and $c_1$ come from compactness, so the theorem gives no value for $c_0$.
+
+\subsection{For \texorpdfstring{$k\ge3$}{k >= 3} the bound \texorpdfstring{$\beta_k/2$}{beta\_k/2} is not the price}\label{sec:strict}
+
+Let $k\ge2$, $\beta=\beta_k$ and $\beta'=\frac\beta{k-1}$, so that $m(\beta)+(k-1)m(\beta')=0$, and $\eta_k=I(\beta)+I(\beta')$ as in \eqref{eq:Lambda}. The bound $C_k\le\frac\beta2$ of Theorem~\ref{thm:beta} comes from the potential \eqref{eq:Theta}. At the clock $1$ it is
+\[
+\Theta(y)=\frac1{\eta_k}\sum_{i=1}^k\left(m(y_i)-I(\beta')\,y_i\right) .
+\]
+It changes when a multiple of $\ind$ is added to $y$. When the cost $\ind_J$ is revealed, the point $\sqrt W\,y$ of \eqref{eq:mincost} may move by $\ind_J$ plus any multiple of $\ind$, because the multiple $a\,\ind$ adds $a$ to the first term of $\Omega$ and, as the weights have sum $1$, $-a$ to the variation of the potential at the first order. We choose it at each point. With
+\[
+\Sigma(y)=\sum_ie^{y_i^2/2},\qquad\Sigma_J(y)=\sum_{i\in J}e^{y_i^2/2}-\sum_{i\notin J}e^{y_i^2/2},
+\]
+we take, with the costs doubled, the direction
+\begin{equation}\label{eq:uJ}
+u_J(y)=2\,\ind_J-\left(1+\frac{\Sigma_J(y)}{\Sigma(y)}\right)\ind .
+\end{equation}
+
+The bound is wasteful for $k\ge3$ because the two inequalities that it uses, one on the second derivative and one on the values of $\Theta$, are equalities at different points.
+
+\begin{lemma}\label{lem:contact}\leanmap{HorizonPrices.room_pots, HorizonPrices.pots_contact}{HorizonPrices/Upper/Beta.lean}
+Let $y\in\R^k$.
+\begin{enumerate}[label=(\alph*),nosep]
+\item For every set $J$, $\displaystyle\Theta^\circ(y)-\Theta''(y)[u_J(y),u_J(y)]=\frac{\Sigma_J(y)^2}{\eta_k\,\Sigma(y)}\ge0$.
+\item For every $i$, $\Theta(y)\ge-y_i-\beta$, with equality only at the point $y^{(i)}$ with $y^{(i)}_i=-\beta$ and $y^{(i)}_j=\beta'$ for $j\ne i$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) As $y\,I(y)-m(y)=e^{y^2/2}$ for real $y$, $\Theta^\circ=\Sigma/\eta_k$, and $\Theta''(y)[u,u]=\frac1{\eta_k}\sum_ie^{y_i^2/2}u_i^2$. The coordinates of $u_J(y)$ are $\pm1-\frac{\Sigma_J}\Sigma$, with the sign $+$ on $J$. So $\sum_ie^{y_i^2/2}u_J(y)_i^2=\Sigma-2\frac{\Sigma_J}\Sigma\,\Sigma_J+\frac{\Sigma_J^2}{\Sigma^2}\,\Sigma=\Sigma-\frac{\Sigma_J^2}\Sigma$.
+
+(b) The function $m$ is even and strictly convex, with $m'=I$ odd. So the numbers
+\[
+m(y_i)-m(\beta)+I(\beta)(y_i+\beta)\quad\text{and}\quad m(y_j)-m(\beta')-I(\beta')(y_j-\beta')\quad(j\ne i)
+\]
+are nonnegative, and they are $0$ only at $y_i=-\beta$ and at $y_j=\beta'$. By the equation of $\beta$ and $(k-1)\beta'=\beta$, their sum is $\eta_k(\Theta(y)+y_i+\beta)$. The two parts are \decl{HorizonPrices.room_pots} and \decl{HorizonPrices.pots_contact} in the formalization.
+\end{proof}
+
+At $y^{(i)}$ one expert leads and the $k-1$ others are level. We show that the exponential weight of the leader exceeds the sum of the others, so that $\Sigma_J(y^{(i)})\ne0$ for every $J$.
+
+\begin{lemma}\label{lem:leader}\leanmap{HorizonPrices.leader_lt, HorizonPrices.m_le_ratio, HorizonPrices.lt_exp_half}{HorizonPrices/Upper/Leader.lean}
+Let $n>1$ and $r>0$ be real numbers with $m(nr)+n\,m(r)=0$. Then $e^{n^2r^2/2}>n\,e^{r^2/2}$.
+\end{lemma}
+
+\begin{proof}
+\emph{(i)} For $y\ge0$, $I(y)\le\frac{2y}{1+y^2}e^{y^2/2}$, because the difference of the two sides is $0$ at $0$ and the derivative of the right side minus the left one is $\frac{(1-y^2)^2}{(1+y^2)^2}e^{y^2/2}\ge0$. Hence $m(y)\le\frac{y^2-1}{y^2+1}e^{y^2/2}$.
+
+\emph{(ii)} With $x=\frac{n^2-1}{2n}$, $e^x>1+x+\frac{x^2}2=n+\frac{(n-1)^4}{8n^2}>n$.
+
+\emph{(iii)} Suppose $e^{n^2r^2/2}\le n\,e^{r^2/2}$, that is $e^{(n^2-1)r^2/2}\le n$. By (ii), $nr^2<1$. Let $a=n^2r^2$ and $b=r^2$, so that $ab<1$ and $b<1$. By (i), $m(r)<0$. If $a\le1$, then $m(nr)\le0$ and $m(nr)+n\,m(r)<0$. If $a>1$,
+\[
+m(nr)+n\,m(r)\le n\,e^{r^2/2}\left(\frac{a-1}{a+1}+\frac{b-1}{b+1}\right)=n\,e^{r^2/2}\,\frac{2(ab-1)}{(a+1)(b+1)}<0 .
+\]
+Both contradict the hypothesis. This is \decl{HorizonPrices.leader_lt} in the formalization.
+\end{proof}
+
+For $k=2$ the two weights at $y^{(i)}$ are equal, and $\frac{\beta_2}2$ is the price.
+
+\begin{proof}[Proof that $C_k<\frac{\beta_k}2$ for $k\ge3$]
+Let $k\ge3$.
+
+\emph{Step 1: a better potential.} Let $\Xi=\big(\prod_J\Sigma_J\big)^4$, the product over all the sets of experts. This function is smooth and nonnegative. Where some $\Sigma_J$ is $0$, $\Xi$ vanishes with its first two derivatives, because of the fourth power. By Lemma~\ref{lem:leader} with $n=k-1$ and $r=\beta'$, $\Xi(y^{(i)})>0$ for every $i$. Choose $\mu$ with $\mu\,\Xi(y^{(i)})>1$ for every $i$, let $Q=[-\beta-1,\beta+1]^k$, and for $\theta>0$ let
+\begin{equation}\label{eq:better}
+\Psi=\Theta+\theta\,(\mu\,\Xi-1) .
+\end{equation}
+We claim that, for $\theta$ small enough, there is $\zeta>0$ such that, for every $y\in Q$, every $J$ and every $i$,
+\begin{equation}\label{eq:three}
+\begin{gathered}
+\Psi''(y)[u_J(y),u_J(y)]<\Psi^\circ(y),\qquad\Psi(y)\ge-y_i-(\beta-\zeta),\\
+\partial_i\Psi(y)>0\ \text{ if }y_i=\beta+1,\qquad\partial_i\Psi(y)<-1\ \text{ if }y_i=-\beta-1 .
+\end{gathered}
+\end{equation}
+We use the following remark. Let $f_0\ge0$ and $f_1$ be continuous functions on a compact set, with $f_1>0$ wherever $f_0=0$. Then $f_0+\theta f_1>0$ on this set for every small $\theta>0$. Indeed on the compact part where $f_1\le0$, $f_0$ has a positive minimum and $f_1$ is bounded below. Elsewhere $f_0+\theta f_1\ge\theta f_1>0$.
+\begin{itemize}[nosep]
+\item By Lemma~\ref{lem:contact}(a), $\Psi^\circ-\Psi''[u_J,u_J]=f_0+\theta f_1$ with $f_0=\frac{\Sigma_J^2}{\eta_k\Sigma}$ and $f_1=1+\mu\,(\Xi^\circ-\Xi''[u_J,u_J])$. The $1$ comes from the constant $-\theta$ in \eqref{eq:better}. Where $f_0=0$, $\Xi$ vanishes with its first two derivatives and $f_1=1$.
+\item By \eqref{eq:better}, $\Psi(y)+y_i+\beta=f_0+\theta f_1$ with $f_0=\Theta(y)+y_i+\beta$ and $f_1=\mu\,\Xi-1$. By Lemma~\ref{lem:contact}(b), $f_0\ge0$ vanishes only at $y^{(i)}$, where $f_1>0$. So $\Psi(y)+y_i+\beta$ is positive on the compact set $Q$ for each $i$, and at least some $\zeta>0$.
+\item For $\theta=0$ the two last inequalities are strict on the faces of $Q$: if $y_i=\beta+1$, $\partial_i\Theta(y)=\frac{I(\beta+1)-I(\beta')}{\eta_k}>0$, and if $y_i=-\beta-1$, $\partial_i\Theta(y)=-\frac{I(\beta+1)+I(\beta')}{\eta_k}<-1$. By compactness they remain so for small $\theta$.
+\end{itemize}
+We fix $\theta$ and $\zeta$ for the rest of the proof.
+
+\emph{Step 2: the weights.} For $S\in\R^k$ and $W>0$ let $y$ be a point of $Q$ where
+\[
+\Omega(y)=\max_i\left(\sqrt W\,y_i-2S_i\right)+\sqrt W\,\Psi(y)
+\]
+is least, let $F(S,W)=\frac12\Omega(y)$, and let $w=-\nabla\Psi(y)$. With the costs doubled, $\frac12\Psi(2y)$ has here the place of $\Psi(y)-\bar y$ in Section~\ref{sec:potproof}. If $y+\epsilon x\in Q$ for all small $\epsilon>0$, then $\Omega(y+\epsilon x)\ge\Omega(y)$ and the first term of $\Omega$ increases by at most $\epsilon\sqrt W\max_ix_i$. Therefore
+\begin{equation}\label{eq:dirs}
+\sum_iw_ix_i\le\max_ix_i .
+\end{equation}
+If $y_i>-\beta-1$, \eqref{eq:dirs} with $x=-\ind_i$, where $\ind_i$ is the indicator of the expert $i$, gives $w_i\ge0$, and if $y_i=-\beta-1$, then $w_i>1$ by \eqref{eq:three}. So $w_i\ge0$ for every $i$. This excludes $y_i=\beta+1$, where $w_i<0$ by \eqref{eq:three}. Then $x=\ind$ is allowed in \eqref{eq:dirs}, and $\sum_iw_i\le1$. So no $w_i$ exceeds $1$, and $y_i=-\beta-1$ is excluded too. Then $x=-\ind$ is allowed, and $\sum_iw_i\ge1$. So the $w_i$ are weights, and $y$ is in the interior of $Q$.
+
+\emph{Step 3: one round, from some clock on.} Let $E$ be the set of the $y\in Q$ for which the coordinates of $-\nabla\Psi(y)$ are weights. It is compact, and by \eqref{eq:three} it is in the interior of $Q$. For $y\in E$, $u=u_J(y)$ and $\epsilon=W^{-1/2}$, the points \eqref{eq:path} are
+\[
+y_s=\frac{y+s\epsilon\,u}{\sqrt{1+s^2\epsilon^2}} .
+\]
+This is a continuous function of $(\epsilon,y,s)$, equal to $y$ at $\epsilon=0$. By \eqref{eq:three}, $y_s$ is in the interior of $Q$ and $\Psi''(y_s)[u,u]<\Psi^\circ(y_s)$ at $\epsilon=0$. As $E\times[0,1]$ is compact, both remain true for all small $\epsilon$, whatever $y$, $s$ and $J$. So there are $W_0\ge2$ and $c_1$ such that, for $W\ge W_0$, $y\in E$ and every $J$, the hypotheses of Lemma~\ref{lem:onestep} hold and $y_1\in Q$.
+
+Let $W\ge W_0$, let $y\in E$ be the point chosen for $(S,W)$, and let $a$ be the coefficient of $\ind$ in \eqref{eq:uJ}, so that $u=2\,\ind_J+a\,\ind$. As $\sqrt{W+1}\,y_1=\sqrt W\,y+u$ and $\sum_iw_i=1$,
+\[
+\max_i\left(\sqrt{W+1}\,y_{1,i}-2(S+\ind_J)_i\right)=\max_i\left(\sqrt W\,y_i-2S_i\right)+a,\qquad\Psi'(y)[u]=-2\sum_{i\in J}w_i-a .
+\]
+The two terms in $a$ cancel, and Lemma~\ref{lem:onestep} gives
+\[
+\sum_{i\in J}w_i+F(S+\ind_J,W+1)\le F(S,W)+\frac{c_1}W .
+\]
+
+\emph{Step 4: the sum.} By \eqref{eq:three}, $F(S,W)\ge-S_i-\frac{\beta-\zeta}2\sqrt W$ for every $i$. Lemma~\ref{lem:rounding} applies to $F_t(S)=F(S,W_0+t)$, with $a_t=\frac{c_1}{W_0+t}$ and $b_t=\frac{\beta-\zeta}2\sqrt{W_0+t}$, and as in the proof of Theorem~\ref{thm:potential} the learner has
+\[
+\mathrm{Reg}_T\le\frac{\beta-\zeta}2\sqrt T+c_0\,(1+\log(1+T))
+\]
+with a constant $c_0$. So $C_k\le\frac{\beta-\zeta}2<\frac{\beta_k}2$, which is \decl{HorizonPrices.expertPrice_lt_beta} in the formalization.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:experts}{\rm(c)}]
+The two inequalities and the values of $C_2$ and $C_3$ are proved in Section~\ref{sec:experts}, and the first equivalence in Section~\ref{sec:tree}. For $k\ge3$, $C_k<\frac{\beta_k}2$ by the last proof. For $k=2$, $\beta_2=\gamma$ and $C_2=\frac\gamma2$. This is \decl{HorizonPrices.expertPrice_eq_beta_iff} in the formalization.
+\end{proof}
+
+\subsection{Polynomials are enough}\label{sec:polynomials}
+
+The potential of Section~\ref{sec:belowone} is a polynomial. Theorem~\ref{thm:polynomials} says what such potentials can prove. Its proof combines Theorem~\ref{thm:potential} with the value of the game, a function that satisfies~(i), and~(ii) with $C_k$ in place of $P$, in the form of inequalities between its values. A small multiple of $\sum_{i,j}(y_i-y_j)^2$ gives~(iii).
+
+\begin{proof}[Proof of Theorem~\ref{thm:polynomials}]
+If such $L$ and $\Psi$ exist for $P$, then $C_k\le P$ by Theorem~\ref{thm:potential}. Now let $P>C_k$ be rational, and $d=P-C_k$.
+
+\emph{The value as a potential.} Take the simplex and its barycentre, as in Section~\ref{sec:experts}. The number $C=2C_k$ is the price of the simplex, finite by Theorem~\ref{thm:beta}. It bounds the martingales, by Theorem~\ref{thm:mart}(a). Let $v$ be the value \eqref{eq:value} for this $C$, and $\Psi_0(y)=\frac12v(2y,1)$. By Lemmas~\ref{lem:value} and~\ref{lem:sym}, $\Psi_0$ is convex, it does not change when a multiple of $\ind$ is added to $y$, and
+\begin{equation}\label{eq:rough}
+\bar y-\min y-C_k\le\Psi_0(y)\le\bar y-\min y,\qquad\abs{\Psi_0(y)-\Psi_0(y')}\le2\max_i\abs{y_i-y_i'} .
+\end{equation}
+Let $J\subset\{1,\dots,k\}$, let $s$ be real and $\rho=\sqrt{1+s^2}$. As $N(2s\,\ind_J)\le\abs s$, Lemma~\ref{lem:value}(c) for the step $2s\,\ind_J$, followed by~(a) and~(d), gives
+\begin{equation}\label{eq:roughstep}
+\frac\rho2\left(\Psi_0\!\left(\frac{y+s\,\ind_J}\rho\right)+\Psi_0\!\left(\frac{y-s\,\ind_J}\rho\right)\right)\le\Psi_0(y) .
+\end{equation}
+Suppose that $r=y_i-y_j\ge1$ for some $j$, and let $\ind_i$ be the indicator of the expert $i$. The least coordinate of $y-r\,\ind_i$ is at least $\min y$, so by \eqref{eq:rough} $\Psi_0(y-r\,\ind_i)\le\bar y-\frac rk-\min y\le\Psi_0(y)+C_k-\frac rk$. By convexity, and as $C_k\ge0$,
+\begin{equation}\label{eq:roughslope}
+\Psi_0(y-s\,\ind_i)\le\Psi_0(y)+s\left(C_k-\frac1k\right)\qquad(0\le s\le1) .
+\end{equation}
+
+\emph{A mean.} Let $\xi$ be a standard Gaussian vector in $\R^k$, $\abs\xi=\max_i\abs{\xi_i}$, and for $\sigma>0$ let $\epsilon=\sigma\,\E\abs\xi$ and $\Psi_1(y)=\E\,\Psi_0(y-\sigma\xi)$. By \eqref{eq:rough}, $\abs{\Psi_1-\Psi_0}\le2\epsilon$. The points $\frac{y\pm s\ind_J}\rho-\sigma\xi$ and $\frac{y-\sigma\xi\pm s\ind_J}\rho$ differ by $\left(1-\frac1\rho\right)\sigma\xi$, and $2(\rho-1)\le s^2$. So the mean of \eqref{eq:roughstep} at $y-\sigma\xi$ is \eqref{eq:roughstep} for $\Psi_1$, with $s^2\epsilon$ added on the right. The left side is then an even function of $s$ of class $C^2$, equal to $\Psi_1(y)$ at $0$. Its second derivative at $0$ is $\Psi_1''(y)[\ind_J,\ind_J]-\Psi_1^\circ(y)$, by the formula for $\psi''$ in the proof of Lemma~\ref{lem:onestep} with $W=1$. Hence $\Psi_1''(y)[\ind_J,\ind_J]\le\Psi_1^\circ(y)+2\epsilon$ for every $y$ and every $J$.
+
+Suppose that $y_i-y_j\ge3$ for some $j$, and let $0<s\le1$. If $\sigma\abs\xi\le1$, then \eqref{eq:roughslope} applies at $y-\sigma\xi$. If not, $\Psi_0(y-\sigma\xi-s\,\ind_i)-\Psi_0(y-\sigma\xi)\le2s\le s\left(C_k-\frac1k\right)+3s\,\sigma\abs\xi$. The mean of the two cases gives $\partial_i\Psi_1(y)\ge\frac1k-C_k-3\epsilon$.
+
+\emph{Room.} Take $\sigma$ with $16\,\epsilon\le d$, $\theta=\frac d{8k^2}$, an integer $L\ge3$ with $4\theta L>P$, and
+\[
+\Psi_2(y)=\Psi_1(y)+\theta\sum_{i,j}(y_i-y_j)^2-\frac d2 .
+\]
+The second derivative of the double sum in the direction $\ind_J$ is $4\abs J(k-\abs J)\le k^2$. So $\Psi_2^\circ(y)-\Psi_2''(y)[\ind_J,\ind_J]\ge\frac d2-2\epsilon-\theta k^2\ge\frac d4$, and $\Psi_2(y)\ge\bar y-\min y-C_k-2\epsilon-\frac d2\ge\bar y-\min y-P+\frac{3d}8$. If the spread of $y$ is at most $L$ and $y_i-y_j=L$, then $y_i$ is the largest coordinate, the derivative of the double sum in $y_i$ is $4\sum_l(y_i-y_l)\ge4L$, and $\partial_i\Psi_2(y)\ge\frac1k-C_k-3\epsilon+4\theta L>\frac1k$. So $\Psi_2$ satisfies (i), (ii) and~(iii) for $L$ and $P$, and all the inequalities are strict.
+
+\emph{A polynomial.} By \eqref{eq:rough} $\Psi_0$ grows at most linearly, so its Gaussian mean $\Psi_1$ extends to an entire function on $\mathbb C^k$. The Taylor polynomials of $\Psi_2$ at $0$ converge to $\Psi_2$ with their first two derivatives, uniformly on compact sets, and each of their homogeneous parts does not change, like $\Psi_2$, when a multiple of $\ind$ is added to $y$. By this invariance (i), (ii) and~(iii) have to be checked for $y_1=0$ only, that is on compact sets. So they hold, strictly, for a Taylor polynomial of large degree. The polynomials of at most this degree that are invariant under the multiples of $\ind$ form a vector space defined by linear equations with rational coefficients. Those with rational coefficients are dense in it, and one of them near the Taylor polynomial satisfies the three conditions strictly. The two claims are \decl{HorizonPrices.exists_polyPotential} and \decl{HorizonPrices.expertPrice_eq_iInf_polyPotential} in the formalization.
+\end{proof}

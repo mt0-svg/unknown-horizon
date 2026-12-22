@@ -1,0 +1,94 @@
+\section{The spaces \texorpdfstring{$\ell_p$}{l\_p}, from below}\label{sec:lplower}
+
+This section proves Theorem~\ref{thm:classes}(c). Throughout, $2<q<\infty$, $D=q-1>1$ and $y_0=\sqrt{D-1}>0$. For real $r$ and $a$ let
+\begin{equation}\label{eq:B}
+B(r,a)=\left(\frac{\abs{r+a}^q+\abs{r-a}^q}2\right)^{1/q} .
+\end{equation}
+
+\subsection{A game on the norm}\label{sec:normgame}
+
+In a space that contains $\ell_q^n$ for every $n$, an adversary controls the norm of the sum through two kinds of steps. We keep only this norm and the clock. A \emph{strategy} starts from a state $(r,W)$, with $r,W\ge0$, and is a finite tree. At each state it stops, or it chooses a real number $a$ and one of two moves:
+\begin{enumerate}[label=(\roman*),nosep]
+\item the state becomes $(\abs{r+a},W+a^2)$ or $(\abs{r-a},W+a^2)$, with probability $\frac12$ each;
+\item the state becomes $(B(r,a),W+a^2)$.
+\end{enumerate}
+For $C\ge0$, the gain at a state $(r,W)$ where the strategy stops is $r-C\sqrt W$. Let $u(r,W)$ be the supremum of the mean gain over the strategies that start from $(r,W)$. The next lemma translates the hypothesis of Theorem~\ref{thm:classes}(c).
+
+\begin{lemma}\label{lem:cube}\leanmap{HorizonPrices.exists_cube_map, HorizonPrices.exists_line_step, HorizonPrices.exists_rad_step, HorizonPrices.mean_le_value, HorizonPrices.rtree_mean_nonpos}{HorizonPrices/Lp/Cube.lean}
+Suppose that for every $n$ there is a linear isometry from $\ell_q^n$ into $X^*$, and that $C\ge0$ bounds the martingales with values in $X^*$. Then $u(0,W)\le0$ for every $W\ge0$.
+\end{lemma}
+
+\begin{proof}
+The functions $S$ on $\{-1,1\}^n$, with the norm $\norm S=\big(2^{-n}\sum_x\abs{S(x)}^q\big)^{1/q}$, are a copy of $\ell_q^{2^n}$. We see them as elements of $X^*$, and $v$ is the value \eqref{eq:value} for $X^*$. We claim that for every $i\le n$, every $S$ which depends on the first $i$ coordinates only, and every strategy with at most $n-i$ moves of the second kind on each path, the mean gain from $(\norm S,W)$ is at most $v(S,W)$.
+
+The proof is by induction on the strategy. If it stops, this is Lemma~\ref{lem:value}(a). Otherwise let $r=\norm S$. For the first move take the step $g=\frac arS$, and for the second $g=\frac ar\sigma S$, where $\sigma$ is the coordinate $i+1$; if $r=0$ take the constant function $g=a$ for both moves. In each case $\norm g=\abs a$, and $\norm{S\pm g}$ is $\abs{r\pm a}$ for the first move. For the second it is $B(r,a)$ for each of the two signs, because $S$ does not depend on $\sigma$, or because $S=0$ and $B(0,a)=\abs a$. The functions $S\pm g$ depend on the first $i$ coordinates, or $i+1$ after a second move. Apply the induction hypothesis to them and then Lemma~\ref{lem:value}(c).
+
+A given strategy has at most $n$ moves of the second kind on each path, for some $n$. At $S=0$ and $i=0$ the claim gives it a mean gain of at most $v(0,W)\le0$. This is \decl{HorizonPrices.rtree_mean_nonpos} in the formalization.
+\end{proof}
+
+The proofs of Lemma~\ref{lem:below} and Theorem~\ref{thm:corner} use the following properties of $u$.
+
+\begin{lemma}\label{lem:radial}\leanmap{HorizonPrices.le_radial, HorizonPrices.radial_line, HorizonPrices.radial_rad, HorizonPrices.radial_lip, HorizonPrices.mul_radial_le, HorizonPrices.radial_smul_le}{HorizonPrices/Lp/Radial.lean}
+Suppose that $u(0,W)\le0$ for every $W\ge0$. For $r,r',W\ge0$ and real $a$:
+\begin{enumerate}[label=(\alph*),nosep]
+\item $r-C\sqrt W\le u(r,W)$, and $\abs{u(r,W)-u(r',W)}\le\abs{r-r'}$;
+\item $u(r,W)\ge\frac12\big(u(\abs{r+a},W+a^2)+u(\abs{r-a},W+a^2)\big)$ and $u(r,W)\ge u\big(B(r,a),W+a^2\big)$;
+\item $u(\rho r,\rho^2W)=\rho\,u(r,W)$ for $\rho>0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The maps $r\mapsto\abs{r\pm a}$ and $r\mapsto B(r,a)$ are $1$-Lipschitz, the last one by the triangle inequality in $\ell_q^2$. So the mean gain of a fixed strategy is a $1$-Lipschitz function of the initial $r$. With $u(0,W)\le0$, this shows that $u$ is finite and gives the second part of (a). The first part is the strategy that stops at once. For (b), make the move and then play nearly optimal strategies. For (c), multiply the numbers $a$ of a strategy by $\rho$: since $B(\rho r,\rho a)=\rho B(r,a)$, all the gains are multiplied by $\rho$. The second move is \decl{HorizonPrices.radial_rad} in the formalization.
+\end{proof}
+
+In the rest of the section $u(0,W)\le0$ for every $W\ge0$. We write $u(y)=u(y,1)$, a continuous function on $[0,\infty)$, and
+\begin{equation}\label{eq:u0}
+u_0=-u(y_0) .
+\end{equation}
+
+\subsection{Below the junction}\label{sec:below}
+
+Below $y_0$ we use the second move only. For small $a$ it changes $r^2$ by $Da^2+o(a^2)$, so that it keeps $DW-r^2$ to the first order, and the function $\sqrt{DW-r^2}$ of Section~\ref{sec:potential} appears.
+
+\begin{lemma}\label{lem:below}\leanmap{HorizonPrices.rad_slope, HorizonPrices.rad_bound, HorizonPrices.tendsto_mean2_sq}{HorizonPrices/Lp/Radial.lean, HorizonPrices/Lp/TwoPoint.lean}
+For $0\le y\le y_0$, $u(y)\ge-u_0\sqrt{D-y^2}$. In particular $u_0\ge0$.
+\end{lemma}
+
+\begin{proof}
+Let $Z(y)=u(y)/\sqrt{D-y^2}$ on $[0,y_0]$. As $D-y_0^2=1$, the claim is $Z(y_0)\le Z(y)$.
+
+\emph{A small move.} Let $0<x<y_0$, let $a>0$ be small, $\rho=\sqrt{1+a^2}$ and $x'=B(x,a)/\rho$. By Lemma~\ref{lem:radial}, $u(x)\ge\rho\,u(x')$. Since $B(x,a)^2=x^2+Da^2+o(a^2)$,
+\[
+x'^2-x^2=(D-x^2)\,a^2+o(a^2),\qquad\rho^2(D-x'^2)=D(1+a^2)-B(x,a)^2=D-x^2+o(a^2) .
+\]
+So $x'>x$, $x'-x$ is of the order of $a^2$, and dividing $\rho u(x')\le u(x)$ by $\rho\sqrt{D-x'^2}$ gives $Z(x')\le Z(x)+o(x'-x)$ as $a\to0$.
+
+\emph{From $y$ to $y_0$.} Let $0<y<y_0$ and $\eta>0$, and let $x$ be the last point of the closed set of the $x\in[y,y_0]$ with $Z(x)\le Z(y)+\eta\,(x-y)$. If $x<y_0$, the first step gives points $x'>x$ as close to $x$ as we want with $Z(x')\le Z(x)+\eta\,(x'-x)$. They are in the same set, a contradiction. So $x=y_0$, and $Z(y_0)\le Z(y)$ when $\eta$ tends to $0$. The case $y=0$ follows by continuity. Finally $0\ge u(0)\ge-u_0\sqrt D$. This is \decl{HorizonPrices.rad_bound} in the formalization.
+\end{proof}
+
+\subsection{The junction}\label{sec:corner}
+
+Above $y_0$ the first move gives the comparison of Lemma~\ref{lem:interval} with the solutions of $\psi''=y\psi'-\psi$. If $C$ were smaller than $\omega(D)$, the two lower bounds of $u$ would meet at $y_0$ with a convex corner, and one step from $y_0$ would gain at the first order.
+
+\begin{theorem}\label{thm:corner}\leanmap{HorizonPrices.omega_le_of_radial}{HorizonPrices/Lp/Radial.lean}
+Let $2<q<\infty$ and $C\ge0$, and suppose that $u(0,W)\le0$ for every $W\ge0$. Then $C\ge\omega(q-1)$.
+\end{theorem}
+
+\begin{proof}
+Suppose that $C<\omega=\omega(D)$. As $y_0<\omega$, there is $b$ with $\max(C,y_0)<b<\omega$. Let $\psi$ be the solution of $\psi''=y\,\psi'-\psi$ on $\R$ that is equal to $m_D$ on $[y_0,\infty)$. It is of the form $a_1m(y)+b_1y$. Let $\eta=\frac{b-C}b>0$ and
+\[
+\vartheta(y)=u_0\,\psi(y)+\eta\left(y+y_0\,\psi(y)\right) .
+\]
+
+\emph{Above $y_0$.} Since $\psi(y_0)=-1$, $\vartheta(y_0)=-u_0=u(y_0)$. By Lemma~\ref{lem:mD}(c), $\psi(b)<0$, and $u_0\ge0$, so $\vartheta(b)\le\eta\,b=b-C\le u(b)$. For $s>y_0$ and small $t>0$, the first move and homogeneity give $u(s)\ge\cT_tu(s)$, with $\cT_t$ as in \eqref{eq:Pt}. The function $-\psi$ is positive on $[y_0,b]$. By Lemma~\ref{lem:interval}, $u\ge\vartheta$ on $[y_0,b]$.
+
+\emph{One step from $y_0$.} Below $y_0$, $u(y)\ge-u_0\sqrt{D-y^2}$ by Lemma~\ref{lem:below}. This function and $\vartheta$ have the same value $-u_0$ at $y_0$. Their derivatives there are $u_0 y_0$ and, since $\psi'(y_0)=y_0$, $u_0 y_0+\eta\,(1+y_0^2)$. Take the first move from $y_0$ with a small $a=t>0$, and let $\rho=\sqrt{1+t^2}$. Then $\frac{y_0+t}\rho\in[y_0,b]$ and $\frac{y_0-t}\rho\in[0,y_0]$, and
+\[
+u(y_0)\ge\frac\rho2\left[\vartheta\!\left(\frac{y_0+t}\rho\right)-u_0\sqrt{D-\left(\frac{y_0-t}\rho\right)^2}\,\right]=-u_0+\frac t2\,\eta\,(1+y_0^2)+o(t) .
+\]
+For small $t$ this is larger than $-u_0=u(y_0)$, a contradiction. The theorem is \decl{HorizonPrices.omega_le_of_radial} in the formalization.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:classes}{\rm(c)}]
+Let $C$ bound the martingales with values in $X^*$. By Lemma~\ref{lem:cube} and Theorem~\ref{thm:corner}, $C\ge\omega(q-1)$. Theorem~\ref{thm:mart}(a) gives $C(X)\ge\omega(q-1)$. This is \decl{HorizonPrices.omega_le_price} in the formalization.
+\end{proof}

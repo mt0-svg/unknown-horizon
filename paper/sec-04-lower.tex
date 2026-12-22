@@ -1,0 +1,149 @@
+\section{Lower bounds for every convex set}\label{sec:lower}
+
+By Theorem~\ref{thm:mart}(a), a lower bound of the price is a lower bound of the constant in an inequality for martingales. This section proves Theorem~\ref{thm:bodies}(a) in the following form.
+
+\begin{theorem}\label{thm:lower}\leanmap{UnknownHorizon.bodyLower_le}{UnknownHorizon/General/BodyLower.lean}
+Suppose that some loss is not constant on $K$, and that $C\ge0$ bounds the martingales. Then, with $\alpha(K)$ and $\kappa(K)$ as in \eqref{eq:alpha} and \eqref{eq:defect},
+\[
+C\ge\gamma\left(1+\alpha(K)\right)\qquad\text{and}\qquad C\ge\gamma+\frac{\kappa(K)^{3/2}}{19} .
+\]
+\end{theorem}
+
+Throughout the section $C\ge0$ bounds the martingales, and $v$ is the value \eqref{eq:value}. By Lemma~\ref{lem:value}(a) and~(d), there is a number
+\begin{equation}\label{eq:nu}
+\nu\in[0,C]\qquad\text{with}\qquad v(0,W)=-\nu\sqrt W\quad\text{for every }W>0 .
+\end{equation}
+The plan is to bound $v$ from below at the points $S$ with $N(S)$ of order $\sqrt W$, then to start from $0$ a martingale whose values are such points. Lemma~\ref{lem:value}(c) then gives a lower bound of $v(0,W)$, which cannot be better than $-\nu\sqrt W$. We use the function
+\begin{equation}\label{eq:G}
+G(s,W)=\sqrt W\,m\!\left(\frac s{\sqrt W}\right)\ge-\sqrt W+\frac{s^2}{2\sqrt W},\qquad s\in\R,\ W>0,
+\end{equation}
+where the inequality is $m(y)\ge-1+\frac{y^2}2$, which holds because $m''\ge1$. It is the potential of the upper bound without its part of slope $1$.
+
+\subsection{The value on a ray}\label{sec:ray}
+
+By homogeneity, the value on the ray of a loss $u$ of size $1$ is given by the function $s\mapsto v(su,1)$ of one variable. For $t>0$ and $\rho=\sqrt{1+t^2}$, Lemma~\ref{lem:value}(c) and~(d) say that this function is at least
+\begin{equation}\label{eq:Pt}
+\cT_t\psi(s)=\frac\rho2\left(\psi\!\left(\frac{s+t}\rho\right)+\psi\!\left(\frac{s-t}\rho\right)\right)
+\end{equation}
+at $\psi=v(\cdot\,u,1)$. For small $t$ this is a differential inequality of the second order, $\psi''-s\psi'+\psi\le0$, in a weak sense. The combinations of $m$ and $s$ are the solutions of the equation, and the next lemma compares them with $\psi$, by looking at a minimum.
+
+\begin{lemma}\label{lem:interval}\leanmap{UnknownHorizon.le_of_step}{UnknownHorizon/General/Compare.lean}
+Let $\psi$ be a continuous function on $[s_0,s_1]$ such that, for every $s\in(s_0,s_1)$, $\psi(s)\ge \cT_t\psi(s)$ for every small enough $t>0$. Let $\vartheta(s)=a_1m(s)+b_1s$, and suppose that some function $\chi(s)=a_2m(s)+b_2s$ is positive on $[s_0,s_1]$. If $\vartheta\le\psi$ at $s_0$ and at $s_1$, then $\vartheta\le\psi$ on $[s_0,s_1]$.
+\end{lemma}
+
+\begin{proof}
+\emph{A constant gains.} Let $\vartheta_\epsilon(s)=am(s)+bs+\epsilon$ with $\epsilon>0$. We show that $\cT_t\vartheta_\epsilon(s)>\vartheta_\epsilon(s)$ for every small $t>0$. The operator $\cT_t$ leaves $bs$ unchanged and multiplies a constant by $\rho$. For $m$, let $y_\pm=\frac{s\pm t}\rho$. Since $m(y)-yI(y)=-e^{y^2/2}$,
+\[
+\frac d{dt}\,\rho\,m(y_\pm)=\pm I(y_\pm)-\frac t\rho\,e^{y_\pm^2/2} .
+\]
+The half sum of the two derivatives is $0$ at $t=0$, and its own derivative there is $e^{s^2/2}-e^{s^2/2}=0$. So the function $t\mapsto \cT_t\vartheta_\epsilon(s)$ has at $0$ the first derivative $0$ and the second derivative $\epsilon$.
+
+\emph{At a minimum.} Suppose that $\psi<\vartheta$ somewhere. Let $\eta>0$ be half the minimum of $\chi$, so that $\chi-\eta>0$. The continuous function $\frac{\psi-\vartheta}{\chi-\eta}$ has a minimum $-\mu<0$ on $[s_0,s_1]$, at a point $s$ which is neither $s_0$ nor $s_1$. Let $\vartheta_\epsilon=\vartheta-\mu(\chi-\eta)$. Then $\vartheta_\epsilon\le\psi$ on $[s_0,s_1]$, $\vartheta_\epsilon(s)=\psi(s)$, and $\vartheta_\epsilon$ has the form above with $\epsilon=\mu\eta$. For small $t$ we get $\psi(s)\ge \cT_t\psi(s)\ge \cT_t\vartheta_\epsilon(s)>\vartheta_\epsilon(s)=\psi(s)$, a contradiction. This is \decl{UnknownHorizon.le_of_step} in the formalization.
+\end{proof}
+
+At $s=0$ the value is known by \eqref{eq:nu}. At $s=b$ we use the trivial bound of Lemma~\ref{lem:value}(a), which is that of an adversary who stops there.
+
+\begin{lemma}\label{lem:ray}\leanmap{UnknownHorizon.ray_bound}{UnknownHorizon/General/Ray.lean}
+Let $0<b\le\sqrt2$. For all $W>0$ and $S\in\cL$ with $N(S)\le b\sqrt W$,
+\[
+v(S,W)\ge \nu\,G(N(S),W)+\frac{b-C-\nu\,m(b)}b\,N(S)+A(S)-N(S) .
+\]
+In particular, if $N(S)\le\gamma\sqrt W$, then $v(S,W)\ge\nu\,G(N(S),W)+A(S)-\frac C\gamma\,N(S)$.
+\end{lemma}
+
+\begin{proof}
+If $N(S)=0$, then $A(S)=A(-S)=0$ by \eqref{eq:gain}, the right side is $-\nu\sqrt W=v(0,W)$, and Lemma~\ref{lem:value}(b) concludes. Otherwise both sides are multiplied by $\rho$ when $(S,W)$ becomes $(\rho S,\rho^2W)$, and we may suppose $W=1$ and $S=su$ with $N(u)=1$ and $0<s\le b$. Let
+\[
+\psi(s)=v(su,1)-s\left(A(u)-N(u)\right),\qquad\vartheta(s)=\nu\,m(s)+\frac{b-C-\nu\,m(b)}b\,s\qquad(0\le s\le b).
+\]
+By Lemma~\ref{lem:value}(b) and $A\le2N$, $\psi$ is continuous. It satisfies $\psi\ge \cT_t\psi$, because $\cT_t$ leaves a linear function of $s$ unchanged. At the ends, $\vartheta(0)=-\nu=\psi(0)$ and $\vartheta(b)=b-C\le v(bu,1)-bA(u)+b=\psi(b)$. Finally $\chi(s)=s-m(s)$ is positive on $[0,\sqrt2]$: $m(s)<0$ for $s\le1$, since $\gamma>1$, and $m(s)\le m(\sqrt2)<1$ for $s>1$, by Lemma~\ref{lem:gamma}. Lemma~\ref{lem:interval} gives $\vartheta\le\psi$, which is the first claim. The second is the case $b=\gamma<\sqrt2$, where $m(b)=0$. This is \decl{UnknownHorizon.ray_bound} in the formalization.
+\end{proof}
+
+The coefficient of $N(S)$ may be negative, and $b$ may be smaller than $C$: the adversary then stops at a loss.
+
+\subsection{Every martingale, at a large clock}\label{sec:large}
+
+At $b=\gamma$ the coefficient of $N(S)$ in Lemma~\ref{lem:ray} no longer depends on $\nu$. A martingale played at a large clock compares the two ends of the lemma.
+
+\begin{proposition}\label{prop:EN}\leanmap{UnknownHorizon.TreeBound.mean_le_div}{UnknownHorizon/General/Ray.lean}
+Every finite dyadic martingale $f$ with values in $\cL$ satisfies
+\begin{equation}\label{eq:EN}
+\E A(f)\le\frac C\gamma\,\E N(f) .
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+By the second claim of Lemma~\ref{lem:ray}, as $m\ge-1$ on $[0,\infty)$, for $N(S)\le\gamma\sqrt W$
+\[
+v(S,W)\ge-\nu\sqrt W+A(S)-\frac C\gamma N(S) .
+\]
+Let $W$ be so large that $N(f)\le\gamma\sqrt W$ for all the values of $f$. By Lemma~\ref{lem:value}(c), and $\sqrt{W+\tau}\le\sqrt W+\frac\tau{2\sqrt W}$,
+\[
+-\nu\sqrt W=v(0,W)\ge\E v(f,W+\tau)\ge-\nu\sqrt W-\frac{\nu\,\E\tau}{2\sqrt W}+\E A(f)-\frac C\gamma\,\E N(f) .
+\]
+Cancel $-\nu\sqrt W$ and let $W\to\infty$. This is \decl{UnknownHorizon.TreeBound.mean_le_div} in the formalization.
+\end{proof}
+
+For $f=\varepsilon_1y$ with $N(y)=1$, \eqref{eq:EN} says that $C\ge\gamma$. In general the square function has disappeared from the inequality, and what is left concerns the pair $A,N$ only. The next lemma draws a linear form from it.
+
+\begin{lemma}\label{lem:linear}\leanmap{UnknownHorizon.Gain.exists_linear}{UnknownHorizon/General/Linear.lean}
+Let $\alpha$ be a real number, and suppose that $\E A(f)\le(1+\alpha)\,\E N(f)$ for every finite dyadic martingale $f$ with values in $\cL$. Then some linear form $\varphi$ on $\cL$ has $\abs{A(S)-N(S)-\varphi(S)}\le\alpha N(S)$ for every $S\in\cL$.
+\end{lemma}
+
+\begin{proof}
+Let $F=(1+\alpha)N-A$, so that $\E F(f)\ge0$ for every $f$. For $z\in\cL$ let $\Phi(z)$ be the infimum of $\E F(z+f)$ over the finite dyadic martingales $f$. Take the step $z$ first, then $f$ if the sign is $+$ and nothing if it is $-$: the hypothesis gives $\E F(z+f)+F(-z)\ge0$. So $-F(-z)\le\Phi(z)\le F(z)$, and $\Phi$ is finite.
+
+This function is sublinear. For $\rho>0$, multiplying the steps by $\rho$ shows that $\Phi(\rho z)=\rho\Phi(z)$, and $\Phi(0)=0$. For $z,z'\in\cL$, a first step $z-z'$ from $z+z'$ leads to $2z$ or to $2z'$, so $\Phi(z+z')\le\frac12\left(\Phi(2z)+\Phi(2z')\right)=\Phi(z)+\Phi(z')$. By the theorem of Hahn and Banach there is a linear form $\varphi'$ with $\varphi'\le\Phi\le F$.
+
+At $S$ this says that $A(S)-N(S)+\varphi'(S)\le\alpha N(S)$. At $-S$, as $A(-S)=2N(S)-A(S)$, it says that $-(A(S)-N(S)+\varphi'(S))\le\alpha N(S)$. Take $\varphi=-\varphi'$. This is \decl{UnknownHorizon.Gain.exists_linear} in the formalization.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower}, first bound]
+Let $\alpha=\frac C\gamma-1$, which is nonnegative by \eqref{eq:EN} for one step of size $1$. Proposition~\ref{prop:EN} and Lemma~\ref{lem:linear} give a linear form $\varphi$ with $\abs{A-N-\varphi}\le\alpha N$. Since $A(g)-N(g)=g(x_0)-\operatorname{mid}(g)$, the linear form $g\mapsto g(x_0)-\varphi(g)$ is within $\alpha N$ of $\operatorname{mid}$, and $\alpha(K)\le\alpha$.
+\end{proof}
+
+\subsection{Two steps, for the defect}\label{sec:two}
+
+The function $A-N$ is odd, so it has mean $0$ on a martingale $f$ with the same law as $-f$. The second bound comes from such a martingale with two steps, of small size at the clock $1$. Its gain is of second order. It has to pay for an exit level $b$ slightly larger than $\gamma$, where $m(b)>0$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:lower}, second bound]
+Suppose that $C<\gamma+\kappa(K)^{3/2}/19$. We know that $C\ge\gamma$, so $\kappa(K)>0$. There is a pair of losses $g,g'$ whose quotient in \eqref{eq:defect} is $1+\kappa$, with $0<\kappa\le1$ and $C<\gamma+\kappa^{3/2}/19$; the bound $\kappa\le1$ holds for every pair, since $N(g\pm g')\le N(g)+N(g')$. Neither $N(g)$ nor $N(g')$ is $0$, since the quotient would be $1$. Let
+\[
+u=\frac g{N(g)},\quad u'=\frac{g'}{N(g')},\quad a=\frac{N(g)}{\sqrt{N(g)^2+N(g')^2}},\quad a'=\frac{N(g')}{\sqrt{N(g)^2+N(g')^2}},
+\]
+so that $a^2+a'^2=1$, and let $n_\pm=N(au\pm a'u')$. Then $n_+^2+n_-^2=2(1+\kappa)$. Put
+\[
+b=\gamma+\frac{\kappa^{3/2}}{19}>C,\qquad t=\frac12\sqrt{\frac\kappa{1+\kappa}}\le\frac12,\qquad\bar n=\frac{n_++n_-}2 .
+\]
+
+\emph{Numbers.} By Lemma~\ref{lem:gamma}, $1.3<b<\sqrt2$. By convexity $m(b)\le(b-\gamma)I(b)\le\frac{\kappa^{3/2}}{19}I(\sqrt2)$ with $I(\sqrt2)<2.071$, so
+\[
+\frac{m(b)}b\le\frac{2.071}{19\cdot1.3}\,\kappa^{3/2}<\frac3{32}\,\kappa^{3/2} .
+\]
+The triangle inequality gives $\bar n\ge\max(a,a')\ge\frac12$, and $\bar n^2\le\frac{n_+^2+n_-^2}2=1+\kappa$. As $1+\kappa\le2$,
+\begin{equation}\label{eq:pays}
+\frac{m(b)}b\,\bar n\le\frac3{32}\,\kappa^{3/2}\sqrt{1+\kappa}\le\frac3{16}\,\frac{\kappa^{3/2}}{\sqrt{1+\kappa}}=\frac38\,\kappa t .
+\end{equation}
+
+\emph{The martingale.} Let $f=t\left(\varepsilon_1au+\varepsilon_2a'u'\right)$, from $0$ at the clock $1$. At the end the clock is $1+t^2$ and $N(f)$ is $tn_+$ or $tn_-$, with probability $\frac12$ each; both are at most $t(a+a')\le t\sqrt2<b$. For $n=n_+$ or $n_-$, \eqref{eq:G} with $\sqrt{1+t^2}\le1+\frac{t^2}2$, $\frac1{\sqrt{1+t^2}}\ge1-\frac{t^2}2$ and $n^2\le2(1+\kappa)$ gives
+\[
+G(tn,1+t^2)\ge-1-\frac{t^2}2+\frac{t^2n^2}2-\frac{t^4(1+\kappa)}2 .
+\]
+The mean of the right side over the two cases is $-1+\frac{t^2}2\left(\kappa-t^2(1+\kappa)\right)=-1+\frac38\kappa t^2$, because $t^2(1+\kappa)=\frac\kappa4$. By Lemma~\ref{lem:value}(c) and Lemma~\ref{lem:ray},
+\[
+-\nu=v(0,1)\ge\E v(f,1+t^2)\ge-\nu+\frac38\,\nu\kappa t^2+\left(\frac{b-C}b-\nu\,\frac{m(b)}b\right)t\bar n .
+\]
+With \eqref{eq:pays} this gives
+\[
+0\ge \nu t\left(\frac38\,\kappa t-\frac{m(b)}b\,\bar n\right)+\frac{b-C}b\,t\bar n\ge\frac{b-C}{2b}\,t>0 ,
+\]
+a contradiction. The two bounds together are \decl{UnknownHorizon.bodyLower_le} in the formalization.
+\end{proof}
+
+The factor $\frac1{19}$ is what this choice of $b$ and $t$ gives. The gain and the cost are both proportional to $\nu$, which is why nothing is needed about $\nu$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:bodies}{\rm(a)}]
+If $C(K)$ is finite, it bounds the martingales by Theorem~\ref{thm:mart}(a), and Theorem~\ref{thm:lower} applies. This is \decl{UnknownHorizon.bodyLower_le_price} in the formalization.
+\end{proof}
+
+On the line the adversary who stops near $b\sqrt W$, with $b<\gamma$, and the potential \eqref{eq:G} are those of Harvey et al.\ \cite[Section~4]{HLPR23}. Os\k{e}kowski \cite[Lemma~3.3]{Osekowski14} compares in this way, for another inequality, the values at $0$ and at a point at distance $\sqrt W$ on a line.

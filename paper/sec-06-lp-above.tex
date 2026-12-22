@@ -1,0 +1,170 @@
+\section{The spaces \texorpdfstring{$\ell_p$}{l\_p}, from above}\label{sec:lpupper}
+
+This section proves Proposition~\ref{prop:omega}, except its last line, and parts (a) and (b) of Theorem~\ref{thm:classes}. By Theorem~\ref{thm:tolearner} it is enough that $\omega(D)$ bounds the martingales, which is Theorem~\ref{thm:lpupper} below.
+
+\subsection{The potential}\label{sec:potential}
+
+Let $D\ge1$ and $y_0=\sqrt{D-1}$. Let $m_D$ be the function on $[0,\infty)$ with
+\begin{equation}\label{eq:mD}
+\begin{gathered}
+m_D(y)=-\sqrt{D-y^2}\ \text{ if }0\le y\le y_0,\\
+m_D''=y\,m_D'-m_D\ \text{ on }[y_0,\infty),\qquad m_D(y_0)=-1,\qquad m_D'(y_0)=y_0 ,
+\end{gathered}
+\end{equation}
+and let $m_D^\circ$ be as in \eqref{eq:circ}. The potential will be $\sqrt W\,m_D(r/\sqrt W)$, with $r$ the norm of the sum and $W$ the clock. A step of size $a$ that does not change the norm to the first order can increase $r^2$ by $Da^2$, and one along the sum changes $r$ by $\pm a$. The first kind leaves $DW-r^2$ unchanged, and on $[0,y_0]$ the potential is $-\sqrt{DW-r^2}$. Beyond $y_0$ the potential satisfies the equation $m_D''=ym_D'-m_D$ of the second kind, as $m$ does. The point $y_0$ is where the two pieces have the same second derivative. If $D=1$, then $y_0=0$ and $m_D=m$. By Lemma~\ref{lem:mD}(c), $\omega(D)$ is the zero of $m_D$ for every $D$, as $\gamma$ is that of $m$.
+
+\begin{lemma}\label{lem:mD}\leanmap{HorizonPrices.hasDerivAt_phi, HorizonPrices.hasDerivAt_dphi, HorizonPrices.phi_zero, HorizonPrices.dphi_zero, HorizonPrices.ddphi_le_kap, HorizonPrices.dphi_le_kap, HorizonPrices.kap_mono, HorizonPrices.kap_pos, HorizonPrices.ddphi_nonneg, HorizonPrices.neg_sqrt_le_phi, HorizonPrices.omega_mem, HorizonPrices.omega_unique, HorizonPrices.psi_neg_iff, HorizonPrices.tangent_le_phi, HorizonPrices.dphi_omega_pos}{HorizonPrices/Lp/Psi.lean, HorizonPrices/Lp/Omega.lean}
+Let $D\ge1$.
+\begin{enumerate}[label=(\alph*),nosep]
+\item The function $m_D$ is twice continuously differentiable and convex, with $m_D(0)=-\sqrt D$ and $m_D'(0)=0$, so that $m_D\ge-\sqrt D$.
+\item On $[0,\infty)$, $m_D''\le m_D^\circ$ and $D\,m_D'(y)\le y\,m_D^\circ(y)$, and $m_D^\circ$ is positive and nondecreasing.
+\item On $(y_0,\infty)$, $m_D$ has exactly one zero $\omega$, which is the only root of \eqref{eq:omega}. We have $m_D<0$ on $[y_0,\omega)$, $m_D'(\omega)>0$, and $m_D(y)\ge m_D'(\omega)\,(y-\omega)$ for every $y\ge0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+On $[0,y_0]$,
+\begin{equation}\label{eq:left}
+m_D'(y)=\frac y{\sqrt{D-y^2}},\qquad m_D''(y)=\frac D{(D-y^2)^{3/2}},\qquad m_D^\circ(y)=\frac D{\sqrt{D-y^2}},
+\end{equation}
+where $D-y^2\ge1$. On $[y_0,\infty)$, $(m_D^\circ)'=ym_D''=ym_D^\circ$, so that
+\begin{equation}\label{eq:right}
+m_D''(y)=m_D^\circ(y)=D\,e^{(y^2-y_0^2)/2},\qquad m_D'(y)=y_0+D\int_{y_0}^ye^{(u^2-y_0^2)/2}\,du .
+\end{equation}
+
+(a) At $y_0$, where $D-y_0^2=1$, the values of $m_D$, $m_D'$ and $m_D''$ from the left are $-1$, $y_0$ and $D$, and they are the same from the right. The second derivative is positive on both sides, so $m_D'\ge m_D'(0)=0$ and $m_D\ge m_D(0)$. For $D=1$ the left interval is the point $0$, and \eqref{eq:right} gives $m_D'=I$ and $m_D^\circ=m_D''=e^{y^2/2}$, that is $m_D=m$.
+
+(b) By \eqref{eq:left} and \eqref{eq:right}, $m_D^\circ$ is positive and nondecreasing. On $[0,y_0]$, $m_D''\le m_D^\circ$ because $D-y^2\ge1$, and $Dm_D'=ym_D^\circ$. On $[y_0,\infty)$, $m_D''=m_D^\circ$. There let $\eta=y\,m_D^\circ-Dm_D'$. Then $\eta(y_0)=y_0D-Dy_0=0$, and
+\begin{equation}\label{eq:eta}
+\eta'=m_D^\circ+y^2m_D^\circ-Dm_D^\circ=m_D^\circ\,(y^2-y_0^2)\ge0 .
+\end{equation}
+
+(c) On $[y_0,\infty)$ we have $m_D(y_0)=-1$, $m_D'(y_0)\ge0$ and $m_D''\ge D$, so $m_D$ increases strictly to $+\infty$ and has one zero $\omega>y_0$, with $m_D'(\omega)>0$. By \eqref{eq:right},
+\[
+m_D(y)=y\,m_D'(y)-m_D^\circ(y)=y\,y_0+D\,e^{-y_0^2/2}\left(y\int_{y_0}^ye^{u^2/2}\,du-e^{y^2/2}\right) .
+\]
+Divided by $D\,y\,e^{-y_0^2/2}$, the equation $m_D(y)=0$ is \eqref{eq:omega}. The last inequality is the convexity of $m_D$. It is \decl{HorizonPrices.tangent_le_phi} in the formalization.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:omega}, without its last line]
+Lemma~\ref{lem:mD}(c) gives the root $\omega=\omega(D)$. If $D=1$ then $m_D=m$ and $\omega(1)=\gamma$. Let $D>1$. By \eqref{eq:eta}, $D\,m_D'(\omega)<\omega\,m_D^\circ(\omega)$, and $m_D^\circ(\omega)=\omega\,m_D'(\omega)$ because $m_D(\omega)=0$. So $\omega^2>D$. On $(y_0,\omega)$ we have $m_D<0$, hence $m_D''>y\,m_D'\ge y_0m_D'$, and for $0<s\le\omega-y_0$
+\[
+m_D'(y_0+s)>y_0\,e^{y_0s},\qquad m_D(y_0+s)>e^{y_0s}-2 .
+\]
+At $s=\omega-y_0$ the second inequality is $e^{y_0(\omega-y_0)}<2$. The three claims are \decl{HorizonPrices.omega_unique}, \decl{HorizonPrices.omega_one} and \decl{HorizonPrices.omega_bounds} in the formalization.
+\end{proof}
+
+\subsection{Small steps}\label{sec:small}
+
+In the rest of the section $q\ge2$, $D=q-1$, and $X$ is a normed space whose dual norm $N$ satisfies \eqref{eq:S}. For $r\ge0$ and $W>0$ let
+\begin{equation}\label{eq:GD}
+G_D(r,W)=\sqrt W\,m_D\!\left(\frac r{\sqrt W}\right),\qquad\text{so that}\qquad\partial_WG_D(r,W)=-\frac{m_D^\circ(r/\sqrt W)}{2\sqrt W}
+\end{equation}
+by \eqref{eq:circ}. By Lemma~\ref{lem:mD}(b) this derivative is negative and does not decrease with $W$, so $G_D$ is convex in $W$. The next lemma is the condition on small steps in the proof of Proposition~\ref{prop:anystep}.
+
+\begin{lemma}\label{lem:small}\leanmap{HorizonPrices.small_step, HorizonPrices.norm_expand}{HorizonPrices/Lp/Step.lean}
+Let $S,g\in X^*$ with $a=N(g)>0$, and let $W>0$. As $t$ decreases to $0$,
+\[
+\tfrac12\left[G_D\big(N(S+tg),W+t^2a^2\big)+G_D\big(N(S-tg),W+t^2a^2\big)\right]\le G_D\big(N(S),W\big)+o(t^2) .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $r=N(S)$, $y=r/\sqrt W$, $\delta_\pm=N(S\pm tg)-r$ and $M=\frac12(\delta_+^2+\delta_-^2)$. Then $\abs{\delta_\pm}\le ta$ and $M\le t^2a^2$.
+
+\emph{The norm.} If $r>0$, raise \eqref{eq:S} for $S$ and $tg$ to the power $\frac q2$ and expand both sides to the second order. The left side is $r^q+\frac q2r^{q-1}(\delta_++\delta_-)+\frac{qD}2r^{q-2}M+o(t^2)$ and the right side is $r^q+\frac q2r^{q-2}Dt^2a^2+o(t^2)$. Hence
+\begin{equation}\label{eq:expand}
+r\,(\delta_++\delta_-)+D\,M\le D\,t^2a^2+o(t^2) .
+\end{equation}
+
+\emph{At the clock $W$.} By Taylor's formula,
+\[
+G_D(N(S\pm tg),W)=G_D(r,W)+m_D'(y)\,\delta_\pm+\frac{m_D''(y)}{2\sqrt W}\,\delta_\pm^2+o(t^2) .
+\]
+If $r>0$, by \eqref{eq:expand}, $m_D'\ge0$ and Lemma~\ref{lem:mD}(b), the mean of the terms of the first order is at most
+\[
+\frac{m_D'(y)}{2r}\,D\,(t^2a^2-M)+o(t^2)\le\frac{m_D^\circ(y)}{2\sqrt W}\,(t^2a^2-M)+o(t^2) .
+\]
+If $r=0$ it is $0$, because $m_D'(0)=0$. The mean of the terms of the second order is at most $\frac{m_D^\circ(y)}{2\sqrt W}M$. The sum of the two is at most $\frac{m_D^\circ(y)}{2\sqrt W}t^2a^2+o(t^2)$.
+
+\emph{The clock.} Since $\partial_WG_D$ is continuous, replacing $W$ by $W+t^2a^2$ adds $-\frac{m_D^\circ(y)}{2\sqrt W}t^2a^2+o(t^2)$, by \eqref{eq:GD}. This is \decl{HorizonPrices.small_step} in the formalization.
+\end{proof}
+
+\subsection{Steps of any size}\label{sec:strip}
+
+A step $g$ of any size is replaced by a walk with infinitesimal steps on the segment from $S-g$ to $S+g$. The walk takes a random time, whereas the clock of the step is fixed, and the convexity of $G_D$ in $W$ makes this harmless. The next lemma expresses it as a maximum principle on a strip, for a function that does not increase in the mean under the heat equation. No regularity beyond continuity is needed.
+
+\begin{lemma}\label{lem:strip}\leanmap{HorizonPrices.strip}{HorizonPrices/Lp/Strip.lean}
+Let $F$ be a continuous function on $[-1,1]\times[0,\infty)$ such that, for some $c_0\ge0$ and some $\lambda_+,\lambda_-<0$,
+\begin{enumerate}[label=(\roman*),nosep]
+\item $F(s,w)\ge-c_0\sqrt{1+w}$ for all $s$ and $w$;
+\item $F(\pm1,w)\ge F(\pm1,1)+\lambda_\pm(w-1)$ for all $w\ge0$, for each of the two signs;
+\item if $\abs s<1$, $w\ge0$ and $\epsilon>0$, there are arbitrarily small $t>0$ with
+\[
+\tfrac12\big(F(s+t,w+t^2)+F(s-t,w+t^2)\big)<F(s,w)+\epsilon t^2 .
+\]
+\end{enumerate}
+Then $\frac12\big(F(1,1)+F(-1,1)\big)\le F(0,0)$.
+\end{lemma}
+
+\begin{proof}
+Let $a$ and $a'$ be the half sum and the half difference of $F(1,1)$ and $F(-1,1)$, and $\lambda$ and $\lambda'$ those of $\lambda_+$ and $\lambda_-$. For $\epsilon>0$ let
+\[
+L(s,w)=a+a's+\lambda\,(w-s^2)+\lambda'\left(s\,(w-1)+\frac{s-s^3}3\right)-\epsilon\,(1-s^2) .
+\]
+Then $L(\pm1,w)=F(\pm1,1)+\lambda_\pm(w-1)$. The means of $(s\pm t)^2$ and $(s\pm t)^3$ are $s^2+t^2$ and $s^3+3st^2$, so that
+\[
+\tfrac12\big(L(s+t,w+t^2)+L(s-t,w+t^2)\big)=L(s,w)+\epsilon t^2 .
+\]
+The coefficient of $w$ in $L$ is $\lambda+\lambda's$, a weighted mean of $\lambda_+$ and $\lambda_-$, so it is at most $\max(\lambda_+,\lambda_-)<0$. With (i), $F-L$ tends to $+\infty$ as $w\to\infty$, uniformly in $s$.
+
+Suppose that $F(0,0)<L(0,0)=a-\epsilon$. Then $F-L$ has a negative minimum, at a point $(s,w)$. By (ii), $\abs s<1$. For the small $t$ of (iii), the mean of $F-L$ over the points $(s\pm t,w+t^2)$ is less than $(F-L)(s,w)$, a contradiction. So $F(0,0)\ge a-\epsilon$ for every $\epsilon>0$. This is \decl{HorizonPrices.strip} in the formalization.
+\end{proof}
+
+\begin{proposition}\label{prop:anystep}\leanmap{HorizonPrices.any_step}{HorizonPrices/Lp/Step.lean}
+For all $S,g\in X^*$ and $W>0$,
+\[
+\tfrac12\left[G_D\big(N(S+g),W+N(g)^2\big)+G_D\big(N(S-g),W+N(g)^2\big)\right]\le G_D\big(N(S),W\big) .
+\]
+\end{proposition}
+
+\begin{proof}
+Let $a=N(g)$, which we may suppose positive, and $F(s,w)=G_D\big(N(S+sg),W+a^2w\big)$. Condition (iii) of Lemma~\ref{lem:strip} is Lemma~\ref{lem:small} at the point $S+sg$ and the clock $W+a^2w$. Condition (i) follows from $m_D\ge-\sqrt D$. Condition (ii) is the convexity of $G_D$ in the clock, with $\lambda_\pm=a^2\,\partial_WG_D\big(N(S\pm g),W+a^2\big)<0$. The conclusion of the lemma is the claim, which is \decl{HorizonPrices.any_step} in the formalization.
+\end{proof}
+
+\begin{theorem}\label{thm:lpupper}\leanmap{HorizonPrices.treeBound_omega}{HorizonPrices/Lp/Step.lean}
+Let $q\ge2$, and let the dual norm $N$ of $X$ satisfy \eqref{eq:S}. Then $\E N(f)\le\omega(q-1)\,\E\sqrt\tau$ for every finite dyadic martingale $f$ with values in $X^*$.
+\end{theorem}
+
+\begin{proof}
+Let $W>0$. By Proposition~\ref{prop:anystep} and an induction on the number of steps,
+\[
+\E\,G_D\big(N(f),W+\tau\big)\le G_D(0,W)=-\sqrt{DW}\le0 .
+\]
+By Lemma~\ref{lem:mD}(c), $G_D(r,w)\ge m_D'(\omega)\,(r-\omega\sqrt w)$ with $m_D'(\omega)>0$ and $\omega=\omega(D)$. So $\E N(f)\le\omega\,\E\sqrt{W+\tau}\le\omega\,\E\sqrt\tau+\omega\sqrt W$. Let $W$ tend to $0$. This is \decl{HorizonPrices.treeBound_omega} in the formalization.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:classes}{\rm(a)}]
+By Theorem~\ref{thm:lpupper}, $\omega(q-1)$ bounds the martingales. Theorem~\ref{thm:tolearner} gives the learner. This is \decl{HorizonPrices.smooth_q_upper} in the formalization.
+\end{proof}
+
+\subsection{From the norm to its dual}\label{sec:dual}
+
+Part (b) of Theorem~\ref{thm:classes} follows from part (a) by duality. For means of order $2$ this duality is due to Ball, Carlen and Lieb \cite[Lemma~5]{BCL94}. We prove it for the means of orders $p$ and $q$.
+
+\begin{lemma}\label{lem:dualq}\leanmap{HorizonPrices.dual_q}{HorizonPrices/Lp/Smooth.lean}
+Let $1<p\le2$ and $\frac1p+\frac1q=1$. If the norm of $X$ satisfies \eqref{eq:C}, then its dual norm satisfies \eqref{eq:S}.
+\end{lemma}
+
+\begin{proof}
+Let $P=N(S+g)$, $Q=N(S-g)$ and $M=\big(\frac{P^q+Q^q}2\big)^{1/q}$, and suppose $M>0$. For unit vectors $z,z'$ of $X$ let $x=\frac12(P^{q-1}z+Q^{q-1}z')$ and $y=\frac12(P^{q-1}z-Q^{q-1}z')$. Since $(q-1)(p-1)=1$, the inequality of Cauchy and Schwarz gives
+\begin{align*}
+P^{q-1}(S+g)(z)+Q^{q-1}(S-g)(z')&=2\,S(x)+2\,g(y)\\
+&\le2\left(N(S)^2+(q-1)N(g)^2\right)^{1/2}\left(\norm x^2+(p-1)\norm y^2\right)^{1/2} .
+\end{align*}
+By \eqref{eq:C}, as $x+y=P^{q-1}z$, $x-y=Q^{q-1}z'$ and $(q-1)p=q$, the last factor is at most $\big(\frac{P^q+Q^q}2\big)^{1/p}=M^{q/p}$. The supremum of the left side over $z$ and $z'$ is $P^q+Q^q=2M^q$. So $M^{q-q/p}\le\big(N(S)^2+(q-1)N(g)^2\big)^{1/2}$, and $q-\frac qp=1$. This is \decl{HorizonPrices.dual_q} in the formalization.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:classes}{\rm(b)}]
+By Lemma~\ref{lem:dualq}, the dual norm satisfies \eqref{eq:S} with $q-1=\frac1{p-1}$, and $\omega(q-1)$ bounds the martingales by Theorem~\ref{thm:lpupper}. Theorem~\ref{thm:mart}(a) concludes. This is \decl{HorizonPrices.price_le_omega} in the formalization.
+\end{proof}

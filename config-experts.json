@@ -1,0 +1,18 @@
+{
+  "challenge_module": "HorizonPrices.ChallengeExperts",
+  "solution_module": "HorizonPrices.Solution",
+  "theorem_names": [
+    "HorizonPrices.expertPrice_gain",
+    "HorizonPrices.experts_limsup_gain",
+    "HorizonPrices.expertPrice_eq_iff",
+    "HorizonPrices.expertPrice_four_gt",
+    "HorizonPrices.expertPrice_five_gt"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true,
+  "lean_kernel": false
+}

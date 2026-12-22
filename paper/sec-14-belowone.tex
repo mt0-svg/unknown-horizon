@@ -1,0 +1,93 @@
+\section{Four experts: the price is below \texorpdfstring{$1$}{1}}\label{sec:belowone}
+
+This section proves the bound $C_4<1$ of Theorem~\ref{thm:fourfive}. We apply Theorem~\ref{thm:potential} to a polynomial $\Psi$ with explicit coefficients. The hypotheses become ten inequalities between polynomials on a cone of dimension $4$, and each of them is proved by cutting the cone into pieces on which all the coefficients are nonnegative.
+
+\subsection{The polynomial}\label{sec:poly}
+
+Let $L=\frac53$ and $P=\frac{99999}{100000}$. For $Y\in\R^4$ let $p_j(Y)=\sum_{i=1}^4Y_i^j$, and let
+\begin{equation}\label{eq:poly}
+\Psi(y)=2^{-46}\,\Pi\!\left(\frac4L\left(y-\bar y\,\ind\right)\right),\qquad \Pi=\sum_{2a+3b+4c\le16}n_{abc}\;p_2^a\,p_3^b\,p_4^c .
+\end{equation}
+The $64$ coefficients $n_{abc}$ are integers of at most $45$ binary digits. They are printed in the repository \cite{UHLean}. The function $\Psi$ does not change when the coordinates of $y$ are permuted or when a multiple of $\ind$ is added.
+
+\subsection{Ten inequalities}\label{sec:ten}
+
+\leadin{The symmetry.} It is enough to prove (i) to (iii) of Theorem~\ref{thm:potential} in the following cases, for $y$ with $y_1\le y_2\le y_3\le y_4\le y_1+L$:
+\begin{itemize}[nosep]
+\item (i) for the sets $J\subset\{1,2,3\}$;
+\item (ii), where $\min y=y_1$;
+\item (iii) for $i=4$, when $y_4-y_1=L$.
+\end{itemize}
+Indeed a permutation that sorts $y$ changes neither side of these inequalities if it is applied to $J$ and to $i$ as well. In (i) a set $J$ that contains $4$ can be replaced by its complement, because $\Psi''(y)[\ind_J,\cdot]=-\Psi''(y)[\ind_{J^c},\cdot]$. In (iii), if $y_i-y_j=L$ and the spread of $y$ is at most $L$, then $y_i=\max y$ and $y_j=\min y$. Several coordinates can be equal to $\max y$. Among the permutations that sort $y$ there is one that sends $i$ to the last place, and it gives the case $i=4$.
+
+\leadin{The coordinates.} Such a vector $y$ is, up to a multiple of $\ind$,
+\[
+y=L\,(0,\;x_1,\;x_1+x_2,\;x_1+x_2+x_3),\qquad x_0=1-x_1-x_2-x_3,
+\]
+with $x=(x_0,x_1,x_2,x_3)$ in the set $x\ge0$, $x_0+x_1+x_2+x_3=1$, where $x\ge0$ means that every coordinate is nonnegative. The argument $Y=\frac4L(y-\bar y\,\ind)$ of $\Pi$ is then
+\begin{equation}\label{eq:Yx}
+Y=(-3x_1-2x_2-x_3,\;x_1-2x_2-x_3,\;x_1+2x_2-x_3,\;x_1+2x_2+3x_3) .
+\end{equation}
+
+\leadin{The inequalities.} Let $\Pi_r$ be the part of $\Pi$ of degree $r$, let $Z_J=4\,\ind_J-\abs J\,\ind$ for a set $J$ of experts, so that $Z_{\{4\}}=(-1,-1,-1,3)$. Since $\sum_rr\,\Pi_r(Y)=\Pi'(Y)[Y]$, the chain rule gives, with $\Psi^\circ(y)=\Psi'(y)[y]-\Psi(y)$,
+\begin{gather*}
+2^{46}\,\Psi^\circ(y)=\sum_r(r-1)\,\Pi_r(Y),\\
+2^{46}\,\Psi''(y)[\ind_J,\ind_J]=\frac1{L^2}\,\Pi''(Y)[Z_J,Z_J],\qquad2^{46}\,\partial_4\Psi(y)=\frac1L\,\Pi'(Y)[Z_{\{4\}}] .
+\end{gather*}
+After multiplication by positive integers, the three cases above are the inequalities
+\begin{gather}
+25\sum_r(r-1)\,\Pi_r(Y)-9\,\Pi''(Y)[Z_J,Z_J]\ge0\qquad\text{for the eight sets }J\subset\{1,2,3\},\label{eq:ten1}\\
+12\cdot10^5\,\Pi(Y)+2^{46}\left(12\cdot99999-5\cdot10^5\,(3x_1+2x_2+x_3)\right)\ge0,\label{eq:ten2}\\
+12\,\Pi'(Y)[Z_{\{4\}}]-5\cdot2^{46}>0\qquad\text{if }x_0=0.\label{eq:ten3}
+\end{gather}
+By \eqref{eq:Yx} the left sides are polynomials in $x$ with integer coefficients. Multiply each of their terms by the power of $x_0+x_1+x_2+x_3$ that brings its degree to $16$. This changes nothing where the sum of the $x_i$ is $1$, and it gives ten homogeneous polynomials of degree $16$, which have to be nonnegative for $x\ge0$. In the last one $x_0=0$, and it has to be positive for $x\ne0$. For this we prove that it is at least $(x_1+x_2+x_3)^{16}$, so that the tenth polynomial is the difference of the two.
+
+\subsection{Cutting the cone}\label{sec:cone}
+
+Let $v_0,\dots,v_3$ be vectors with nonnegative integer coordinates. The \emph{piece} spanned by them is the set of the $t_0v_0+\dots+t_3v_3$ with $t\ge0$. A homogeneous polynomial $H(x)$ with integer coefficients is, on this piece, a polynomial in $t$ with integer coefficients, and if these are all nonnegative then $H\ge0$ on the piece. If one of them is negative, we cut the piece.
+
+\begin{lemma}\label{lem:cut}\leanmap{HorizonPrices.Four.good_cut, HorizonPrices.Four.good_of_pieces}{HorizonPrices/Upper/Four/Cone.lean}
+Let $i\ne j$, let $a,b\ge1$ be integers and $u=a\,v_i+b\,v_j$. The piece spanned by $v_0,\dots,v_3$ is the union of the piece in which $u$ replaces $v_i$ and the piece in which $u$ replaces $v_j$.
+\end{lemma}
+
+\begin{proof}
+Both pieces are contained in the first one. Conversely let $x=\sum_lt_lv_l$ with $t\ge0$. If $b\,t_i\le a\,t_j$, then $t_iv_i+t_jv_j=\frac{t_i}a\,u+\big(t_j-\frac{b\,t_i}a\big)v_j$. Otherwise $t_iv_i+t_jv_j=\frac{t_j}b\,u+\big(t_i-\frac{a\,t_j}b\big)v_i$.
+\end{proof}
+
+The proof of an inequality is a binary tree. Its root is the cone $x\ge0$, spanned by the four unit vectors, or its face $x_0=0$ for \eqref{eq:ten3}, for which $v_0=0$. Each inner node is a cut $(i,j,a,b)$, and at each leaf the coefficients in $t$ are nonnegative. The polynomials are never divided or rounded. Table~\ref{tab:poly} gives the sizes of the ten trees.
+
+The signs of all the coefficients on a piece are read off one integer.
+
+\begin{lemma}\label{lem:signs}\leanmap{HorizonPrices.Four.coeff_nonneg, HorizonPrices.Four.leaf_spec}{HorizonPrices/Upper/Four/Leaf.lean}
+Let $H$ be a homogeneous polynomial of degree $16$ in $t_0,\dots,t_3$ with integer coefficients, and let $d\ge1$ be an integer such that every coefficient is below $2^{d-1}$ in absolute value. Let
+\[
+z=H\big(1,\,2^d,\,2^{17d},\,2^{289d}\big),\qquad M=\sum_{i=0}^{17^3-1}2^{d-1}\,2^{di} .
+\]
+If $(z+M)\wedge M=M$, where $\wedge$ is the conjunction of the binary digits, then all the coefficients of $H$ are nonnegative.
+\end{lemma}
+
+\begin{proof}
+The monomial $t_0^{e_0}t_1^{e_1}t_2^{e_2}t_3^{e_3}$ of degree $16$ has the value $2^{di}$ with $i=e_1+17e_2+289e_3<17^3$. Different monomials give different $i$, because $e_1$, $e_2$, $e_3\le16$ are the digits of $i$ in base $17$ and determine $e_0$. Let $n_i$ be the coefficient of the monomial of index $i$, and $n_i=0$ if there is none. Then $z+M=\sum_i(n_i+2^{d-1})2^{di}$ with $0<n_i+2^{d-1}<2^d$, so the $n_i+2^{d-1}$ are the digits of $z+M$ in base $2^d$. By the hypothesis the highest binary digit of each of them is $1$, that is $n_i+2^{d-1}\ge2^{d-1}$. This is \decl{HorizonPrices.Four.coeff_nonneg} in the formalization.
+\end{proof}
+
+On each piece the check evaluates the formula of the polynomial, \eqref{eq:ten1}, \eqref{eq:ten2} or \eqref{eq:ten3} with \eqref{eq:poly} and \eqref{eq:Yx}, at the point of the lemma, without expanding it. A number $d$ comes from the same formula at $t=(1,1,1,1)$ with every sign made positive, which bounds the sum of the absolute values of the coefficients.
+
+\begin{table}[htbp]
+\centering
+\caption{The trees of the ten inequalities: the number of pieces at the leaves and the depth.}\label{tab:poly}
+\small
+\begin{tabular}{@{}lcccccccccc@{}}
+\toprule
+ & \multicolumn{8}{c}{\eqref{eq:ten1}, for $J=$} & \eqref{eq:ten2} & \eqref{eq:ten3}\\
+\cmidrule(lr){2-9}
+ & $\emptyset$ & $\{1\}$ & $\{2\}$ & $\{1,2\}$ & $\{3\}$ & $\{1,3\}$ & $\{2,3\}$ & $\{1,2,3\}$ & & \\
+\midrule
+Pieces & $1$ & $50$ & $5$ & $38$ & $4$ & $28$ & $37$ & $7$ & $9$ & $6$\\
+Depth & $0$ & $8$ & $3$ & $11$ & $2$ & $13$ & $10$ & $4$ & $7$ & $3$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of $C_4<1$]
+At each leaf of the ten trees the check of Lemma~\ref{lem:signs} succeeds. This is a computation on integers, which the Lean kernel carries out as in Section~\ref{sec:twocert}. By Lemma~\ref{lem:cut}, \eqref{eq:ten1}, \eqref{eq:ten2} and \eqref{eq:ten3} hold. So $\Psi$ satisfies the hypotheses of Theorem~\ref{thm:potential} for $k=4$, and $C_4\le P=0.99999$. This is \decl{HorizonPrices.expertPrice_four_lt_one} in the formalization.
+\end{proof}

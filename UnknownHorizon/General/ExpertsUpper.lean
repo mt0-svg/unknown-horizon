@@ -424,4 +424,16 @@ theorem experts_upper_beta {k : ℕ} (hk : 2 ≤ k) :
   rw [hST] at hT
   linarith
 
+/-- `experts_upper_beta` without its negative term. -/
+theorem experts_upper {k : ℕ} (hk : 2 ≤ k) :
+    ∃ p : Learner (Fin k → ℝ) (Fin k → ℝ),
+      (∀ (t : ℕ) (past : Fin t → Fin k → ℝ), p t past ∈ stdSimplex ℝ (Fin k)) ∧
+      ∀ ℓ : ℕ → Fin k → ℝ, (∀ t i, 0 ≤ ℓ t i ∧ ℓ t i ≤ 1) → ∀ T : ℕ,
+        expertRegret p ℓ T ≤ expertBeta k / 2 * √(1 + T) + expertConst k / 2 * log (1 + T) := by
+  obtain ⟨p, hp, h⟩ := experts_upper_beta hk
+  refine ⟨p, hp, fun ℓ hℓ T => (h ℓ hℓ T).trans ?_⟩
+  have h1 : 0 ≤ (k : ℝ) / (expInt (expertBeta k) + expInt (expertBeta k / (k - 1))) :=
+    div_nonneg (Nat.cast_nonneg k) (slopeSum_pos hk).le
+  linarith
+
 end UnknownHorizon

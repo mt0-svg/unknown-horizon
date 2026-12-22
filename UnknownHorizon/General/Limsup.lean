@@ -15,8 +15,8 @@ public import Mathlib.Topology.Instances.EReal.Lemmas
 # One infinite sequence against one learner
 
 If no constant below `B`, a number or `∞`, bounds the trees, then every learner has one infinite sequence of losses with
-`N(g_t) = 1` whose regret divided by `√T` has a limsup at least `B` (`exists_limsup`). A finite sequence that beats
-`C √T + M` for every `M` is put after any finite past, whose cost `M` absorbs, with constants `C` increasing to `B`.
+`N(g_t) = 1` whose regret divided by `√T` has a limsup at least `B` (`exists_limsup_of_noBound`). A finite sequence that
+beats `C √T + M` for every `M` is put after any finite past, whose cost `M` absorbs, with constants `C` increasing to `B`.
 -/
 
 open Real Finset Filter
@@ -139,5 +139,17 @@ theorem exists_limsup (hG : Gain H N) {e : G} (he : N e = 1) {F : ℕ → (ℕ �
   have hT0 : (0 : ℝ) < √T := sqrt_pos.2 (by exact_mod_cast (Nat.zero_le j).trans_lt hT)
   rw [← hreal j, EReal.coe_le_coe_iff, le_div_iff₀ hT0]
   exact h2.le
+
+/-- **One infinite sequence**, with no loss of size `1` given: the hypothesis at `C = 0` provides one. -/
+theorem exists_limsup_of_noBound (hG : Gain H N) {F : ℕ → (ℕ → G) → G → ℝ} (hF : GenLearner H F)
+    {b : EReal} (hb : 0 < b) (h : ∀ C : ℝ, 0 ≤ C → (C : EReal) < b → ¬ TreeBound H N C) :
+    ∃ g : ℕ → G, (∀ t, N (g t) = 1) ∧
+      b ≤ limsup (fun T : ℕ => ((totalOf H F g T / √T : ℝ) : EReal)) atTop := by
+  obtain ⟨y, hy⟩ : ∃ y, N y ≠ 0 := by
+    by_contra h0
+    push Not at h0
+    exact h 0 le_rfl (by simpa using hb) (treeBound_of_zero hG h0)
+  obtain ⟨e, he⟩ := hG.exists_unit hy
+  exact exists_limsup hG he hF hb h
 
 end UnknownHorizon

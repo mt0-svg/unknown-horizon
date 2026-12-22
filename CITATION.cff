@@ -1,12 +1,12 @@
 cff-version: 1.2.0
 message: "If you use this work, please cite it as below."
 type: software
-title: "The price of an unknown horizon on a convex body"
+title: "The price of an unknown horizon"
 authors:
   - name: mt0-svg
 repository-code: "https://github.com/mt0-svg/unknown-horizon"
 license: Apache-2.0
-version: v1.0.0
+version: v2.0.0
 date-released: 2026-12-22
 doi: 10.5281/zenodo.25512915
 keywords:
@@ -14,15 +14,20 @@ keywords:
   - prediction with expert advice
   - anytime regret
   - unknown horizon
+  - minimax regret
   - dyadic martingales
   - square function
   - ellipsoids
   - inner product spaces
+  - l_p spaces
+  - potential functions
+  - linear programming duality
+  - certified computation
   - Lean 4
   - formal verification
 preferred-citation:
   type: article
-  title: "The price of an unknown horizon on a convex body"
+  title: "The price of an unknown horizon"
   authors:
     - name: mt0-svg
   doi: 10.5281/zenodo.25512915

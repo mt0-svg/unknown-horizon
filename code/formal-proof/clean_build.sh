@@ -1,6 +1,6 @@
 #!/bin/bash
 # Clean build of the Lean package: the build directory .lake/build is moved aside and every module of
-# UnknownHorizon/ (the vendored code under UnknownHorizon/Vendor included) is compiled again, in dependency
+# UnknownHorizon/ and HorizonPrices/ is compiled again, in dependency
 # order. Mathlib keeps its build (from `lake exe cache get` or an earlier build); only the package is compiled.
 #
 # Order: coreutils tsort of the import lines of the package's modules (imports from outside the package
@@ -63,7 +63,7 @@ clean() { # lake output with the package root and the home directory taken out o
   if [ -n "${HOME:-}" ]; then sed -e "s|$pkg/||g" -e "s|$HOME|~|g"; else sed -e "s|$pkg/||g"; fi
 }
 
-lean_files() { { find UnknownHorizon -name '*.lean' -type f; [ -f UnknownHorizon.lean ] && echo UnknownHorizon.lean; } | LC_ALL=C sort; }
+lean_files() { find UnknownHorizon HorizonPrices -name '*.lean' -type f | LC_ALL=C sort; }
 
 import_pairs() { # "dep mod" for every import of a package module by a package module, and "mod mod" for every module
   awk '
@@ -110,8 +110,8 @@ header() { # $1 comment prefix
   echo "$c $(lean --version 2>&1 | head -1)"
   echo "$c $(lake --version 2>&1 | head -1)"
   echo "$c machine: $(sed -n 's/^model name[[:space:]]*: //p' /proc/cpuinfo | head -1), $(grep -c '^processor' /proc/cpuinfo) logical CPUs, $(gib "$(awk '/^MemTotal:/ { print $2 }' /proc/meminfo)") RAM"
-  echo "$c package: ${#lf[@]} modules; sources sha256 $(set_hash "${all[@]}"); UnknownHorizon $(set_hash "${lf[@]}"), lakefile.toml $(sha256sum lakefile.toml | cut -c1-64), lake-manifest.json $(sha256sum lake-manifest.json | cut -c1-64)"
-  echo "$c (sha256 of a set of files: that of the sha256sum listing of the files, paths from the package root in LC_ALL=C order; UnknownHorizon: the .lean files of UnknownHorizon/, and UnknownHorizon.lean if present)"
+  echo "$c package: ${#lf[@]} modules; sources sha256 $(set_hash "${all[@]}"); Lean files $(set_hash "${lf[@]}"), lakefile.toml $(sha256sum lakefile.toml | cut -c1-64), lake-manifest.json $(sha256sum lake-manifest.json | cut -c1-64)"
+  echo "$c (sha256 of a set of files: that of the sha256sum listing of the files, paths from the package root in LC_ALL=C order; Lean files: those of UnknownHorizon/ and HorizonPrices/)"
 }
 
 # The memory peak of a call: the cgroup of the wrapper when it makes one, else ru_maxrss from /usr/bin/time.

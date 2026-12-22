@@ -12,8 +12,8 @@
 \usepackage{enumitem}
 \usepackage{xurl}
 \hypersetup{pdfauthor={311859884+mt0-svg@users.noreply.github.com},
-            pdftitle={The price of an unknown horizon on a convex body},
-            pdfkeywords={online linear optimization, prediction with expert advice, anytime regret, unknown horizon, dyadic martingales, square function, ellipsoids, inner product spaces, confluent hypergeometric function},
+            pdftitle={The price of an unknown horizon},
+            pdfkeywords={online linear optimization, prediction with expert advice, anytime regret, unknown horizon, dyadic martingales, square function, ellipsoids, inner product spaces, l_p spaces, potential functions, linear programming duality, certified computation},
             bookmarksnumbered=true}
 \hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue}
 \emergencystretch=3em
@@ -55,17 +55,19 @@
 \newcommand{\cL}{\mathcal{L}}
 \newcommand{\cT}{\mathcal{T}}
 \newcommand{\cB}{\mathcal{B}}
+\newcommand{\ind}{\mathbf 1}
+\DeclareMathOperator{\pos}{pos}
 % The lower-order constant of the learner of the martingale theorem, one place for the whole paper.
 \newcommand{\lowerconst}[1]{\left(4\,#1+28\right)}
 
 \begin{document}
 
-\title[The price of an unknown horizon]{The price of an unknown horizon on a convex body}
+\title{The price of an unknown horizon}
 \author{\Name[M]{{\authorlink}}}
 
 \maketitle
 
-\input{sec-0-abstract}
+\input{sec-00-abstract}
 
 \begin{center}
 \small
@@ -73,30 +75,36 @@
 \begin{tabular}{>{\raggedright\arraybackslash}p{0.2\textwidth} >{\raggedright\arraybackslash}p{0.7\textwidth}}
 \rowcolor{black!6}
 \multicolumn{2}{>{\raggedright\arraybackslash}p{0.93\textwidth}}{\textit{This is AI-generated research: the results, proofs and code were found and written by AI. Credit goes to all the humans whose work it builds on.}}\\
-\badge{leangreen}{Proved in Lean 4} & All the theorems of this paper are proved in Lean~4 with Mathlib, with no hypothesis and only the standard axioms (the main ones are \decl{UnknownHorizon.bodyPrice_eq_martingaleConst} and \decl{UnknownHorizon.K1}).\\
+\badge{leangreen}{Proved in Lean 4} & All the theorems of this paper are proved in Lean~4 with Mathlib, with no hypothesis beyond those of their statements, and only the standard axioms (the main ones are \decl{UnknownHorizon.bodyPrice_eq_martingaleConst_sup}, \decl{UnknownHorizon.K1_ellipsoid}, \decl{HorizonPrices.price_ell}, \decl{HorizonPrices.expertPrice_le_of_potential}, \decl{HorizonPrices.expertPrice_four_gt} and \decl{HorizonPrices.expertPrice_four_lt_one}).\\
 \rowcolor{black!6}
-\multicolumn{2}{>{\raggedright\arraybackslash}p{0.93\textwidth}}{Lean proofs, code and the \TeX{} source: \href{\repo}{\texttt{github.com/mt0-svg/unknown-horizon}}}\\
+\multicolumn{2}{>{\raggedright\arraybackslash}p{0.93\textwidth}}{Lean proofs, certificates and the \TeX{} source: \href{\repo}{\texttt{github.com/mt0-svg/unknown-horizon}}}\\
 \end{tabular}
 \end{center}
 
-{\leftskip 20pt\rightskip 20pt \small\noindent{\bfseries MSC 2020:} Primary 68Q32; Secondary 46C15, 52A20, 60G42, 91A25\par}\vskip 0.25ex
+{\leftskip 20pt\rightskip 20pt \small\noindent{\bfseries MSC 2020:} Primary 68Q32; Secondary 46B20, 46C15, 52A20, 60G42, 90C05, 91A25\par}\vskip 0.25ex
 
 \begin{keywords}
-Online linear optimization; prediction with expert advice; anytime regret; unknown horizon; dyadic martingales; square function; ellipsoids; inner product spaces; confluent hypergeometric function.
+Online linear optimization; prediction with expert advice; anytime regret; unknown horizon; dyadic martingales; square function; ellipsoids; inner product spaces; $\ell_p$ spaces; potential functions; linear programming duality; certified computation.
 \end{keywords}
 
 \clearpage
 
-\input{sec-1-intro}
-\input{sec-2-martingale}
-\input{sec-3-onevar}
-\input{sec-4-lower}
-\input{sec-5-upper}
-\input{sec-6-experts}
-
-\input{sec-8-plane}
-\input{sec-9-open}
-\input{sec-10-formal}
+\input{sec-01-intro}
+\input{sec-02-martingale}
+\input{sec-03-onevar}
+\input{sec-04-lower}
+\input{sec-05-upper}
+\input{sec-06-lp-above}
+\input{sec-07-lp-below}
+\input{sec-08-lp}
+\input{sec-09-experts}
+\input{sec-10-plane}
+\input{sec-11-gain}
+\input{sec-12-potentials}
+\input{sec-13-flows}
+\input{sec-14-belowone}
+\input{sec-15-open}
+\input{sec-16-formal}
 
 \section*{Contact}
 Questions, corrections and comments are welcome as issues on the repository: \url{\repo/issues/new/choose}.

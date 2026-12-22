@@ -1,0 +1,15 @@
+{
+  "challenge_module": "HorizonPrices.ChallengePoly",
+  "solution_module": "HorizonPrices.Solution",
+  "theorem_names": [
+    "HorizonPrices.exists_polyPotential",
+    "HorizonPrices.expertPrice_eq_iInf_polyPotential"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true,
+  "lean_kernel": false
+}

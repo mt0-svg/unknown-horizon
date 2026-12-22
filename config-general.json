@@ -20,6 +20,8 @@
     "UnknownHorizon.three_experts_lower",
     "UnknownHorizon.three_experts_upper",
     "UnknownHorizon.bodyPrice_eq_martingaleConst",
+    "UnknownHorizon.bodyPrice_eq_martingaleConst_sup",
+    "UnknownHorizon.bodyPrice_bounds",
     "UnknownHorizon.bodyPrice_attained",
     "UnknownHorizon.bodyPrice_le_limsup",
     "UnknownHorizon.bodyPrice_le_limsup_randomized",
@@ -29,7 +31,8 @@
     "UnknownHorizon.expertBeta_unique",
     "UnknownHorizon.expertBeta_two",
     "UnknownHorizon.expertBeta_le",
-    "UnknownHorizon.experts_upper_beta"
+    "UnknownHorizon.experts_upper_beta",
+    "UnknownHorizon.experts_upper"
   ],
   "permitted_axioms": [
     "propext",

@@ -145,6 +145,12 @@ theorem smooth_achieves (D : ℝ)
     (hD : ∀ S g : StrongDual ℝ X, ‖S + g‖ ^ 2 + ‖S - g‖ ^ 2 ≤ 2 * ‖S‖ ^ 2 + 2 * D * ‖g‖ ^ 2) :
     Achieves X (gamma * √D) := sorry
 
+/-- Smooth dual norms: `C(X) ≤ γ √D`. No sign of `D` is needed: if some loss is not `0`, the hypothesis gives `D ≥ 1`,
+and otherwise the price is at most `0`. -/
+theorem price_le_smooth (D : ℝ)
+    (hD : ∀ S g : StrongDual ℝ X, ‖S + g‖ ^ 2 + ‖S - g‖ ^ 2 ≤ 2 * ‖S‖ ^ 2 + 2 * D * ‖g‖ ^ 2) :
+    price X ≤ ((gamma * √D : ℝ) : EReal) := sorry
+
 end Normed
 
 end UnknownHorizon

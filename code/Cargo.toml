@@ -1,0 +1,37 @@
+[package]
+name = "certificates"
+version = "1.0.0"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+
+[dependencies]
+clarabel = "=0.11.1"
+num-bigint = "=0.4.8"
+
+# The flows for four and five experts (Section 13 of the paper): the search, and the conversion to a Lean file.
+[[bin]]
+name = "flow-search"
+path = "flows/search.rs"
+
+[[bin]]
+name = "flow-lean"
+path = "flows/intervals.rs"
+
+# The polynomial for four experts (Section 14): the linear program, the exact check that finds the points where it fails,
+# the search of the ten trees, and the conversion to Lean files.
+[[bin]]
+name = "polynomial-search"
+path = "polynomial/src/search.rs"
+
+[[bin]]
+name = "polynomial-check"
+path = "polynomial/src/check.rs"
+
+[[bin]]
+name = "polynomial-trees"
+path = "polynomial/src/trees.rs"
+
+[[bin]]
+name = "polynomial-lean"
+path = "polynomial/src/lean.rs"

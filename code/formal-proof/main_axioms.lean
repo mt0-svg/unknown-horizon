@@ -1,3 +1,4 @@
+import HorizonPrices.Solution
 import UnknownHorizon.Solution
 
 -- The axioms of the theorems of the files config*.json. Run from the package root:
@@ -23,6 +24,7 @@ import UnknownHorizon.Solution
 #print axioms UnknownHorizon.defect_le_limsup_randomized
 #print axioms UnknownHorizon.smooth_upper
 #print axioms UnknownHorizon.smooth_achieves
+#print axioms UnknownHorizon.price_le_smooth
 #print axioms UnknownHorizon.lam_unique
 #print axioms UnknownHorizon.lam_zero
 #print axioms UnknownHorizon.lam_one_bounds
@@ -53,6 +55,8 @@ import UnknownHorizon.Solution
 #print axioms UnknownHorizon.three_experts_lower
 #print axioms UnknownHorizon.three_experts_upper
 #print axioms UnknownHorizon.bodyPrice_eq_martingaleConst
+#print axioms UnknownHorizon.bodyPrice_eq_martingaleConst_sup
+#print axioms UnknownHorizon.bodyPrice_bounds
 #print axioms UnknownHorizon.bodyPrice_attained
 #print axioms UnknownHorizon.bodyPrice_le_limsup
 #print axioms UnknownHorizon.bodyPrice_le_limsup_randomized
@@ -63,8 +67,35 @@ import UnknownHorizon.Solution
 #print axioms UnknownHorizon.expertBeta_two
 #print axioms UnknownHorizon.expertBeta_le
 #print axioms UnknownHorizon.experts_upper_beta
+#print axioms UnknownHorizon.experts_upper
 #print axioms UnknownHorizon.bodyPrice_le_ellipsoid
 #print axioms UnknownHorizon.expertPrice_bounds
 #print axioms UnknownHorizon.expertPrice_two
 #print axioms UnknownHorizon.expertPrice_three
 #print axioms UnknownHorizon.triangle_price
+#print axioms HorizonPrices.omega_unique
+#print axioms HorizonPrices.omega_one
+#print axioms HorizonPrices.omega_bounds
+#print axioms HorizonPrices.smooth_q_upper
+#print axioms HorizonPrices.price_le_omega
+#print axioms HorizonPrices.omega_le_price
+#print axioms HorizonPrices.price_ell
+#print axioms HorizonPrices.price_ell_top
+#print axioms HorizonPrices.ell_known_upper
+#print axioms HorizonPrices.ell_known_lower
+#print axioms HorizonPrices.knownPrice_ell
+#print axioms HorizonPrices.omega_sub_gamma
+#print axioms HorizonPrices.ell_price_le_defect
+#print axioms HorizonPrices.defect_exponent_optimal
+#print axioms HorizonPrices.expertPrice_gain
+#print axioms HorizonPrices.experts_limsup_gain
+#print axioms HorizonPrices.expertPrice_eq_iff
+#print axioms HorizonPrices.expertPrice_four_gt
+#print axioms HorizonPrices.expertPrice_five_gt
+#print axioms HorizonPrices.experts_upper_of_potential
+#print axioms HorizonPrices.expertPrice_le_of_potential
+#print axioms HorizonPrices.expertPrice_four_lt_one
+#print axioms HorizonPrices.expertPrice_lt_beta
+#print axioms HorizonPrices.expertPrice_eq_beta_iff
+#print axioms HorizonPrices.exists_polyPotential
+#print axioms HorizonPrices.expertPrice_eq_iInf_polyPotential

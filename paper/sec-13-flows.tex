@@ -1,0 +1,169 @@
+\section{Flows: lower bounds for four and five experts}\label{sec:certificates}
+
+This section proves that $C_4>0.99$ and $C_5>1.065$, the lower bounds of Theorem~\ref{thm:fourfive}. By Theorem~\ref{thm:mart}(a), $C_k$ is half the least number that bounds the martingales, so it is enough to exhibit one good adversary. The adversary plays a walk on integer scores. Theorem~\ref{thm:check} reads a lower bound off the walk, when the walk is given by finite data that pass a finite check, and Section~\ref{sec:twocert} describes the data for four and five experts. The setting and the notation $A$, $N$, $\ind$ are those of Section~\ref{sec:experts}, $C\ge0$ bounds the martingales and $v$ is the value \eqref{eq:value}.
+
+\subsection{What stopping leaves}\label{sec:excess}
+
+Let $s\in\R^k$ be the scores of the experts: the higher the score, the lower the total cost. The corresponding sum of losses is $-2s$, for which $A(-2s)=2\big(\max_is_i-\bar s\big)$. Let
+\begin{equation}\label{eq:excess}
+U(s,w)=v(-2s,w)-A(-2s)+C\sqrt w\qquad(s\in\R^k,\ w\ge0).
+\end{equation}
+This is what the adversary has above the gain that it gets by stopping at once. For a set $J$ of experts let $J^c$ be its complement. We say that $J$ \emph{separates the leaders} of $s$ if $J$ and $J^c$ both contain an expert $i$ with $s_i=\max_js_j$, and let $\chi_J(s)=1$ in that case and $\chi_J(s)=0$ otherwise.
+
+The next lemma gives the properties of $U$ that the proof of Theorem~\ref{thm:check} uses.
+
+\begin{lemma}\label{lem:excess}\leanmap{HorizonPrices.Flow.excess_nonneg, HorizonPrices.Flow.excessR_step, HorizonPrices.Flow.excess_move, HorizonPrices.Flow.excess_double, HorizonPrices.Flow.excessR_const, HorizonPrices.Flow.excessR_perm}{HorizonPrices/Experts/Flow/Excess.lean}
+For $s\in\R^k$, $w\ge0$ and $J\subset\{1,\dots,k\}$:
+\begin{enumerate}[label=(\alph*),nosep]
+\item $U(s,w)\ge0$;
+\item $U(s,w)\ge\frac12\big(U(s+\ind_J,w+1)+U(s+\ind_{J^c},w+1)\big)+\chi_J(s)-C\big(\sqrt{w+1}-\sqrt w\big)$;
+\item $U(2s,4w)=2\,U(s,w)$;
+\item $U(\cdot,w)$ does not change when a multiple of $\ind$ is added or when the coordinates are permuted.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) This is Lemma~\ref{lem:value}(a). (d) This is Lemma~\ref{lem:sym}(b), as $A$ has the same symmetries. (c) This is Lemma~\ref{lem:value}(d) with $\rho=2$, as the two other terms are multiplied by $2$ as well.
+
+(b) The loss $g=\ind_J-\ind_{J^c}$ has $N(g)\le1$, and $-2(s+\ind_J)=-2s-g-\ind$, $-2(s+\ind_{J^c})=-2s+g-\ind$. By Lemma~\ref{lem:value}(c) and~(a) and Lemma~\ref{lem:sym}(b),
+\[
+v(-2s,w)\ge\tfrac12\big(v(-2(s+\ind_J),w+1)+v(-2(s+\ind_{J^c}),w+1)\big) .
+\]
+The means of the coordinates of $s+\ind_J$ and of $s+\ind_{J^c}$ add up to $2\bar s+1$, so that
+\[
+\tfrac12\big(A(-2(s+\ind_J))+A(-2(s+\ind_{J^c}))\big)-A(-2s)=\max(s+\ind_J)+\max(s+\ind_{J^c})-2\max s-1 .
+\]
+Each of the two maxima on the right is at least $\max s$. One of them is at least $\max s+1$, and both are if $J$ separates the leaders. So the right side is at least $\chi_J(s)$, and the claim follows from \eqref{eq:excess}. The form for a class of moves used below is \decl{HorizonPrices.Flow.excess_move} in the formalization.
+\end{proof}
+
+\subsection{A flow over one period}\label{sec:flow}
+
+By Lemma~\ref{lem:excess}(d) we may take the scores modulo $\ind$ and up to permutations. Put a mass $\mu(s)\ge0$ on finitely many integer scores $s$ at the clock $W_0$, and let it move while the clock goes from $W_0$ to $4W_0$: at each clock $w$ a part of the mass at $s$ leaves for the clock $w+1$, half of it to $s+\ind_J$ and half to $s+\ind_{J^c}$, for a set $J$ that depends on $s$ and $w$. The rest is lost, which corresponds to an adversary who stops. By Lemma~\ref{lem:excess}(a) and~(b), the sum of $U$ weighted by the mass decreases during the clock $w$ by at least
+\[
+(\text{mass that moves and separates the leaders})-C\left(\sqrt{w+1}-\sqrt w\right)(\text{mass that moves}) .
+\]
+Suppose that the flow reproduces its start at twice the scale: at the clock $4W_0$ the mass at $2s$ is at least $\frac12\mu(s)$. By Lemma~\ref{lem:excess}(c), $\frac12\mu(s)\,U(2s,4W_0)=\mu(s)\,U(s,W_0)$, so that the weighted sum at the clock $4W_0$ is at least that at the clock $W_0$. The two sums cancel. Over the period, the total mass that separates the leaders is then at most $C$ times the total of $\big(\sqrt{w+1}-\sqrt w\big)$ over the mass that moves, and this bounds $C$ from below by the ratio of two finite sums.
+
+Such a flow can lose half of its mass during a period and still reproduce its start, because one unit of mass at the clock $4W_0$ and the scale $2$ is worth two units at the clock $W_0$. In the language of linear programming, it is a feasible solution of the dual program, whose constraints are the balance of the mass, and the scaling identifies the end of the period with its start.
+
+\subsection{The certificate and its check}\label{sec:check}
+
+A certificate describes a flow with integer masses in which every state that moves sends half of its mass, rounded down, to each of its two children. The masses are not part of the data, since the check computes them from the start. All the masses at one clock are the digits of one large integer, so that one operation on integers moves many states at once.
+
+\leadin{States and positions.} A \emph{state} is a sequence $\delta=(\delta_1,\dots,\delta_{k-1})$ of integers $\delta_r\ge0$. It stands for the scores $s_1\ge\dots\ge s_k=0$ with the gaps $\delta_r=s_r-s_{r+1}$. Given integers $b_1,\dots,b_{k-1}\ge2$, the \emph{bases}, the \emph{position} of $\delta$ is
+\begin{equation}\label{eq:pos}
+\pos(\delta)=\sum_{r=1}^{k-1}\delta_r\,b_1\cdots b_{r-1} .
+\end{equation}
+If $\delta_r<b_r$ for every $r$, the $\delta_r$ are the digits of $\pos(\delta)$ in the mixed bases $b_r$, and different states have different positions.
+
+\leadin{Masses.} Let $d\ge1$ be an integer. A function $\mu\ge0$ on the positions, with integer values and finite support, is written as the integer
+\begin{equation}\label{eq:pack}
+[\mu]=\sum_{i\ge0}\mu(i)\,2^{di} .
+\end{equation}
+If $\mu(i)<2^d$ for every $i$, the $\mu(i)$ are the digits of $[\mu]$ in base $2^d$. We write $\abs\mu=\sum_i\mu(i)$.
+
+\leadin{Classes of moves.} A \emph{class} is a set $J$ of ranks in $\{1,\dots,k\}$ and a list of exchanges of neighbouring ranks $r$, $r+1$. The exchanges, applied one after the other to $J^c$, give a set $J'$. A state $\delta$ is \emph{allowed} for the class if
+\begin{itemize}[nosep]
+\item $\delta_r=0$ for every exchange of $r$ and $r+1$ in the list;
+\item $\delta_r\ge1$ if $r\notin J$ and $r+1\in J$, and also if $r\notin J'$ and $r+1\in J'$;
+\item $\delta_r\le b_r-2$ for every $r$.
+\end{itemize}
+By the first condition the exchanges permute equal scores, so $s+\ind_{J'}$ is a permutation of $s+\ind_{J^c}$. By the second the coordinates of $s+\ind_J$ and of $s+\ind_{J'}$ are in decreasing order, and by the third their gaps are below the bases. The positions of the two children are those of $\delta$ shifted by $z_J$ and $z_{J'}$, where
+\begin{equation}\label{eq:shift}
+z_J=\sum_{r=1}^{k-1}\big(\ind_J(r)-\ind_J(r+1)\big)\,b_1\cdots b_{r-1} .
+\end{equation}
+Let $\chi=1$ if the rank $1$ is in $J$ and in $J'$, and $\chi=0$ otherwise. If $\chi=1$, then $J$ separates the leaders of every allowed state, since the rank $1$ comes, through the exchanges, from an expert of $J^c$ with the same score. Finally let $M$ be the integer whose digits in base $2^d$ are $2^{d-1}-1$ at the positions of the allowed states and $0$ elsewhere.
+
+\begin{definition}\label{def:certificate}\leanmap{HorizonPrices.Flow.Cert, HorizonPrices.Flow.Cert.check, HorizonPrices.Flow.runs, HorizonPrices.Flow.step, HorizonPrices.Flow.back}{HorizonPrices/Experts/Flow/Check.lean}
+A \emph{certificate} for $k$ experts consists of
+\begin{itemize}[nosep]
+\item an integer $a\ge1$, the \emph{claim}; integers $d\ge1$ and $W_0\ge1$; bases $b_1,\dots,b_{k-1}\ge2$; a list of classes;
+\item the \emph{start}, a list of pairs $(\delta,n)$ of a state and an integer $n\ge0$, half of its mass;
+\item for each clock $w=W_0,\dots,4W_0-1$, two integers $\sigma_w,\sigma_w'\ge0$ and a list of \emph{entries}, each of them a class and a list of intervals of positions.
+\end{itemize}
+The check starts from $R=\sum2n\,2^{d\pos(\delta)}$, the sum over the start, and from $H=0$. At each clock $w$ in turn it sets $R'=0$ and $n_w=0$, and for each entry, with $M$, $J$, $J'$ and $\chi$ those of its class and $Q$ the sum of $(2^d-1)\,2^{di}$ over the positions $i$ of its intervals, it computes
+\begin{equation}\label{eq:entry}
+X=\left\lfloor\frac R2\right\rfloor\wedge Q\wedge M,\qquad y=X\bmod(2^d-1),
+\end{equation}
+where $\wedge$ is the conjunction of the binary digits, and it replaces
+\[
+R\text{ by }R-2X,\qquad R'\text{ by }R'+2^{dz_J}X+2^{dz_{J'}}X,\qquad n_w\text{ by }n_w+y,\qquad H\text{ by }H+\chi\,y .
+\]
+After the last entry of the clock, $R'$ becomes the new $R$. The certificate is \emph{accepted} if
+\begin{enumerate}[label=(\roman*),nosep]
+\item $2\delta_r+1\le b_r$ for every state $\delta$ of the start and every $r$, and $\sum2n<2^{d-1}$, the sum over the start;
+\item $\sigma_w^2\le10^{18}\,w$ and $10^{18}\,(w+1)\le\sigma_w'^2$ for every clock $w$;
+\item after the last clock, the numbers $n$ of the start can be taken from $R$ at the doubled states: for the pairs $(\delta,n)$ one after the other, the digit of $R$ in base $2^d$ at the position $\pos(2\delta)$ is at least $n$, and $n\,2^{d\pos(2\delta)}$ is subtracted from $R$;
+\item $H\ge1$ and $2a\sum_wn_w(\sigma_w'-\sigma_w)\le10^{15}H$.
+\end{enumerate}
+\end{definition}
+
+The number $X$ in \eqref{eq:entry} is half of the mass, rounded down, at the states of the entry, all of them at once, when these states are allowed and the intervals are disjoint. The proof needs neither condition. It uses Lemma~\ref{lem:digits}(a) only, which holds for every integer $Q\ge0$. In (ii) the square roots enter through their squares only, so that the check is a computation on integers. Condition (iii) says that the flow reproduces its start at twice the scale, and (iv) compares the two sums of Section~\ref{sec:flow}.
+
+\begin{theorem}\label{thm:check}\leanmap{HorizonPrices.le_expertPrice_of_check, HorizonPrices.Flow.bound_of_check, HorizonPrices.Flow.runs_spec, HorizonPrices.Flow.back_spec}{HorizonPrices/Experts/FourFive.lean, HorizonPrices/Experts/Flow/Sound.lean}
+Let $k\ge2$. If a certificate for $k$ experts with the claim $a$ is accepted, then $C_k\ge a/10^6$.
+\end{theorem}
+
+The proof uses two facts on digits.
+
+\begin{lemma}\label{lem:digits}\leanmap{HorizonPrices.Flow.extract, HorizonPrices.Flow.val_mod}{HorizonPrices/Experts/Flow/Pack.lean}
+Let $d\ge1$, and let $\mu\ge0$ be a function on the positions, with integer values and finite support.
+\begin{enumerate}[label=(\alph*),nosep]
+\item If $\mu(i)<2^d$ for every $i$, and if every digit of the integer $M\ge0$ in base $2^d$ is below $2^{d-1}$, then for every integer $Q\ge0$ we have $\lfloor\frac{[\mu]}2\rfloor\wedge Q\wedge M=[x]$ for a function $x\ge0$ with $2x(i)\le\mu(i)$ for every $i$, and $x(i)=0$ where the digit of $M$ is $0$.
+\item If $\abs\mu<2^d-1$, then $[\mu]\bmod(2^d-1)=\abs\mu$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $x(i)$ be the digits of the left side in base $2^d$. The $d-1$ lower binary digits of the digit $i$ of $\lfloor\frac{[\mu]}2\rfloor$ are those of $\lfloor\frac{\mu(i)}2\rfloor$. The highest one comes from $\mu(i+1)$, and $M$ has a $0$ there. A conjunction does not increase a number, so $x(i)\le\lfloor\frac{\mu(i)}2\rfloor$. (b) As $2^{di}\equiv1$ modulo $2^d-1$, $[\mu]\equiv\abs\mu$. The two parts are \decl{HorizonPrices.Flow.extract} and \decl{HorizonPrices.Flow.val_mod} in the formalization.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:check}]
+Let $C\ge0$ bound the martingales. We show that $C\ge2a/10^6$. By Theorem~\ref{thm:mart}(a) the price of the simplex is then at least $2a/10^6$, and $C_k$ is half of it. For a position $i$ let $U(i,w)$ be the value of $U(\cdot,w)$ at the state whose gaps are the digits of $i$ in the bases $b_r$, and for a mass $\mu$ let $\ip{\mu,U_w}=\sum_i\mu(i)\,U(i,w)$.
+
+\emph{The masses.} Let $m_0=\sum2n<2^{d-1}$ be the mass of the start. At every moment of the check, $R=[\mu]$ and $R'=[\mu']$ for two masses with $\abs\mu+\abs{\mu'}\le m_0$. This holds at the start. If it holds before an entry, every value of $\mu$ is below $2^d$, and Lemma~\ref{lem:digits}(a) gives $X=[x]$ with $2x\le\mu$ and $x$ supported on allowed states. Then $R-2X=[\mu-2x]$, and what $R'$ receives is $[x']+[x'']$, where $x'$ and $x''$ are the mass $x$ moved to the two children. The total mass does not change. As $2\abs x\le m_0<2^{d-1}$, Lemma~\ref{lem:digits}(b) gives $y=\abs x$. At the end of the clock $\mu$ is dropped.
+
+\emph{One entry.} Let $i$ be the position of an allowed state and $i'$, $i''$ those of its children. By Lemma~\ref{lem:excess}(b) and~(d),
+\[
+U(i,w)\ge\tfrac12\big(U(i',w+1)+U(i'',w+1)\big)+\chi-C\left(\sqrt{w+1}-\sqrt w\right) .
+\]
+Multiply by $2x(i)$ and add over $i$. The number
+\[
+\ip{\mu,U_w}+\ip{\mu',U_{w+1}}+2H-2C\left(\sqrt{w+1}-\sqrt w\right)n_w
+\]
+does not increase when an entry is applied.
+
+\emph{The clocks.} At the end of the clock $w$ drop $\ip{\mu,U_w}$, which is nonnegative by Lemma~\ref{lem:excess}(a). By (ii), $\sqrt{w+1}-\sqrt w\le10^{-9}(\sigma_w'-\sigma_w)$. Let $\mu_{W_0}$ and $\mu_{4W_0}$ be the masses at the start and after the last clock, and $\Delta=\sum_wn_w(\sigma_w'-\sigma_w)$. Adding over the clocks, with the last value of $H$,
+\begin{equation}\label{eq:sumclocks}
+\ip{\mu_{4W_0},U_{4W_0}}+2H-2\cdot10^{-9}\,C\,\Delta\le\ip{\mu_{W_0},U_{W_0}} .
+\end{equation}
+
+\emph{The return.} By (i) the gaps of $\delta$ and of $2\delta$ are below the bases for every state $\delta$ of the start. By (iii), $U\ge0$ and Lemma~\ref{lem:excess}(c), the sums being over the start,
+\[
+\ip{\mu_{4W_0},U_{4W_0}}\ge\sum n\,U(2\delta,4W_0)=\sum2n\,U(\delta,W_0)=\ip{\mu_{W_0},U_{W_0}} .
+\]
+
+\emph{The bound.} So \eqref{eq:sumclocks} gives $10^9H\le C\Delta$. By (iv), $H\ge1$, hence $\Delta>0$, and $2a\Delta\le10^{15}H\le10^6C\Delta$, that is $C\ge2a/10^6$. The theorem is \decl{HorizonPrices.le_expertPrice_of_check} in the formalization, for every $k$.
+\end{proof}
+
+\subsection{The two certificates}\label{sec:twocert}
+
+Table~\ref{tab:cert} gives the parameters of the two certificates. In both, $d=29$, so a mass is a digit in base $2^{29}$, and the masses at one clock form an integer of at most $4.3$ kilobytes for four experts and $18$ kilobytes for five.
+
+\begin{table}[htbp]
+\centering
+\caption{The two certificates. The entries and the intervals are counted over all the clocks.}\label{tab:cert}
+\small
+\begin{tabular}{@{}ccccrrrc@{}}
+\toprule
+$k$ & $W_0$ & Clocks & Bases & Classes & Entries & Intervals & Claim $a$\\
+\midrule
+$4$ & $25$ & $25$ to $99$ & $14,5,17$ & $17$ & $567$ & $2452$ & $990030$\\
+$5$ & $12$ & $12$ to $47$ & $10,5,11,9$ & $38$ & $470$ & $2331$ & $1066018$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{proof}[Proof of the lower bounds of Theorem~\ref{thm:fourfive}]
+The two certificates are accepted. This is a computation on integers, which the Lean kernel carries out: it evaluates the function that performs the check and finds the value ``true'', without compiled code. By Theorem~\ref{thm:check}, $C_4\ge0.990030$ and $C_5\ge1.066018$. In the formalization the two computations are \decl{HorizonPrices.Flow.cert4_check} and \decl{HorizonPrices.Flow.cert5_check}, and the two bounds are \decl{HorizonPrices.expertPrice_four_gt} and \decl{HorizonPrices.expertPrice_five_gt}.
+\end{proof}

@@ -1,0 +1,27 @@
+{
+  "challenge_module": "HorizonPrices.Challenge",
+  "solution_module": "HorizonPrices.Solution",
+  "theorem_names": [
+    "HorizonPrices.omega_unique",
+    "HorizonPrices.omega_one",
+    "HorizonPrices.omega_bounds",
+    "HorizonPrices.smooth_q_upper",
+    "HorizonPrices.price_le_omega",
+    "HorizonPrices.omega_le_price",
+    "HorizonPrices.price_ell",
+    "HorizonPrices.price_ell_top",
+    "HorizonPrices.ell_known_upper",
+    "HorizonPrices.ell_known_lower",
+    "HorizonPrices.knownPrice_ell",
+    "HorizonPrices.omega_sub_gamma",
+    "HorizonPrices.ell_price_le_defect",
+    "HorizonPrices.defect_exponent_optimal"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true,
+  "lean_kernel": false
+}

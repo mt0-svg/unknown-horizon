@@ -1,7 +1,7 @@
 name = "unknown-horizon"
-version = "1.0.0"
-description = "Online linear optimization with an unknown horizon: the least constant C in a regret C sqrt(T) + o(sqrt(T)) on a convex body is the best constant of a martingale inequality; it is at least gamma = 1.30693, with equality exactly for ellipsoids"
-keywords = ["math", "formal verification", "online learning", "online linear optimization", "expert advice", "martingales", "convex geometry", "inner product spaces"]
+version = "2.0.0"
+description = "Online linear optimization with an unknown horizon: the least constant C in a regret C sqrt(T) + o(sqrt(T)) on a convex set is the best constant of a martingale inequality; on a convex body it is at least gamma = 1.30693, with equality exactly for ellipsoids; on the unit ball of l_p it is the root of an explicit equation for 1 < p <= 2; for experts with costs in [0, 1] it is 2 gamma/3 for three and between 0.99 and 1 for four"
+keywords = ["math", "formal verification", "online learning", "online linear optimization", "expert advice", "martingales", "convex geometry", "inner product spaces", "l_p spaces", "potential functions"]
 license = "Apache-2.0"
 licenseFiles = ["LICENSE", "NOTICE"]
 preferReleaseBuild = true
@@ -18,22 +18,23 @@ name = "mathlib"
 scope = "leanprover-community"
 rev = "v4.34.1"
 
-# The definitions: the constant, learners, regret and price; the sup norm; convex bodies and martingales; experts.
+# The definitions: the constant, learners, regret and price; the sup norm; convex bodies and martingales; experts; the
+# spaces l_p; polynomial potentials.
 [[lean_lib]]
 name = "Statement"
-globs = ["UnknownHorizon.Defs", "UnknownHorizon.DefsSup", "UnknownHorizon.DefsGeneral", "UnknownHorizon.DefsPrices"]
+globs = ["UnknownHorizon.Defs", "UnknownHorizon.DefsSup", "UnknownHorizon.DefsGeneral", "UnknownHorizon.DefsPrices", "HorizonPrices.Defs", "HorizonPrices.DefsPoly"]
 
-# The proofs, and the module All that imports them all.
+# The proofs, and the modules All that import those of each root.
 [[lean_lib]]
 name = "Main"
-globs = ["UnknownHorizon.Gamma", "UnknownHorizon.Kummer", "UnknownHorizon.OneVar", "UnknownHorizon.Duality", "UnknownHorizon.Price", "UnknownHorizon.Upper.+", "UnknownHorizon.Lower.+", "UnknownHorizon.Main", "UnknownHorizon.Sup.+", "UnknownHorizon.General.+", "UnknownHorizon.Prices", "UnknownHorizon.Triangle", "UnknownHorizon.All"]
+globs = ["UnknownHorizon.Gamma", "UnknownHorizon.Kummer", "UnknownHorizon.OneVar", "UnknownHorizon.Duality", "UnknownHorizon.Price", "UnknownHorizon.Upper.+", "UnknownHorizon.Lower.+", "UnknownHorizon.Main", "UnknownHorizon.Sup.+", "UnknownHorizon.General.+", "UnknownHorizon.Prices", "UnknownHorizon.Triangle", "UnknownHorizon.All", "HorizonPrices.Lp.+", "HorizonPrices.Experts.+", "HorizonPrices.Upper.+", "HorizonPrices.All"]
 
-# The statements with `sorry`, which nothing imports, and the module that proves them: the pairs Comparator checks
+# The statements with `sorry`, which nothing imports, and the modules that prove them: the pairs Comparator checks
 # (config*.json).
 [[lean_lib]]
 name = "Challenge"
-globs = ["UnknownHorizon.Challenge", "UnknownHorizon.Challenge.+", "UnknownHorizon.ChallengeSup", "UnknownHorizon.ChallengeGeneral", "UnknownHorizon.ChallengePrices"]
+globs = ["UnknownHorizon.Challenge", "UnknownHorizon.Challenge.+", "UnknownHorizon.ChallengeSup", "UnknownHorizon.ChallengeGeneral", "UnknownHorizon.ChallengePrices", "HorizonPrices.Challenge", "HorizonPrices.Challenge.+", "HorizonPrices.ChallengeExperts", "HorizonPrices.ChallengeUpper", "HorizonPrices.ChallengePoly"]
 
 [[lean_lib]]
 name = "Solution"
-globs = ["UnknownHorizon.Solution"]
+globs = ["UnknownHorizon.Solution", "HorizonPrices.Solution"]

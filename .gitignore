@@ -9,5 +9,6 @@ paper/main.bbl
 paper/main.blg
 paper/main.toc
 paper/main.synctex.gz
+/code/target/
 code/formal-proof/clean_build.out
 code/formal-proof/clean_build_modules.txt

@@ -6,12 +6,14 @@ name: CI
 # manifest), else from the Lake build archive of the latest release, so only the modules that changed and those that
 # import them are compiled; Comparator replays the theorems of each config*.json (one per statement file) and every
 # declaration they depend on, in the kernel the configuration names (nanoda alone with lean_kernel false, the Lean
-# kernel with enable_nanoda false), whatever was restored. Then the checks: every target up to date, the axioms of the theorems of the configurations, a scan of
-# the sources, Comparator and its negative controls (.github/comparator-controls.tsv, when present). The challenge
-# modules are the files Challenge*.lean.
+# kernel with enable_nanoda false), whatever was restored. Then the checks: every target up to date, the axioms of the
+# theorems of the configurations, a scan of the sources, Comparator and its negative controls
+# (.github/comparator-controls.tsv, when present). The package has two roots, and the challenge modules are the files
+# Challenge*.lean of each.
 # The build runs as a chain of up to five jobs. Each one continues the build of the previous one (handed over
 # as the artifact lake-build) for at most 300 minutes, under the 6 hour limit of a job, and the chain stops at
 # the first job that ends it. The last job fails if the build is still not complete.
+# The computation: the data of the certificates are written again and compared with the Lean files (certificates).
 #
 # Every job uploads the complete output of each check and one result line per check as an artifact verify-*, which
 # release.yml collects into the verification archive of a release. A run started by hand on the default branch ends
@@ -47,7 +49,7 @@ permissions:
   contents: read
 
 env:
-  ROOT: UnknownHorizon
+  ROOTS: UnknownHorizon HorizonPrices
   PACKAGE: unknown-horizon
 
 jobs:
@@ -122,18 +124,19 @@ jobs:
             if (match(out, "(^|[^A-Za-z0-9_.'!?])(" W ")([^A-Za-z0-9_'!?]|$)")) print FILENAME ":" FNR ": " $0
           }
           EOF
-          { find "$ROOT" -name '*.lean' ! \( -path "$ROOT/Challenge*.lean" ! -path "$ROOT/Challenge/*" \); [ ! -f "$ROOT.lean" ] || echo "$ROOT.lean"; } | LC_ALL=C sort > files.txt
+          for r in $ROOTS; do find "$r" -name '*.lean' ! \( -path "$r/Challenge*.lean" ! -path "$r/Challenge/*" \); done | LC_ALL=C sort > files.txt
+          for r in $ROOTS; do ls "$r"/Challenge*.lean; done > challenges.txt
           {
-            echo "# Uses of sorry, admit and native_decide outside comments and string literals, in the $(wc -l < files.txt) files of $ROOT/ other than the challenge modules Challenge*.lean, and of admit and native_decide in those (whose statements end in sorry)."
+            echo "# Uses of sorry, admit and native_decide outside comments and string literals, in the $(wc -l < files.txt) files of the roots $ROOTS other than the challenge modules Challenge*.lean, and of admit and native_decide in those (whose statements end in sorry)."
             xargs awk -v W='sorry|admit|native_decide' -f scan.awk < files.txt
-            awk -v W='admit|native_decide' -f scan.awk "$ROOT"/Challenge*.lean
+            xargs awk -v W='admit|native_decide' -f scan.awk < challenges.txt
           } > scan.txt
           cat scan.txt
           hits=$(($(wc -l < scan.txt) - 1))
           echo "# $hits uses" >> scan.txt
           cp scan.txt verify/lean/source-scan.txt
           if [ "$hits" -eq 0 ]; then r=PASS; else r=FAIL; fi
-          printf 'source-scan\tscan of %s/ for sorry, admit and native_decide outside comments\t%s uses\t%s\tlean/source-scan.txt\n' "$ROOT" "$hits" "$r" > verify/results/source-scan.tsv
+          printf 'source-scan\tscan of %s for sorry, admit and native_decide outside comments\t%s uses\t%s\tlean/source-scan.txt\n' "$ROOTS" "$hits" "$r" > verify/results/source-scan.tsv
           [ "$r" = PASS ]
       - uses: actions/upload-artifact@v4
         if: always()
@@ -334,7 +337,7 @@ jobs:
           lake build --no-build Statement Main Challenge Solution > up-to-date.txt 2>&1 || rc=$?
           cat up-to-date.txt
           cp up-to-date.txt verify/lean/up-to-date.txt
-          n=$(grep -E "declaration uses [\`']sorry[\`']" up-to-date.txt | grep -vcE "$ROOT/Challenge[^/]*\.lean" || true)
+          n=$(grep -E "declaration uses [\`']sorry[\`']" up-to-date.txt | grep -vcE "(${ROOTS// /|})/Challenge[^/]*\.lean" || true)
           if [ "$rc" -eq 0 ] && [ "$n" -eq 0 ]; then r=PASS; else r=FAIL; fi
           printf 'up-to-date\tlake build --no-build Statement Main Challenge Solution\t%s sorry warnings outside the challenge modules\t%s\tlean/up-to-date.txt\n' "$n" "$r" > verify/results/up-to-date.tsv
           [ "$rc" -ne 0 ] || echo "built=true" >> "$GITHUB_OUTPUT"
@@ -361,7 +364,8 @@ jobs:
           printf 'axioms\tlake env lean code/formal-proof/main_axioms.lean\t%s theorems\t%s\tlean/axioms.txt\n' \
             "$(grep -c 'depends on axioms' axioms.txt)" "$r" > verify/results/axioms.tsv
           [ "$r" = PASS ]
-      # For the badges: the hypotheses of the theorem of config.json and its axioms.
+      # For the badge Lean Proved: the hypotheses of the theorems that set no condition, and the axioms of the theorems of
+      # every config*.json.
       - name: code/formal-proof/facts.lean
         id: facts
         shell: bash
@@ -427,10 +431,9 @@ jobs:
           name: lake-build
           path: .lake/build
       # Comparator trusts the challenge module, so it is compiled again from its source inside the sandbox.
-      - name: Drop the build outputs of the challenge module
+      - name: Drop the build outputs of the challenge modules
         run: |
-          rm -rfv ".lake/build/lib/lean/$ROOT/Challenge"* .lake/build/lib/lean/"$ROOT"/Challenge*.* \
-            ".lake/build/ir/$ROOT/Challenge"* .lake/build/ir/"$ROOT"/Challenge*.*
+          for r in $ROOTS; do rm -rfv ".lake/build/lib/lean/$r/Challenge"* ".lake/build/ir/$r/Challenge"*; done
 
       # The option lean_kernel of config.json (false: nanoda alone replays the export, the build having run the Lean
       # kernel on every declaration), a patch of this repository on Comparator (.github/comparator-lean-kernel.patch).
@@ -526,8 +529,7 @@ jobs:
             if [ "$n" = 1 ]; then
               cp "$file" "$RUNNER_TEMP/original"
               awk -v o="$old" -v n="$new" '$0 == o { print n; next } { print }' "$RUNNER_TEMP/original" > "$file"
-              rm -rf ".lake/build/lib/lean/$ROOT/Challenge" .lake/build/lib/lean/"$ROOT"/Challenge.* \
-                ".lake/build/ir/$ROOT/Challenge" .lake/build/ir/"$ROOT"/Challenge.*
+              for r in $ROOTS; do rm -rf ".lake/build/lib/lean/$r/Challenge"* ".lake/build/ir/$r/Challenge"*; done
               { echo "control $name: in $file only, the line"; echo "  $old"; echo "is changed to"; echo "  $new"
                 echo "lines that differ from the original: $(diff "$RUNNER_TEMP/original" "$file" | grep -c '^>')"
               } > "$log"
@@ -581,11 +583,41 @@ jobs:
           name: verify-comparator
           path: verify/
 
+  # The files of data that the Lean kernel checks, written again by the programs of code/ and compared byte for byte.
+  certificates:
+    name: Data of the certificates
+    needs: changes
+    if: needs.changes.outputs.compute == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+      - name: Rust
+        run: rustup toolchain install 1.99.1 --profile minimal && rustup default 1.99.1
+      - name: code/certificates.sh
+        shell: bash
+        run: |
+          set -u
+          mkdir -p verify/certificates verify/results verify/versions
+          rustc --version > verify/versions/rust.txt
+          rc=0
+          code/certificates.sh > verify/certificates/certificates.txt 2>&1 || rc=$?
+          cat verify/certificates/certificates.txt
+          if [ "$rc" -eq 0 ]; then r=PASS; else r=FAIL; fi
+          printf 'certificates\tcode/certificates.sh\t%s files identical\t%s\tcertificates/certificates.txt\n' \
+            "$(grep -c '^same ' verify/certificates/certificates.txt)" "$r" > verify/results/certificates.tsv
+          [ "$r" = PASS ]
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: verify-certificates
+          path: verify/
+
   # The three badges of the README, from a run started by hand on the default branch: shields.io endpoint files on the
   # branch badges, and run.html, which sends the links of the README to this run (GitHub Pages serves the branch).
   badges:
     name: Badges
-    needs: [changes, scan, build-1, build-2, build-3, build-4, build-5, lean, comparator]
+    needs: [changes, scan, build-1, build-2, build-3, build-4, build-5, lean, comparator, certificates]
     if: ${{ always() && github.event_name == 'workflow_dispatch' && github.ref_name == github.event.repository.default_branch }}
     runs-on: ubuntu-latest
     permissions:

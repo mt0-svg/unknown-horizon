@@ -14,7 +14,7 @@ public import UnknownHorizon.Triangle
 @[expose] public section
 
 /-!
-# Every proved statement
+# Every proved statement of `UnknownHorizon`
 
-Imports the proofs of all the theorems, and no challenge file.
+Imports the proofs of all the theorems of `UnknownHorizon/Challenge*.lean`, and no challenge file.
 -/

@@ -1,0 +1,73 @@
+\section{Functions of one variable}\label{sec:onevar}
+
+The functions $m$ and $I$ of \eqref{eq:m} serve in all the sections on an unknown horizon, and the truncation $h$ of $m$ in the upper bounds near the ellipsoids. Since $m'=I$ and $m''(y)=e^{y^2/2}$, the function $m$ is even and convex, increasing on $[0,\infty)$, and
+\begin{equation}\label{eq:ode}
+m''(y)-y\,m'(y)+m(y)=0 .
+\end{equation}
+Integrating the series of $m''$ twice from $m(0)=-1$ and $m'(0)=0$,
+\begin{equation}\label{eq:series}
+m(y)=-1+\sum_{j\ge1}\frac{(y^2/2)^j}{j!\,(2j-1)} .
+\end{equation}
+As $(-\frac12)_j/(\frac12)_j=-\frac1{2j-1}$, this is $-M(-\frac12,\frac12,\frac{y^2}2)$. The next lemma locates the zero of $m$ and gives the numbers that Sections~\ref{sec:lower} and~\ref{sec:gain} use.
+
+\begin{lemma}\label{lem:gamma}\leanmap{UnknownHorizon.gamma_unique, UnknownHorizon.kummerM_eq, UnknownHorizon.gamma_kummer, UnknownHorizon.gamma_bounds, UnknownHorizon.gamma_sq_lt, UnknownHorizon.expInt_sqrt_two_lt, UnknownHorizon.m_lt_one}{UnknownHorizon/Gamma.lean, UnknownHorizon/Kummer.lean}
+The function $m$ has exactly one positive zero $\gamma$, with $1.30692<\gamma<1.30694$; in particular $1.3<\gamma$ and $\gamma^2<\frac95$. Moreover $m(\sqrt2)<1$ and $I(\sqrt2)<2.071$.
+\end{lemma}
+
+\begin{proof}
+On $[0,\infty)$ the function $m$ increases strictly from $-1$ to $+\infty$, so it has one positive zero. At $y^2=\frac95$ the terms $j\le2$ of \eqref{eq:series} give $m(y)>-1+0.9+0.135>0$, hence $\gamma^2<\frac95$. At $y=1.3$ the terms $j\le5$ add up to less than $0.98756$. From $j=6$ on, the terms are at most $4.6\cdot10^{-5}$ and decrease faster than a geometric series of ratio $\frac18$, so $m(1.3)<0$. The terms $j\le8$, with the same bound of the rest, give $m(1.30692)<0<m(1.30694)$. Finally
+\[
+m(\sqrt2)=-1+\sum_{j\ge1}\frac1{j!\,(2j-1)}\le\frac16+\frac15\sum_{j\ge3}\frac1{j!}=\frac16+\frac15\left(e-\frac52\right)<0.2104 ,
+\]
+and $I(\sqrt2)=(m(\sqrt2)+e)/\sqrt2<2.071$. The bounds on $\gamma$ are \decl{UnknownHorizon.gamma_bounds} in the formalization.
+\end{proof}
+
+The potentials of the upper bounds with an unknown horizon have the form $\sqrt W\,f(\cdot/\sqrt W)$, with $W$ the clock. For a differentiable function $f$ let
+\begin{equation}\label{eq:circ}
+f^\circ(y)=y\,f'(y)-f(y),\qquad\text{so that}\qquad\frac\partial{\partial W}\,\sqrt W\,f\!\left(\frac r{\sqrt W}\right)=-\frac{f^\circ(r/\sqrt W)}{2\sqrt W} .
+\end{equation}
+So $f^\circ$ measures what the potential loses when the clock advances. For example $m^\circ(y)=e^{y^2/2}=m''(y)$, which is \eqref{eq:ode}.
+
+By definition of $\gamma$ and $c=\gamma e^{-\gamma^2/2}$,
+\begin{equation}\label{eq:junction}
+c\,I(\gamma)=1,\qquad c\,e^{\gamma^2/2}=\gamma .
+\end{equation}
+The function \eqref{eq:h} is $h=c\,m$ on $[0,\gamma]$ and $h(y)=y-\gamma$ beyond. By \eqref{eq:junction} the two pieces have the same value $0$ and the same slope $1$ at $\gamma$, so $h$ is continuously differentiable. With $y_\gamma=\min(y,\gamma)$ for $y\ge0$,
+\begin{equation}\label{eq:pk}
+h'(y)=c\,I(y_\gamma),\qquad h^\circ(y)=c\,e^{y_\gamma^2/2} .
+\end{equation}
+The second derivative of $h$ jumps at $\gamma$, but $h^\circ$ is continuous there, and it is $h^\circ$ that the bounds use. Item (a) below gives the effect of the clock, (b) and (c) the effect of a loss, (d) and (e) the size and the variation of the plays, and (f) the comparison with the regret.
+
+\begin{lemma}\label{lem:h}\leanmap{UnknownHorizon.h_sub_mul_slope, UnknownHorizon.h_tangent, UnknownHorizon.h_le_taylor, UnknownHorizon.slope_nonneg, UnknownHorizon.slope_le_mul_k, UnknownHorizon.slope_le_one, UnknownHorizon.k_pos, UnknownHorizon.k_le_gamma, UnknownHorizon.slope_sub_le_log, UnknownHorizon.sub_gamma_le_h, UnknownHorizon.h_zero}{UnknownHorizon/OneVar.lean}
+For all $y,z\ge0$:
+\begin{enumerate}[label=(\alph*),nosep]
+\item $h(y)-y\,h'(y)=-c\,e^{y_\gamma^2/2}$, that is, $h^\circ$ is given by \eqref{eq:pk};
+\item $h(z)\ge h(y)+h'(y)(z-y)$;
+\item $h(z)\le h(y)+h'(y)(z-y)+\frac{h^\circ(y)}2(z-y)^2+\frac{\gamma^2}6\abs{z-y}^3$;
+\item $0\le h'(y)\le\min(1,y\,h^\circ(y))$ and $0<h^\circ(y)\le\gamma$;
+\item $h'(y)-h'(z)\le\gamma^2\log(y/z)$ if $0<z\le y$;
+\item $h(y)\ge y-\gamma$, and $h(0)=-c$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For $y\le\gamma$ the left side is $c\,(yI(y)-e^{y^2/2})-c\,yI(y)=-c\,e^{y^2/2}$. For $y>\gamma$ it is $y-\gamma-y=-\gamma$, which is $-c\,e^{\gamma^2/2}$ by \eqref{eq:junction}.
+
+(b) The derivative of $h$ is nondecreasing, so $h$ is convex.
+
+(d) As $e^{u^2/2}$ increases with $u\ge0$, $h'(y)=c\int_0^{y_\gamma}e^{u^2/2}du\le y_\gamma\,h^\circ(y)\le y\,h^\circ(y)$. Moreover $h'(y)\le c\,I(\gamma)=1$ and $h^\circ(y)\le c\,e^{\gamma^2/2}=\gamma$.
+
+(c) Suppose first $z\ge y$. For $y_\gamma\le u\le\gamma$, the inequality $e^{(y_\gamma^2-u^2)/2}\ge1+\frac{y_\gamma^2-u^2}2$ gives
+\[
+c\,e^{u^2/2}-c\,e^{y_\gamma^2/2}\le c\,e^{u^2/2}\,\frac{u^2-y_\gamma^2}2\le c\,e^{u^2/2}\,u\,(u-y_\gamma)\le\gamma^2(u-y_\gamma) .
+\]
+Integrating $c\,e^{u^2/2}$ from $y_\gamma$ to $z_\gamma$, and using $z_\gamma-y_\gamma\le z-y$,
+\[
+h'(z)-h'(y)\le h^\circ(y)(z_\gamma-y_\gamma)+\frac{\gamma^2}2(z_\gamma-y_\gamma)^2\le h^\circ(y)(z-y)+\frac{\gamma^2}2(z-y)^2 .
+\]
+One more integration, in $z$, gives (c). If $z\le y$, then $h'(y)-h'(z)=\int_{z_\gamma}^{y_\gamma}c\,e^{u^2/2}du\le h^\circ(y)(y-z)$, and integrating in $z$ gives (c) without its cubic term.
+
+(e) For $0<u\le\gamma$ we have $c\,e^{u^2/2}\le\gamma\le\gamma^2/u$. Hence $h'(y)-h'(z)=\int_{z_\gamma}^{y_\gamma}c\,e^{u^2/2}du\le\gamma^2\log(y_\gamma/z_\gamma)$, and $y_\gamma/z_\gamma\le y/z$ because $u\mapsto\min(u,\gamma)/u$ is nonincreasing.
+
+(f) The first claim is (b) at the point $\gamma$, where $h=0$ and $h'=1$. The second is $m(0)=-1$. Part~(c) is \decl{UnknownHorizon.h_le_taylor} in the formalization.
+\end{proof}

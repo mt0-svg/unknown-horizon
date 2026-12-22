@@ -10,9 +10,15 @@ project:
     losses, and one learner reaches it. For a bounded convex set of finite dimension with at least two points it is at
     least gamma = 1.30693, the positive root of y int_0^y exp(u^2/2) du = exp(y^2/2), with equality if and only if the
     closure of the set is an ellipsoid. The unit ball of a nonzero normed space has price gamma if and only if the norm
-    comes from an inner product. Exact prices: 2 gamma/3 for three experts with costs in [0,1], 4 gamma/3 for a
-    triangle, and the root lambda(1) = 1.7237 of y int_0^y exp(u^2/2) du - exp(y^2/2) = 1 for the plane with the sup
-    norm. In an inner product space an explicit learner has regret at most
+    comes from an inner product. For the unit ball of l_p the price is the root y > sqrt(D-1) of
+    int_{sqrt(D-1)}^y exp(u^2/2) du = exp(y^2/2)/y - sqrt(D-1) exp((D-1)/2)/D with D = 1/(p-1) when 1 < p <= 2, and it
+    is infinite when p = 1 or p > 2. For the plane with the sup norm it is the root lambda(1) = 1.7237 of
+    y int_0^y exp(u^2/2) du - exp(y^2/2) = 1. For k experts with costs in [0,1], the general lower bound
+    gamma (k-1)/k is the price if and only if k <= 3, and the upper bound beta_k/2 if and only if k = 2. The price of
+    four experts is between 0.99 and 1, that of five experts above 1.065. A function of class C^2 of k variables that
+    satisfies three inequalities on the vectors with bounded gaps gives a learner with regret at most
+    P sqrt(T) + O(log T), and the price of k experts is the infimum of the bounds P that polynomials with rational
+    coefficients give in this way. In an inner product space an explicit learner has regret at most
     gamma sqrt(1 + V_T) + (2 gamma^2/3) log(1 + V_T) - c, with V_T the sum of the squared norms of the losses.
   authors: [mt0-svg]
   license: "Apache-2.0"
@@ -32,27 +38,27 @@ sources:
     location: "Theorems 3.11 and 4.6: the constant gamma/2 of two experts, which is the case of the line (arXiv:2002.08994)"
     relationship: background
     author_endorsement: not-contacted
-  - title: "The price of an unknown horizon on a convex body"
+  - title: "The price of an unknown horizon"
     authors: [mt0-svg]
     id: "https://github.com/mt0-svg/unknown-horizon"
     type: original-proof
-    location: "paper/main.tex, Theorems 1.2 to 1.9"
+    location: "paper/main.tex, the theorems of Section 1"
     relationship: formalizes
     author_endorsement: n/a
 
 related_formalizations: []
 
 classification:
-  arxiv: ["cs.LG", "math.PR", "math.FA", "math.MG"]
-  msc2020: ["68Q32", "46C15", "52A20", "60G42", "91A25"]
+  arxiv: ["cs.LG", "math.PR", "math.FA", "math.MG", "math.OC"]
+  msc2020: ["68Q32", "46B20", "46C15", "52A20", "60G42", "90C05", "91A25"]
 
 status:
-  scope: "Every numbered statement of the paper, with no hypothesis beyond those of the statements"
+  scope: "Every theorem of the paper, with no hypothesis beyond those of its statement, and the lemmas, some of them in the weaker form that the proofs use (STATEMENTS.md)"
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
   main_results:
-    - declaration: "UnknownHorizon.bodyPrice_eq_martingaleConst"
+    - declaration: "UnknownHorizon.bodyPrice_eq_martingaleConst_sup"
       file: "UnknownHorizon/General/Martingale.lean"
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
@@ -60,6 +66,12 @@ status:
       literature_dependencies: []
     - declaration: "UnknownHorizon.bodyPrice_attained"
       file: "UnknownHorizon/General/Martingale.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "config-general.json"
+      literature_dependencies: []
+    - declaration: "UnknownHorizon.bodyLower_le_price"
+      file: "UnknownHorizon/General/BodyLower.lean"
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
       comparator_config: "config-general.json"
@@ -76,12 +88,6 @@ status:
       axioms: [propext, Classical.choice, Quot.sound]
       comparator_config: "config-general.json"
       literature_dependencies: []
-    - declaration: "UnknownHorizon.bodyLower_le_price"
-      file: "UnknownHorizon/General/BodyLower.lean"
-      sorry_count: 0
-      axioms: [propext, Classical.choice, Quot.sound]
-      comparator_config: "config-general.json"
-      literature_dependencies: []
     - declaration: "UnknownHorizon.N1"
       file: "UnknownHorizon/Main.lean"
       sorry_count: 0
@@ -93,6 +99,48 @@ status:
       sorry_count: 0
       axioms: [propext, Classical.choice, Quot.sound]
       comparator_config: "config.json"
+      literature_dependencies: []
+    - declaration: "UnknownHorizon.price_le_smooth"
+      file: "UnknownHorizon/Upper/Smooth.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "config.json"
+      literature_dependencies: []
+    - declaration: "HorizonPrices.price_ell"
+      file: "HorizonPrices/Lp/Ell.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "config-lp.json"
+      literature_dependencies: []
+    - declaration: "HorizonPrices.price_ell_top"
+      file: "HorizonPrices/Lp/Top.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "config-lp.json"
+      literature_dependencies: []
+    - declaration: "HorizonPrices.price_le_omega"
+      file: "HorizonPrices/Lp/Smooth.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "config-lp.json"
+      literature_dependencies: []
+    - declaration: "HorizonPrices.omega_le_price"
+      file: "HorizonPrices/Lp/Cube.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "config-lp.json"
+      literature_dependencies: []
+    - declaration: "HorizonPrices.knownPrice_ell"
+      file: "HorizonPrices/Lp/Known.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "config-lp.json"
+      literature_dependencies: []
+    - declaration: "HorizonPrices.defect_exponent_optimal"
+      file: "HorizonPrices/Lp/Exponent.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "config-lp.json"
       literature_dependencies: []
     - declaration: "UnknownHorizon.expertPrice_bounds"
       file: "UnknownHorizon/Prices.lean"
@@ -112,6 +160,54 @@ status:
       axioms: [propext, Classical.choice, Quot.sound]
       comparator_config: "config-prices.json"
       literature_dependencies: []
+    - declaration: "HorizonPrices.expertPrice_gain"
+      file: "HorizonPrices/Experts/Main.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "config-experts.json"
+      literature_dependencies: []
+    - declaration: "HorizonPrices.expertPrice_eq_iff"
+      file: "HorizonPrices/Experts/Main.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "config-experts.json"
+      literature_dependencies: []
+    - declaration: "HorizonPrices.expertPrice_eq_beta_iff"
+      file: "HorizonPrices/Upper/Beta.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "config-upper.json"
+      literature_dependencies: []
+    - declaration: "HorizonPrices.experts_upper_of_potential"
+      file: "HorizonPrices/Upper/Potential.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "config-upper.json"
+      literature_dependencies: []
+    - declaration: "HorizonPrices.expertPrice_eq_iInf_polyPotential"
+      file: "HorizonPrices/Upper/Poly/Main.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "config-poly.json"
+      literature_dependencies: []
+    - declaration: "HorizonPrices.expertPrice_four_gt"
+      file: "HorizonPrices/Experts/FourFive.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "config-experts.json"
+      literature_dependencies: []
+    - declaration: "HorizonPrices.expertPrice_four_lt_one"
+      file: "HorizonPrices/Upper/Four/Main.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "config-upper.json"
+      literature_dependencies: []
+    - declaration: "HorizonPrices.expertPrice_five_gt"
+      file: "HorizonPrices/Experts/FourFive.lean"
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: "config-experts.json"
+      literature_dependencies: []
     - declaration: "UnknownHorizon.price_sup_plane"
       file: "UnknownHorizon/Sup/Planes.lean"
       sorry_count: 0
@@ -125,28 +221,32 @@ automation:
 
 fidelity:
   divergences: >-
-    Rounds are numbered from 0. In a normed space a loss is a continuous linear form
-    with the operator norm, in an inner product space a vector, and no completeness is assumed. The price is an infimum
-    in the extended real numbers, equal to top when no constant is achieved, and upper limits are taken there too. A
-    finite dyadic martingale is a finite binary tree of steps. The martingale inequality is written with -inf_K f in
-    place of sup_K f, which is the same family of inequalities under f -> -f. That a norm comes from an inner product is
-    written as the parallelogram identity (parallelogram_iff_inner gives the bilinear form). An ellipsoid is the image
-    of a closed Euclidean unit ball under an injective affine map. A randomized learner is a family of learners indexed
-    by a probability space whose payment against each loss at each past is almost everywhere measurable. Theorem 1.9 is
-    proved for every real D; the paper takes D >= 0.
+    Rounds are numbered from 0. In a normed space a loss is a continuous linear form with the operator norm, in an
+    inner product space a vector, and no completeness is assumed. The space l_p is the space of real sequences of
+    Mathlib, with p in [1, infinity]. The price is an infimum in the extended real numbers, equal to top when no constant
+    is achieved, and upper limits are taken there too. With a known horizon the learner is chosen after T, and one
+    sequence o(sqrt(T)) serves for every T. A finite dyadic martingale is a finite binary tree of steps. That a norm
+    comes from an inner product is written as the parallelogram identity (parallelogram_iff_inner gives the bilinear
+    form). An ellipsoid is the image of a closed Euclidean unit ball under an injective affine map. A randomized learner
+    is a family of learners indexed by a probability space whose payment against each loss at each past is almost
+    everywhere measurable. The number omega(D) is the infimum of the roots of its equation beyond sqrt(D-1), and
+    omega_unique proves that there is exactly one. The derivatives of a potential are the Frechet derivatives of Mathlib,
+    and the theorem on potentials holds for every k >= 1; the paper takes k >= 2. The theorem on smooth norms is proved
+    for every real D; the paper takes D >= 0. The last section of the paper lists the places where the formal proofs take
+    another route than the text, and STATEMENTS.md the lemmas whose declarations state less than the text.
 
 review:
   status: agent-reviewed
-  notes: "The proofs were refereed by agents with fresh context. Comparator checks the theorems of the files config*.json against the modules UnknownHorizon/Challenge*.lean, which state them over a copy of the definitions, and nanoda replays every declaration they depend on."
+  notes: "The proofs were refereed by agents with fresh context. Comparator checks the theorems of the files config*.json against the modules UnknownHorizon/Challenge*.lean and HorizonPrices/Challenge*.lean, which state them over the definitions alone, and nanoda replays every declaration they depend on."
 alignment:
   namespace: "UnknownHorizon"
   statements:
     - source: "Definition 1.1"
-      lean: ["UnknownHorizon.bodyPrice", "UnknownHorizon.BodyAchieves", "UnknownHorizon.halfRange_le_iff", "UnknownHorizon.bodyRegret_le_iff"]
-      module: ["UnknownHorizon/DefsGeneral.lean", "UnknownHorizon/General/Body.lean"]
+      lean: ["UnknownHorizon.bodyPrice", "UnknownHorizon.BodyAchieves", "UnknownHorizon.price", "UnknownHorizon.expertPrice", "UnknownHorizon.halfRange_le_iff", "UnknownHorizon.bodyRegret_le_iff"]
+      module: ["UnknownHorizon/DefsGeneral.lean", "UnknownHorizon/Defs.lean", "UnknownHorizon/DefsPrices.lean", "UnknownHorizon/General/Body.lean"]
       status: proved
     - source: "Theorem 1.2"
-      lean: ["UnknownHorizon.bodyPrice_eq_martingaleConst", "UnknownHorizon.bodyPrice_attained", "UnknownHorizon.bodyPrice_le_limsup", "UnknownHorizon.bodyPrice_le_limsup_randomized", "UnknownHorizon.price_eq_martingaleConst"]
+      lean: ["UnknownHorizon.bodyPrice_eq_martingaleConst_sup", "UnknownHorizon.bodyPrice_bounds", "UnknownHorizon.bodyPrice_eq_martingaleConst", "UnknownHorizon.bodyPrice_attained", "UnknownHorizon.bodyPrice_le_limsup", "UnknownHorizon.bodyPrice_le_limsup_randomized", "UnknownHorizon.price_eq_martingaleConst"]
       module: "UnknownHorizon/General/Martingale.lean"
       status: proved
     - source: "Theorem 1.3"
@@ -158,23 +258,51 @@ alignment:
       module: ["UnknownHorizon/Main.lean", "UnknownHorizon/Lower/Targets.lean", "UnknownHorizon/Upper/Hilbert.lean"]
       status: proved
     - source: "Theorem 1.5"
+      lean: ["HorizonPrices.ell_price_le_defect", "HorizonPrices.defect_exponent_optimal"]
+      module: "HorizonPrices/Lp/Exponent.lean"
+      status: proved
+    - source: "Theorem 1.6"
       lean: ["UnknownHorizon.body_upper", "UnknownHorizon.bodyPrice_le_ellipsoid"]
       module: ["UnknownHorizon/General/BodyUpper.lean", "UnknownHorizon/Prices.lean"]
       status: proved
-    - source: "Theorem 1.6"
-      lean: ["UnknownHorizon.experts_limsup", "UnknownHorizon.experts_upper_beta", "UnknownHorizon.expertBeta_unique", "UnknownHorizon.expertBeta_two", "UnknownHorizon.expertBeta_le", "UnknownHorizon.three_experts_lower", "UnknownHorizon.three_experts_upper"]
-      module: ["UnknownHorizon/General/Simplex.lean", "UnknownHorizon/General/ExpertsUpper.lean"]
-      status: proved
-    - source: "Theorem 1.7"
-      lean: ["UnknownHorizon.price_sup_plane", "UnknownHorizon.price_l1_plane", "UnknownHorizon.lam_one_bounds"]
-      module: ["UnknownHorizon/Sup/Planes.lean", "UnknownHorizon/Sup/Lam.lean"]
+    - source: "Proposition 1.7"
+      lean: ["HorizonPrices.omega_unique", "HorizonPrices.omega_one", "HorizonPrices.omega_bounds", "HorizonPrices.omega_sub_gamma"]
+      module: ["HorizonPrices/Lp/Omega.lean", "HorizonPrices/Lp/Exponent.lean"]
       status: proved
     - source: "Theorem 1.8"
+      lean: ["HorizonPrices.price_ell", "HorizonPrices.price_ell_top"]
+      module: ["HorizonPrices/Lp/Ell.lean", "HorizonPrices/Lp/Top.lean"]
+      status: proved
+    - source: "Theorem 1.9"
+      lean: ["HorizonPrices.smooth_q_upper", "HorizonPrices.price_le_omega", "HorizonPrices.omega_le_price"]
+      module: ["HorizonPrices/Lp/Smooth.lean", "HorizonPrices/Lp/Cube.lean"]
+      status: proved
+    - source: "Theorem 1.10"
+      lean: ["UnknownHorizon.experts_limsup", "HorizonPrices.experts_limsup_gain", "HorizonPrices.expertPrice_gain", "UnknownHorizon.experts_upper", "UnknownHorizon.expertBeta_unique", "UnknownHorizon.expertBeta_two", "UnknownHorizon.expertBeta_le", "UnknownHorizon.expertPrice_bounds", "UnknownHorizon.expertPrice_two", "UnknownHorizon.expertPrice_three", "HorizonPrices.expertPrice_eq_iff", "HorizonPrices.expertPrice_lt_beta", "HorizonPrices.expertPrice_eq_beta_iff"]
+      module: ["UnknownHorizon/General/Simplex.lean", "HorizonPrices/Experts/Main.lean", "UnknownHorizon/General/ExpertsUpper.lean", "UnknownHorizon/Prices.lean", "HorizonPrices/Upper/Beta.lean"]
+      status: proved
+    - source: "Theorem 1.11"
+      lean: ["HorizonPrices.experts_upper_of_potential", "HorizonPrices.expertPrice_le_of_potential"]
+      module: "HorizonPrices/Upper/Potential.lean"
+      status: proved
+    - source: "Theorem 1.12"
+      lean: ["HorizonPrices.exists_polyPotential", "HorizonPrices.expertPrice_eq_iInf_polyPotential"]
+      module: "HorizonPrices/Upper/Poly/Main.lean"
+      status: proved
+    - source: "Theorem 1.13"
+      lean: ["HorizonPrices.expertPrice_four_gt", "HorizonPrices.expertPrice_four_lt_one", "HorizonPrices.expertPrice_five_gt"]
+      module: ["HorizonPrices/Experts/FourFive.lean", "HorizonPrices/Upper/Four/Main.lean"]
+      status: proved
+    - source: "Theorem 1.14"
+      lean: ["UnknownHorizon.price_sup_plane", "UnknownHorizon.price_l1_plane", "UnknownHorizon.lam_unique", "UnknownHorizon.lam_one_bounds"]
+      module: ["UnknownHorizon/Sup/Planes.lean", "UnknownHorizon/Sup/Lam.lean"]
+      status: proved
+    - source: "Theorem 1.15"
       lean: ["UnknownHorizon.U1", "UnknownHorizon.U1_energy", "UnknownHorizon.hasDerivAt_h", "UnknownHorizon.L1", "UnknownHorizon.L1_randomized"]
       module: ["UnknownHorizon/Upper/Inner.lean", "UnknownHorizon/OneVar.lean", "UnknownHorizon/Lower/Targets.lean"]
       status: proved
-    - source: "Theorem 1.9"
-      lean: ["UnknownHorizon.smooth_upper", "UnknownHorizon.smooth_achieves"]
+    - source: "Theorem 1.16"
+      lean: ["UnknownHorizon.smooth_upper", "UnknownHorizon.smooth_achieves", "UnknownHorizon.price_le_smooth"]
       module: "UnknownHorizon/Upper/Smooth.lean"
       status: proved
     - source: "Theorem 2.1"
@@ -186,15 +314,15 @@ alignment:
       module: "UnknownHorizon/General/Anytime.lean"
       status: proved
     - source: "Lemma 2.3"
-      lean: "UnknownHorizon.comparison"
-      module: "UnknownHorizon/Lower/Game.lean"
+      lean: ["UnknownHorizon.comparison", "UnknownHorizon.le_of_exit"]
+      module: ["UnknownHorizon/Lower/Game.lean", "UnknownHorizon/Sup/LowerPlane.lean"]
       status: proved
     - source: "Lemma 2.4"
       lean: "UnknownHorizon.exit_two"
       module: "UnknownHorizon/General/Learner.lean"
       status: proved
     - source: "Lemma 2.5"
-      lean: ["UnknownHorizon.le_treeValue", "UnknownHorizon.homValue_le", "UnknownHorizon.treeValue_lip", "UnknownHorizon.treeValue_step", "UnknownHorizon.treeValue_smul", "UnknownHorizon.treeValue_clock", "UnknownHorizon.mean_treeValue_le"]
+      lean: ["UnknownHorizon.le_treeValue", "UnknownHorizon.homValue_le", "UnknownHorizon.treeValue_lip", "UnknownHorizon.treeValue_step", "UnknownHorizon.treeValue_smul", "UnknownHorizon.treeValue_anti", "UnknownHorizon.treeValue_clock", "UnknownHorizon.mean_treeValue_le"]
       module: ["UnknownHorizon/General/Value.lean", "UnknownHorizon/General/Average.lean"]
       status: proved
     - source: "Lemma 2.6"
@@ -202,7 +330,7 @@ alignment:
       module: "UnknownHorizon/General/Anytime.lean"
       status: proved
     - source: "Lemma 2.7"
-      lean: ["UnknownHorizon.avg_le", "UnknownHorizon.le_avg", "UnknownHorizon.avg_anti", "UnknownHorizon.avg_mono", "UnknownHorizon.avg_step", "UnknownHorizon.drop_nonneg", "UnknownHorizon.drop_le", "UnknownHorizon.drop_space", "UnknownHorizon.avg_clock"]
+      lean: ["UnknownHorizon.avg_le", "UnknownHorizon.le_avg", "UnknownHorizon.avg_anti", "UnknownHorizon.avg_mono", "UnknownHorizon.avg_step", "UnknownHorizon.avg_sub_avg", "UnknownHorizon.drop_nonneg", "UnknownHorizon.drop_le", "UnknownHorizon.drop_space", "UnknownHorizon.avg_clock"]
       module: "UnknownHorizon/General/Average.lean"
       status: proved
     - source: "Lemma 2.8"
@@ -210,15 +338,15 @@ alignment:
       module: ["UnknownHorizon/General/Average.lean", "UnknownHorizon/General/Anytime.lean"]
       status: proved
     - source: "Proposition 2.9"
-      lean: ["UnknownHorizon.exists_extension'", "UnknownHorizon.exists_limsup"]
+      lean: ["UnknownHorizon.exists_extension'", "UnknownHorizon.exists_limsup_of_noBound"]
       module: "UnknownHorizon/General/Limsup.lean"
       status: proved
     - source: "Lemma 3.1"
-      lean: ["UnknownHorizon.gamma_unique", "UnknownHorizon.kummerM_eq", "UnknownHorizon.gamma_kummer", "UnknownHorizon.gamma_bounds", "UnknownHorizon.expInt_sqrt_two_lt", "UnknownHorizon.m_lt_one"]
+      lean: ["UnknownHorizon.gamma_unique", "UnknownHorizon.kummerM_eq", "UnknownHorizon.gamma_kummer", "UnknownHorizon.gamma_bounds", "UnknownHorizon.gamma_sq_lt", "UnknownHorizon.expInt_sqrt_two_lt", "UnknownHorizon.m_lt_one"]
       module: ["UnknownHorizon/Gamma.lean", "UnknownHorizon/Kummer.lean", "UnknownHorizon/General/Ray.lean"]
       status: proved
     - source: "Lemma 3.2"
-      lean: ["UnknownHorizon.h_sub_mul_slope", "UnknownHorizon.h_tangent", "UnknownHorizon.h_le_taylor", "UnknownHorizon.slope_le_mul_k", "UnknownHorizon.slope_le_one", "UnknownHorizon.k_le_gamma", "UnknownHorizon.slope_sub_le_log", "UnknownHorizon.sub_gamma_le_h", "UnknownHorizon.h_zero"]
+      lean: ["UnknownHorizon.h_sub_mul_slope", "UnknownHorizon.h_tangent", "UnknownHorizon.h_le_taylor", "UnknownHorizon.slope_nonneg", "UnknownHorizon.slope_le_mul_k", "UnknownHorizon.slope_le_one", "UnknownHorizon.k_pos", "UnknownHorizon.k_le_gamma", "UnknownHorizon.slope_sub_le_log", "UnknownHorizon.sub_gamma_le_h", "UnknownHorizon.h_zero"]
       module: "UnknownHorizon/OneVar.lean"
       status: proved
     - source: "Theorem 4.1"
@@ -265,31 +393,143 @@ alignment:
       lean: ["UnknownHorizon.parallelogram_iff_inner", "UnknownHorizon.dual_parallelogram_le", "UnknownHorizon.defect_le_dual"]
       module: ["UnknownHorizon/Upper/Hilbert.lean", "UnknownHorizon/Duality.lean", "UnknownHorizon/Lower/Targets.lean"]
       status: proved
-    - source: "Theorem 6.1"
+    - source: "Lemma 6.1"
+      lean: ["HorizonPrices.hasDerivAt_phi", "HorizonPrices.hasDerivAt_dphi", "HorizonPrices.phi_zero", "HorizonPrices.dphi_zero", "HorizonPrices.ddphi_le_kap", "HorizonPrices.dphi_le_kap", "HorizonPrices.kap_mono", "HorizonPrices.kap_pos", "HorizonPrices.ddphi_nonneg", "HorizonPrices.neg_sqrt_le_phi", "HorizonPrices.omega_mem", "HorizonPrices.omega_unique", "HorizonPrices.psi_neg_iff", "HorizonPrices.tangent_le_phi", "HorizonPrices.dphi_omega_pos"]
+      module: ["HorizonPrices/Lp/Psi.lean", "HorizonPrices/Lp/Omega.lean"]
+      status: proved
+    - source: "Lemma 6.2"
+      lean: ["HorizonPrices.small_step", "HorizonPrices.norm_expand"]
+      module: "HorizonPrices/Lp/Step.lean"
+      status: proved
+    - source: "Lemma 6.3"
+      lean: "HorizonPrices.strip"
+      module: "HorizonPrices/Lp/Strip.lean"
+      status: proved
+    - source: "Proposition 6.4"
+      lean: "HorizonPrices.any_step"
+      module: "HorizonPrices/Lp/Step.lean"
+      status: proved
+    - source: "Theorem 6.5"
+      lean: "HorizonPrices.treeBound_omega"
+      module: "HorizonPrices/Lp/Step.lean"
+      status: proved
+    - source: "Lemma 6.6"
+      lean: "HorizonPrices.dual_q"
+      module: "HorizonPrices/Lp/Smooth.lean"
+      status: proved
+    - source: "Lemma 7.1"
+      lean: ["HorizonPrices.exists_cube_map", "HorizonPrices.exists_line_step", "HorizonPrices.exists_rad_step", "HorizonPrices.mean_le_value", "HorizonPrices.rtree_mean_nonpos"]
+      module: "HorizonPrices/Lp/Cube.lean"
+      status: proved
+    - source: "Lemma 7.2"
+      lean: ["HorizonPrices.le_radial", "HorizonPrices.radial_line", "HorizonPrices.radial_rad", "HorizonPrices.radial_lip", "HorizonPrices.mul_radial_le", "HorizonPrices.radial_smul_le"]
+      module: "HorizonPrices/Lp/Radial.lean"
+      status: proved
+    - source: "Lemma 7.3"
+      lean: ["HorizonPrices.rad_slope", "HorizonPrices.rad_bound", "HorizonPrices.tendsto_mean2_sq"]
+      module: ["HorizonPrices/Lp/Radial.lean", "HorizonPrices/Lp/TwoPoint.lean"]
+      status: proved
+    - source: "Theorem 7.4"
+      lean: "HorizonPrices.omega_le_of_radial"
+      module: "HorizonPrices/Lp/Radial.lean"
+      status: proved
+    - source: "Lemma 8.1"
+      lean: ["HorizonPrices.two_point", "HorizonPrices.holder_two", "HorizonPrices.ell_C"]
+      module: "HorizonPrices/Lp/Ell.lean"
+      status: proved
+    - source: "Lemma 8.2"
+      lean: "HorizonPrices.ell_dual_isometry"
+      module: "HorizonPrices/Lp/Ell.lean"
+      status: proved
+    - source: "Theorem 8.3"
+      lean: ["HorizonPrices.ell_known_upper", "HorizonPrices.ell_known_lower", "HorizonPrices.knownPrice_ell"]
+      module: "HorizonPrices/Lp/Known.lean"
+      status: proved
+    - source: "Lemma 8.4"
+      lean: ["HorizonPrices.add_sq_le_mean2", "HorizonPrices.mean2_low"]
+      module: "HorizonPrices/Lp/Known.lean"
+      status: proved
+    - source: "Lemma 8.5"
+      lean: ["HorizonPrices.le_ell_defect", "HorizonPrices.ell_defect_le"]
+      module: "HorizonPrices/Lp/Exponent.lean"
+      status: proved
+    - source: "Theorem 9.1"
+      lean: ["UnknownHorizon.three_experts_lower", "UnknownHorizon.three_experts_upper", "UnknownHorizon.expertPrice_three"]
+      module: ["UnknownHorizon/General/Simplex.lean", "UnknownHorizon/Prices.lean"]
+      status: proved
+    - source: "Theorem 9.2"
       lean: "UnknownHorizon.experts_upper_beta"
       module: "UnknownHorizon/General/ExpertsUpper.lean"
       status: proved
-    - source: "Lemma 6.2"
+    - source: "Lemma 9.3"
       lean: "UnknownHorizon.pot_le_step"
       module: "UnknownHorizon/Sup/OneCoord.lean"
       status: proved
-    - source: "Lemma 6.3"
+    - source: "Lemma 9.4"
       lean: "UnknownHorizon.neg_sub_le_thetaE"
       module: "UnknownHorizon/General/ExpertsUpper.lean"
       status: proved
-    - source: "Theorem 7.1"
-      lean: ["UnknownHorizon.l1_upper", "UnknownHorizon.price_l1_le"]
+    - source: "Theorem 10.1"
+      lean: ["UnknownHorizon.l1_upper", "UnknownHorizon.price_l1_le", "UnknownHorizon.norm_eq_coord"]
       module: "UnknownHorizon/Sup/UpperL1.lean"
       status: proved
-    - source: "Proposition 7.2"
+    - source: "Proposition 10.2"
       lean: ["UnknownHorizon.lam_one_le_price", "UnknownHorizon.lam_one_le_limsup"]
       module: ["UnknownHorizon/Sup/LowerPlane.lean", "UnknownHorizon/Sup/Lattice.lean"]
       status: proved
-    - source: "Lemma 7.3"
+    - source: "Lemma 10.3"
       lean: ["UnknownHorizon.pot_step_margin", "UnknownHorizon.log_pot_step"]
       module: "UnknownHorizon/Sup/LowerPlane.lean"
       status: proved
-    - source: "Lemma 7.4"
-      lean: "UnknownHorizon.le_of_exit"
-      module: "UnknownHorizon/Sup/LowerPlane.lean"
+    - source: "Lemma 11.1"
+      lean: ["HorizonPrices.homValue_convex", "HorizonPrices.homValue_map_le", "HorizonPrices.value_perm_le", "HorizonPrices.value_le_of_const", "HorizonPrices.value_zero_le", "HorizonPrices.value_two_ge"]
+      module: ["HorizonPrices/Experts/Value.lean", "HorizonPrices/Experts/Simplex.lean"]
+      status: proved
+    - source: "Lemma 11.2"
+      lean: ["HorizonPrices.slope_nonpos", "HorizonPrices.chord_nonpos", "HorizonPrices.le_neg_value"]
+      module: "HorizonPrices/Experts/Value.lean"
+      status: proved
+    - source: "Proposition 11.3"
+      lean: ["HorizonPrices.not_treeBound", "HorizonPrices.leaf_ge"]
+      module: "HorizonPrices/Experts/Strict.lean"
+      status: proved
+    - source: "Lemma 12.1"
+      lean: ["HorizonPrices.step_potential", "HorizonPrices.taylor_le"]
+      module: "HorizonPrices/Upper/Step.lean"
+      status: proved
+    - source: "Lemma 12.2"
+      lean: ["HorizonPrices.exists_learner", "HorizonPrices.sum_weight", "HorizonPrices.sum_weight_one", "HorizonPrices.avg_coord", "HorizonPrices.avg_mono"]
+      module: "HorizonPrices/Upper/Average.lean"
+      status: proved
+    - source: "Lemma 12.3"
+      lean: ["HorizonPrices.room_pots", "HorizonPrices.pots_contact"]
+      module: "HorizonPrices/Upper/Beta.lean"
+      status: proved
+    - source: "Lemma 12.4"
+      lean: ["HorizonPrices.leader_lt", "HorizonPrices.m_le_ratio", "HorizonPrices.lt_exp_half"]
+      module: "HorizonPrices/Upper/Leader.lean"
+      status: proved
+    - source: "Lemma 13.1"
+      lean: ["HorizonPrices.Flow.excess_nonneg", "HorizonPrices.Flow.excessR_step", "HorizonPrices.Flow.excess_move", "HorizonPrices.Flow.excess_double", "HorizonPrices.Flow.excessR_const", "HorizonPrices.Flow.excessR_perm"]
+      module: "HorizonPrices/Experts/Flow/Excess.lean"
+      status: proved
+    - source: "Definition 13.2"
+      lean: ["HorizonPrices.Flow.Cert", "HorizonPrices.Flow.Cert.check", "HorizonPrices.Flow.runs", "HorizonPrices.Flow.step", "HorizonPrices.Flow.back"]
+      module: "HorizonPrices/Experts/Flow/Check.lean"
+      status: proved
+    - source: "Theorem 13.3"
+      lean: ["HorizonPrices.le_expertPrice_of_check", "HorizonPrices.Flow.bound_of_check", "HorizonPrices.Flow.runs_spec", "HorizonPrices.Flow.back_spec"]
+      module: ["HorizonPrices/Experts/FourFive.lean", "HorizonPrices/Experts/Flow/Sound.lean"]
+      status: proved
+    - source: "Lemma 13.4"
+      lean: ["HorizonPrices.Flow.extract", "HorizonPrices.Flow.val_mod"]
+      module: "HorizonPrices/Experts/Flow/Pack.lean"
+      status: proved
+    - source: "Lemma 14.1"
+      lean: ["HorizonPrices.Four.good_cut", "HorizonPrices.Four.good_of_pieces"]
+      module: "HorizonPrices/Upper/Four/Cone.lean"
+      status: proved
+    - source: "Lemma 14.2"
+      lean: ["HorizonPrices.Four.coeff_nonneg", "HorizonPrices.Four.leaf_spec"]
+      module: "HorizonPrices/Upper/Four/Leaf.lean"
       status: proved

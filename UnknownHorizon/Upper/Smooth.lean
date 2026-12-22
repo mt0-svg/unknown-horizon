@@ -6,6 +6,7 @@ Authors: mt0-svg
 module
 
 public import UnknownHorizon.Duality
+public import UnknownHorizon.Price
 public import UnknownHorizon.Upper.Scalar
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 public import Mathlib.Analysis.SpecificLimits.Basic
@@ -248,6 +249,12 @@ theorem smooth_achieves (D : ℝ)
     have h3 := mul_le_mul_of_nonneg_left h1 gamma_pos.le
     have h4 := mul_le_mul_of_nonneg_left h2 hA0
     nlinarith
+
+/-- **Smooth dual norms, the price**: `C(X) ≤ γ √D`. No sign of `D` is needed: if some loss is not `0`, the hypothesis
+gives `D ≥ 1`, and otherwise the price is at most `0`. -/
+theorem price_le_smooth (D : ℝ)
+    (hD : ∀ S g : StrongDual ℝ X, ‖S + g‖ ^ 2 + ‖S - g‖ ^ 2 ≤ 2 * ‖S‖ ^ 2 + 2 * D * ‖g‖ ^ 2) :
+    price X ≤ ((gamma * √D : ℝ) : EReal) := price_le (smooth_achieves D hD)
 
 end Smooth
 

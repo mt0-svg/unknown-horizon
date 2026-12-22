@@ -9,4 +9,4 @@ public import UnknownHorizon.All
 
 @[expose] public section
 
-/-! The proofs of the theorems of the files `config*.json`, under the names of the challenge modules. -/
+/-! The proofs of the theorems of `UnknownHorizon/Challenge*.lean`, under the same names. -/

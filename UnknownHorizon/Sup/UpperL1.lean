@@ -90,6 +90,10 @@ theorem norm_le_coord (f : StrongDual ℝ (L1Space n)) : ‖f‖ ≤ ‖coord f�
   rw [norm_mul, mul_comm]
   exact mul_le_mul_of_nonneg_right (norm_le_pi_norm (coord f) i) (norm_nonneg _)
 
+/-- The dual norm of `ℓ¹ⁿ` is the largest coordinate: `‖coord f‖ = max_i |coord f i|`. -/
+theorem norm_eq_coord (f : StrongDual ℝ (L1Space n)) : ‖f‖ = ‖coord f‖ :=
+  le_antisymm (norm_le_coord f) ((pi_norm_le_iff_of_nonneg (norm_nonneg f)).2 (abs_coord_le f))
+
 theorem coord_sum (g : ℕ → StrongDual ℝ (L1Space n)) (T : ℕ) :
     coord (∑ t ∈ range T, g t) = ∑ t ∈ range T, coord (g t) := by
   funext i

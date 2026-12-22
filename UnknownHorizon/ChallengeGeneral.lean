@@ -179,6 +179,16 @@ Here `H(S) = - inf_K S`. All losses may be constant on `K` (both sides are then 
 theorem bodyPrice_eq_martingaleConst (hc : Convex ℝ K) (hne : K.Nonempty) (hb : BoundedOn B K) :
     bodyPrice B K = martingaleConst (fun S => -infOn B K S) (halfRange B K) := sorry
 
+/-- The same with `H(S) = sup_K S`: the two families of inequalities correspond under `f ↦ -f`. -/
+theorem bodyPrice_eq_martingaleConst_sup (hc : Convex ℝ K) (hne : K.Nonempty) (hb : BoundedOn B K) :
+    bodyPrice B K = martingaleConst (supOn B K) (halfRange B K) := sorry
+
+/-- A finite price satisfies the martingale inequality, for `K` convex or not. For `K` convex this says that the infimum
+that defines `martingaleConst` is attained. -/
+theorem bodyPrice_bounds (hne : K.Nonempty) (hb : BoundedOn B K) {C : ℝ} (hC : bodyPrice B K = (C : EReal)) :
+    0 ≤ C ∧ ∀ t : FairTree G, t.mean (halfRange B K) (fun S _ => supOn B K S) 0 0
+      ≤ C * t.mean (halfRange B K) (fun _ V => √V) 0 0 := sorry
+
 /-- A finite price is reached by one learner, adaptive to `V_T`. -/
 theorem bodyPrice_attained (hc : Convex ℝ K) (hne : K.Nonempty) (hb : BoundedOn B K) {C : ℝ}
     (hC : bodyPrice B K = (C : EReal)) :
@@ -244,5 +254,12 @@ theorem experts_upper_beta {k : ℕ} (hk : 2 ≤ k) :
         expertRegret p ℓ T ≤
           (expertBeta k * √(1 + T) + expertConst k * log (1 + T)
             - k / (expInt (expertBeta k) + expInt (expertBeta k / (k - 1)))) / 2 := sorry
+
+/-- The same bound without its negative term. -/
+theorem experts_upper {k : ℕ} (hk : 2 ≤ k) :
+    ∃ p : Learner (Fin k → ℝ) (Fin k → ℝ),
+      (∀ (t : ℕ) (past : Fin t → Fin k → ℝ), p t past ∈ stdSimplex ℝ (Fin k)) ∧
+      ∀ ℓ : ℕ → Fin k → ℝ, (∀ t i, 0 ≤ ℓ t i ∧ ℓ t i ≤ 1) → ∀ T : ℕ,
+        expertRegret p ℓ T ≤ expertBeta k / 2 * √(1 + T) + expertConst k / 2 * log (1 + T) := sorry
 
 end UnknownHorizon

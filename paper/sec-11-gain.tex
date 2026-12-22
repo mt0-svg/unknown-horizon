@@ -1,0 +1,126 @@
+\section{Four experts and more, from below}\label{sec:gain}
+
+This section proves the gain $\frac1{50000}$ of Theorem~\ref{thm:experts}(a) for $k\ge4$, and with it the first equivalence of~(c). As in Section~\ref{sec:experts}, $K$ is the simplex with its barycentre for $x_0$, and $A$, $N$ and the losses $e_i$ are those of \eqref{eq:AN} and \eqref{eq:lead}. For $k\ge3$ and $i\ne j$,
+\begin{equation}\label{eq:both}
+N(e_i+e_j)=1,
+\end{equation}
+because of a third expert, for which the loss $e_i+e_j$ is $0$. A loss that moves two leaders at once costs the adversary no more than a loss that moves one, and this is what the proof exploits.
+
+Throughout, $C\ge0$ bounds the martingales, $v$ is the value \eqref{eq:value} and $\nu=-v(0,1)\ge0$, as in \eqref{eq:nu}.
+
+\subsection{Symmetry and convexity of the value}\label{sec:symmetry}
+
+Lemma~\ref{lem:ray} bounds the value from below on the ray of one leader. The next lemma carries this bound to the losses with two unequal leaders.
+
+\begin{lemma}\label{lem:sym}\leanmap{HorizonPrices.homValue_convex, HorizonPrices.homValue_map_le, HorizonPrices.value_perm_le, HorizonPrices.value_le_of_const, HorizonPrices.value_zero_le, HorizonPrices.value_two_ge}{HorizonPrices/Experts/Value.lean, HorizonPrices/Experts/Simplex.lean}
+Let $W\ge0$ and $S\in\R^k$.
+\begin{enumerate}[label=(\alph*),nosep]
+\item $v(\cdot,W)$ is convex on $\R^k$.
+\item $v(\cdot,W)$ does not change when the coordinates are permuted, or when a multiple of $\ind$ is added.
+\item $v(S,W)\ge v(0,W)$.
+\item For $i\ne j$ and real $a,b$, $v(a\,e_i+b\,e_j,W)\ge v\big(\big(a-\frac b{k-1}\big)e_i,W\big)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) For each martingale $f$, the function $S\mapsto\E[A(S+f)-C\sqrt{W+\tau}]$ is convex by \eqref{eq:gain}, and $v(\cdot,W)$ is the supremum of these functions, finite by Lemma~\ref{lem:value}(a).
+
+(b) A permutation of the coordinates of all the steps maps the martingales to martingales and changes neither $A$ nor $N$. For $a\ind$, use Lemma~\ref{lem:value}(b) in both directions, with $A(\pm a\ind)=0$.
+
+(c) The mean of the $k$ cyclic permutations of $S$ is a multiple of $\ind$. By (b) and (a), $v(0,W)$ is at most the mean of the values at these permutations, which are all $v(S,W)$.
+
+(d) For $l\ne i$, the exchange of $j$ and $l$ maps $a\,e_i+b\,e_l$ to $a\,e_i+b\,e_j$, so by (b) the value is the same at these $k-1$ losses. By \eqref{eq:lead} their mean is
+\[
+a\,e_i+\frac b{k-1}\left(-2\,\ind-e_i\right)=\left(a-\frac b{k-1}\right)e_i-\frac{2b}{k-1}\,\ind .
+\]
+Use (a), then (b). This is \decl{HorizonPrices.value_two_ge} in the formalization.
+\end{proof}
+
+\subsection{An upper bound on every ray}\label{sec:rayabove}
+
+The value is least at $0$, by Lemma~\ref{lem:sym}(c), so it cannot leave $0$ with a positive slope: a single step from $0$ would gain at the first order on one side and lose nothing on the other. With the comparison of Lemma~\ref{lem:interval}, this bounds the value from above on every ray.
+
+\begin{lemma}\label{lem:chord}\leanmap{HorizonPrices.slope_nonpos, HorizonPrices.chord_nonpos, HorizonPrices.le_neg_value}{HorizonPrices/Experts/Value.lean}
+Let $g\in\R^k$ with $N(g)=1$. If $0<r\le\sqrt2$, then $v(rg,1)\le\nu\,m(r)$. Moreover $\nu\ge r\,A(g)-C$.
+\end{lemma}
+
+\begin{proof}
+Let $\delta$ be the number with $v(rg,1)=\nu\,m(r)+\delta r$. We show $\delta\le0$.
+
+\emph{From $r$ to $0$.} The function $\psi(s)=v(sg,1)$ is continuous by Lemma~\ref{lem:value}(b), and it satisfies $\psi\ge\cT_t\psi$. Compare it on $[0,r]$ with $\vartheta(s)=\nu\,m(s)+\delta s$: the two functions are equal at $0$ and at $r$. The function $s-m(s)$ is positive on $[0,\sqrt2]$, because $m<0$ on $[0,1]$ and $m\le m(\sqrt2)<1$ beyond. By Lemma~\ref{lem:interval} and $m\ge-1$, $v(sg,1)\ge-\nu+\delta s$ for $0\le s\le r$.
+
+\emph{One step from $0$.} Let $0<t\le r$ and $\rho=\sqrt{1+t^2}$. By Lemma~\ref{lem:value}(c) and~(d),
+\[
+-\nu=v(0,1)\ge\frac\rho2\,v\!\left(\frac t\rho\,g,1\right)+\frac\rho2\,v\!\left(-\frac t\rho\,g,1\right)\ge\frac\rho2\left(-\nu+\frac{\delta t}\rho\right)-\frac{\rho\,\nu}2=-\nu\rho+\frac{\delta t}2 ,
+\]
+where the second term is bounded by Lemma~\ref{lem:sym}(c). So $\delta t\le2\nu(\rho-1)\le\nu t^2$ for every $t\in(0,r]$, and $\delta\le0$.
+
+For the last claim, $r\,A(g)-C\le v(rg,1)\le\nu\,m(r)\le\nu$ by Lemma~\ref{lem:value}(a) and $m(\sqrt2)<1$. The two bounds are \decl{HorizonPrices.chord_nonpos} and \decl{HorizonPrices.le_neg_value} in the formalization.
+\end{proof}
+
+\subsection{One martingale with three ends}\label{sec:tree}
+
+If $C$ were close to $\gamma A(e_1)$, the lower bound of Lemma~\ref{lem:ray} on the rays of one leader and the upper bound of Lemma~\ref{lem:chord} on the ray of $e_1+e_2$ would contradict each other through a martingale that starts on the second ray and ends near the first ones.
+
+\begin{proposition}\label{prop:nobound}\leanmap{HorizonPrices.not_treeBound, HorizonPrices.leaf_ge}{HorizonPrices/Experts/Strict.lean}
+For $k\ge4$ the number $\gamma\,\frac{2(k-1)}k+\frac1{25000}$ does not bound the martingales.
+\end{proposition}
+
+\begin{proof}
+Suppose that it does. Take it for $C$, and let $\eta=\frac1{25000}$, so that $C=\gamma A(e_i)+\eta$ for each $i$.
+
+\emph{Step 1: $\nu$ is not small.} Lemma~\ref{lem:chord} with $r=\frac75$ and $g=e_1$ gives $\nu\ge\big(\frac75-\gamma\big)A(e_1)-\eta$. As $\gamma^2<\frac95<1.3417^2$ and $A(e_1)\ge\frac32$,
+\begin{equation}\label{eq:nubig}
+\nu\ge0.0583\cdot\frac32-\frac1{25000}=0.08741 .
+\end{equation}
+
+\emph{Step 2: the value with two unequal leaders.} Let $i\ne j$, $W\ge1$ and real $a,b$ be such that $s=a-\frac b{k-1}$ is in $[0,1]$. By Lemma~\ref{lem:sym}(d), Lemma~\ref{lem:ray} at $s\,e_i$ and $m(y)\ge-1+\frac{y^2}2$,
+\begin{equation}\label{eq:leaf}
+v(a\,e_i+b\,e_j,W)\ge\nu\,G(s,W)-\frac\eta\gamma\,s\ge\nu\left(-\sqrt W+\frac{s^2}{2\sqrt W}\right)-\eta\,s .
+\end{equation}
+
+\emph{Step 3: the martingale.} Start at $S=\frac1{20}(e_1+e_2)$ with the clock at $1$, and move along $e_2$ only. The first step is $\frac1{30}e_2$. One side ends there, at $\frac1{20}\big(e_1+\frac13e_2\big)$. From the other side, $\frac1{20}\big(e_1+\frac53e_2\big)$, the second step is $\frac1{15}e_2$, and it ends at $\frac1{20}\big(e_1+\frac13e_2\big)$ or at $\frac1{20}(e_1+3e_2)$. At the first of these two losses expert $1$ is ahead, and at the second expert $2$ is. Table~\ref{tab:leaves} gives the clocks and the number $s$ of \eqref{eq:leaf}, with its bounds for $k\ge4$.
+
+\begin{table}[htbp]
+\centering
+\caption{The ends of the martingale of Step 3. The leader is the expert $i$ of \eqref{eq:leaf}.}\label{tab:leaves}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+End & Leader & Probability & Clock & $s$ & Bounds of $s$\\
+\midrule
+$\frac1{20}\big(e_1+\frac13e_2\big)$ & $1$ & $\frac12$ & $1+\frac1{900}$ & $\frac1{20}\big(1-\frac1{3(k-1)}\big)$ & $\frac2{45}\le s\le\frac1{20}$\\[4pt]
+$\frac1{20}\big(e_1+\frac13e_2\big)$ & $1$ & $\frac14$ & $1+\frac1{180}$ & $\frac1{20}\big(1-\frac1{3(k-1)}\big)$ & $\frac2{45}\le s\le\frac1{20}$\\[4pt]
+$\frac1{20}\big(e_1+3e_2\big)$ & $2$ & $\frac14$ & $1+\frac1{180}$ & $\frac1{20}\big(3-\frac1{k-1}\big)$ & $\frac2{15}\le s\le\frac3{20}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+By $\sqrt{1+x}\le1+\frac x2$, the mean of $\sqrt W$ over the ends is at most $1+\frac12\cdot\frac1{1800}+\frac12\cdot\frac1{360}=1+\frac1{600}$, and $\sqrt W\le\frac{361}{360}$ at each of them. The mean of $\frac{s^2}{2\sqrt W}$ is at least
+\[
+\frac{180}{361}\left(\frac34\cdot\frac4{2025}+\frac14\cdot\frac4{225}\right)=\frac{180}{361}\cdot\frac4{675}=\frac{16}{5415},
+\]
+and the mean of $s$ is at most $\frac34\cdot\frac1{20}+\frac14\cdot\frac3{20}=\frac3{40}$. Since $\frac{16}{5415}-\frac1{600}=\frac{93}{72200}$, Lemma~\ref{lem:value}(c) and \eqref{eq:leaf} give
+\begin{equation}\label{eq:treelow}
+v\big(\tfrac1{20}(e_1+e_2),1\big)\ge\nu\left(-1+\frac{93}{72200}\right)-\frac{3\eta}{40} .
+\end{equation}
+
+\emph{Step 4: two equal leaders.} By \eqref{eq:both} and Lemma~\ref{lem:chord}, $v\big(\frac1{20}(e_1+e_2),1\big)\le\nu\,m\big(\frac1{20}\big)$. For $r\ge0$ we have $m(r)\le-1+\frac{r^2}2e^{r^2/2}$, because $m''\le e^{r^2/2}$ on $[0,r]$ and $m'(0)=0$. With $e^x\le\frac1{1-x}$ for $x<1$,
+\begin{equation}\label{eq:treehigh}
+m\!\left(\tfrac1{20}\right)\le-1+\frac1{800}\cdot\frac{800}{799}=-1+\frac1{799} .
+\end{equation}
+
+\emph{Step 5.} As $\frac{93}{72200}-\frac1{799}=\frac{2107}{57687800}$, \eqref{eq:treelow} and \eqref{eq:treehigh} give
+\[
+\frac{2107}{57687800}\,\nu\le\frac{3\eta}{40}=\frac3{10^6} .
+\]
+By \eqref{eq:nubig} the left side is above $\frac{3.19}{10^6}$. This contradiction proves the proposition, which is \decl{HorizonPrices.not_treeBound} in the formalization.
+\end{proof}
+
+The condition $k\ge4$ enters in Step 1, through $A(e_1)\ge\frac32$, and through the bounds of $s$ in Table~\ref{tab:leaves}, that is, through the loss of $\frac b{k-1}$ in Lemma~\ref{lem:sym}(d). For $k=3$ no martingale can give a contradiction, since $C_3=\frac{2\gamma}3$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:experts}{\rm(a)} for $k\ge4$, and of the first equivalence of~{\rm(c)}]
+Let $k\ge4$ and $C^*=2\gamma\,\frac{k-1}k+\frac1{25000}$. If a number bounds the martingales, so does every larger one, and by Proposition~\ref{prop:nobound} no $C\in[0,C^*)$ does. For a learner that sees costs, take the learner in $K$ that it gives, as in Section~\ref{sec:experts}. Proposition~\ref{prop:limsup} gives losses with $\limsup_TR_T/\sqrt T\ge C^*$, and their costs have $\limsup_T\mathrm{Reg}_T/\sqrt T\ge\frac{C^*}2=\gamma\,\frac{k-1}k+\frac1{50000}$. If $C$ is achieved by some learner, then $C$ is at least the upper limit of $\mathrm{Reg}_T/\sqrt T$ on the sequence found for this learner, so $C_k\ge\gamma\,\frac{k-1}k+\frac1{50000}$.
+
+In particular $C_k\ne\gamma\,\frac{k-1}k$ for $k\ge4$. For $k=2$ and $k=3$ there is equality, by Section~\ref{sec:experts}. The three claims are \decl{HorizonPrices.experts_limsup_gain}, \decl{HorizonPrices.expertPrice_gain} and \decl{HorizonPrices.expertPrice_eq_iff} in the formalization.
+\end{proof}
