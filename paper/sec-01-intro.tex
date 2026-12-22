@@ -42,7 +42,7 @@ Up to a multiple of $(1,\dots,1)$, which is constant on $K$ and does not change 
 
 \subsection{Main results}\label{sec:prices}
 
-An \emph{ellipsoid} is the image of the closed Euclidean unit ball of some $\R^n$ under an injective affine map. The prices of $\ell_p$ and of the square are roots of equations close to \eqref{eq:gamma}. For $\ell_p$ the equation is
+An \emph{ellipsoid} is the image of the closed Euclidean unit ball of some $\R^n$ under an injective affine map. The prices of $\ell_p$ and of the square are roots of equations close to \eqref{eq:gamma}. For $\ell_p$, $1<p\le2$, the equation is
 \begin{equation}\label{eq:omega}
 \int_{\sqrt{D-1}}^ye^{u^2/2}\,du=\frac{e^{y^2/2}}y-\frac{\sqrt{D-1}\;e^{(D-1)/2}}D,\qquad y>\sqrt{D-1},\qquad D=\frac1{p-1},
 \end{equation}
@@ -52,7 +52,7 @@ y\int_0^ye^{u^2/2}\,du-e^{y^2/2}=1,\qquad y>0 .
 \end{equation}
 
 \needspace{6\baselineskip}
-\begin{theorem}\label{thm:main}\leanmap{UnknownHorizon.bodyPrice_ge_gamma, UnknownHorizon.K1_ellipsoid, UnknownHorizon.N1, UnknownHorizon.parallelogram_iff_inner, HorizonPrices.price_ell, HorizonPrices.price_ell_top, UnknownHorizon.price_sup_plane, UnknownHorizon.price_l1_plane, UnknownHorizon.triangle_price, UnknownHorizon.expertPrice_two, UnknownHorizon.expertPrice_three, HorizonPrices.expertPrice_four_gt, HorizonPrices.expertPrice_four_lt_one, HorizonPrices.expertPrice_five_gt, HorizonPrices.expertPrice_le_sqrt_log, HorizonPrices.sqrt_log_le_expertPrice, HorizonPrices.expertPrice_tendsto}{UnknownHorizon/General/BodyEq.lean, UnknownHorizon/General/Ellipsoid.lean, UnknownHorizon/Main.lean, HorizonPrices/Lp/Ell.lean, HorizonPrices/Lp/Top.lean, UnknownHorizon/Sup/Planes.lean, UnknownHorizon/Triangle.lean, UnknownHorizon/Prices.lean, HorizonPrices/Experts/FourFive.lean, HorizonPrices/Upper/Four/Main.lean, HorizonPrices/Experts/Many.lean}
+\begin{theorem}\label{thm:main}\leanmap{UnknownHorizon.bodyPrice_ge_gamma, UnknownHorizon.K1_ellipsoid, UnknownHorizon.N1, UnknownHorizon.parallelogram_iff_inner, HorizonPrices.price_ell, HorizonPrices.omega_unique, HorizonPrices.price_ell_top, UnknownHorizon.price_sup_plane, UnknownHorizon.price_l1_plane, UnknownHorizon.lam_unique, UnknownHorizon.lam_one_bounds, UnknownHorizon.triangle_price, UnknownHorizon.expertPrice_two, UnknownHorizon.expertPrice_three, HorizonPrices.expertPrice_four_gt, HorizonPrices.expertPrice_four_lt_one, HorizonPrices.expertPrice_five_gt, HorizonPrices.expertPrice_le_sqrt_log, HorizonPrices.sqrt_log_le_expertPrice, HorizonPrices.expertPrice_tendsto}{UnknownHorizon/General/BodyEq.lean, UnknownHorizon/General/Ellipsoid.lean, UnknownHorizon/Main.lean, HorizonPrices/Lp/Ell.lean, HorizonPrices/Lp/Omega.lean, HorizonPrices/Lp/Top.lean, UnknownHorizon/Sup/Planes.lean, UnknownHorizon/Sup/Lam.lean, UnknownHorizon/Triangle.lean, UnknownHorizon/Prices.lean, HorizonPrices/Experts/FourFive.lean, HorizonPrices/Upper/Four/Main.lean, HorizonPrices/Experts/Many.lean}
 The prices of an unknown horizon are the following.
 \begin{enumerate}[label=(\alph*),nosep]
 \item \emph{Convex sets.} Every bounded convex set $K$ of $\R^d$ with at least two points has $C(K)\ge\gamma$, with equality if and only if the closure of $K$ is an ellipsoid.

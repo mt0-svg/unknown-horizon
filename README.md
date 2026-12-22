@@ -12,7 +12,7 @@
 
 ## The result
 
-Not knowing when the game stops costs a learner a larger constant in front of $`\sqrt T`$. In online linear optimization on a convex set, with losses of range at most $`2`$, the price of an unknown horizon is the least constant that one learner can have in front of $`\sqrt T`$ at every time $`T`$, up to $`o(\sqrt T)`$. On Euclidean balls it is $`1.3069\ldots`$, twice that of Harvey et al. for two experts. No compact convex set of $`\mathbb R^d`$ with at least two points has a lower price, and only ellipsoids have this one. On the unit ball of the sequence space $`\ell_p`$ it is the root of an explicit equation if $`1<p\le2`$, and infinite otherwise. With costs in $`[0,1]`$, half the range, it is $`0.8712\ldots`$ for three experts and between $`0.99`$ and $`1`$ for four. On every convex set, an adversary who draws the sign of each loss with a fair coin is already the worst one. All theorems are proved in Lean 4.
+Not knowing when the game stops costs a learner a larger constant in front of $`\sqrt T`$. In online linear optimization on a convex set, with losses of range at most $`2`$, the price of an unknown horizon is the least constant that one learner can have in front of $`\sqrt T`$ at every time $`T`$, up to $`o(\sqrt T)`$. On Euclidean balls it is $`1.3069\ldots`$, twice that of Harvey et al. for two experts. No compact convex set of $`\mathbb R^d`$ with at least two points has a lower price, and only ellipsoids have this one. On the unit ball of the sequence space $`\ell_p`$ it is the root of an explicit equation if $`1<p\le2`$, and infinite otherwise. With costs in $`[0,1]`$, half the range, it is $`0.8712\ldots`$ for three experts and between $`0.99`$ and $`1`$ for four. On every convex set, adversaries who draw the sign of each loss with a fair coin are enough to force the price. All theorems are proved in Lean 4.
 
 The constant in front of $`\sqrt T`$, when the learner knows $`T`$ and when it does not:
 
@@ -24,7 +24,7 @@ The constant in front of $`\sqrt T`$, when the learner knows $`T`$ and when it d
 | 2 experts | $`\gamma/2\approx0.653`$ | $`1/\sqrt{2\pi}\approx0.399`$ | $`\gamma\sqrt{\pi/2}\approx1.638`$ |
 | 3 experts | $`2\gamma/3\approx0.871`$ | $`2\sqrt{2/\pi}/3\approx0.532`$ | $`\gamma\sqrt{\pi/2}\approx1.638`$ |
 | 4 experts | 0.99 to 1 | $`\sqrt{\pi/8}\approx0.627`$ | 1.57 to 1.60 |
-| $`k`$ experts, $`k\to\infty`$ | $`\sqrt{\frac12\log k}`$ | $`\sqrt{\frac12\log k}`$ | 1 |
+| $`k`$ experts, $`k\to\infty`$ | $`\sim\sqrt{\frac12\log k}`$ | $`\sim\sqrt{\frac12\log k}`$ | 1 |
 
 Here $`\gamma`$ is the positive root of $`\gamma\int_0^\gamma e^{u^2/2}\,du=e^{\gamma^2/2}`$, and $`\approx`$ marks a value rounded to three decimals. The Euclidean ball has dimension at least 3 and the $`\ell_p`$ balls infinite dimension, with losses of range at most 2. The costs of the experts are in $`[0,1]`$. The value for two experts is due to Harvey, Liaw, Perkins and Randhawa, the limit for many experts to Cai et al., and the values for a known $`T`$ to earlier work that the paper cites.
 
