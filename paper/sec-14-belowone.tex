@@ -1,4 +1,4 @@
-\section{Four experts: the price is below \texorpdfstring{$1$}{1}}\label{sec:belowone}
+\section{Upper bound for four experts}\label{sec:belowone}
 
 This section proves the bound $C_4<1$ of Theorem~\ref{thm:fourfive}. We apply Theorem~\ref{thm:potential} to a polynomial $\Psi$ with explicit coefficients. The hypotheses become ten inequalities between polynomials on a cone of dimension $4$, and each of them is proved by cutting the cone into pieces on which all the coefficients are nonnegative.
 
@@ -42,7 +42,7 @@ After multiplication by positive integers, the three cases above are the inequal
 \end{gather}
 By \eqref{eq:Yx} the left sides are polynomials in $x$ with integer coefficients. Multiply each of their terms by the power of $x_0+x_1+x_2+x_3$ that brings its degree to $16$. This changes nothing where the sum of the $x_i$ is $1$, and it gives ten homogeneous polynomials of degree $16$, which have to be nonnegative for $x\ge0$. In the last one $x_0=0$, and it has to be positive for $x\ne0$. For this we prove that it is at least $(x_1+x_2+x_3)^{16}$, so that the tenth polynomial is the difference of the two.
 
-\subsection{Cutting the cone}\label{sec:cone}
+\subsection{Subdivision of the cone}\label{sec:cone}
 
 Let $v_0,\dots,v_3$ be vectors with nonnegative integer coordinates. The \emph{piece} spanned by them is the set of the $t_0v_0+\dots+t_3v_3$ with $t\ge0$. A homogeneous polynomial $H(x)$ with integer coefficients is, on this piece, a polynomial in $t$ with integer coefficients, and if these are all nonnegative then $H\ge0$ on the piece. If one of them is negative, we cut the piece.
 

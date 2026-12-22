@@ -1,4 +1,4 @@
-\section{Experts, from above: potentials}\label{sec:potentials}
+\section{Upper bounds from potentials}\label{sec:potentials}
 
 Better upper bounds than that of Theorem~\ref{thm:experts} come from the next theorem, for every $k$. For a function $\Psi$ of class $C^2$ on $\R^k$, $\Psi'(y)[u]$ and $\Psi''(y)[u,v]$ are its first two derivatives at $y$ in the directions $u$ and $v$, $\bar y$ is the mean of the coordinates of $y$, $\ind=(1,\dots,1)$, and $\ind_J$ is the indicator of a set $J$ of experts.
 
@@ -108,7 +108,7 @@ So the claim holds with $c_0=2c_1+\sqrt{W_0}\,(\abs{\Psi(0)}+\abs P)$. The bound
 
 The numbers $\delta$ and $c_1$ come from compactness, so the theorem gives no value for $c_0$.
 
-\subsection{For \texorpdfstring{$k\ge3$}{k >= 3} the bound \texorpdfstring{$\beta_k/2$}{beta\_k/2} is not the price}\label{sec:strict}
+\subsection{Strict inequality for \texorpdfstring{$k\ge3$}{k >= 3}}\label{sec:strict}
 
 Let $k\ge2$, $\beta=\beta_k$ and $\beta'=\frac\beta{k-1}$, so that $m(\beta)+(k-1)m(\beta')=0$, and $\eta_k=I(\beta)+I(\beta')$ as in \eqref{eq:Lambda}. The bound $C_k\le\frac\beta2$ of Theorem~\ref{thm:beta} comes from the potential \eqref{eq:Theta}. At the clock $1$ it is
 \[
@@ -221,7 +221,7 @@ with a constant $c_0$. So $C_k\le\frac{\beta-\zeta}2<\frac{\beta_k}2$, which is 
 The two inequalities and the values of $C_2$ and $C_3$ are proved in Section~\ref{sec:experts}, and the first equivalence in Section~\ref{sec:tree}. For $k\ge3$, $C_k<\frac{\beta_k}2$ by the last proof. For $k=2$, $\beta_2=\gamma$ and $C_2=\frac\gamma2$. This is \decl{HorizonPrices.expertPrice_eq_beta_iff} in the formalization.
 \end{proof}
 
-\subsection{Polynomials are enough}\label{sec:polynomials}
+\subsection{Polynomial potentials}\label{sec:polynomials}
 
 The potential of Section~\ref{sec:belowone} is a polynomial. Theorem~\ref{thm:polynomials} says what such potentials can prove. Its proof combines Theorem~\ref{thm:potential} with the value of the game, a function that satisfies~(i), and~(ii) with $C_k$ in place of $P$, in the form of inequalities between its values. A small multiple of $\sum_{i,j}(y_i-y_j)^2$ gives~(iii).
 

@@ -20,4 +20,4 @@ body:
     id: version
     attributes:
       label: Version
-      description: The release tag (for example v2.1.0) or the commit.
+      description: The release tag (for example v2.2.0) or the commit.

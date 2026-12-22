@@ -12,35 +12,21 @@
 
 ## The result
 
-Not knowing when the game stops costs a learner a larger constant in front of $`\sqrt T`$. In online linear optimization on a convex set, with losses of range at most $`2`$, the price of an unknown horizon is the least $`C`$ for which some learner has regret at most $`C\sqrt T+o(\sqrt T)`$ at every time $`T`$. On Euclidean balls it is $`\gamma=1.3069\ldots`$, twice that of Harvey et al. for two experts. No compact convex set of $`\mathbb R^d`$ with at least two points has a lower price, and only ellipsoids have this one. On the unit ball of the sequence space $`\ell_p`$ it is the root of an explicit equation if $`1<p\le2`$, and infinite otherwise. With costs in $`[0,1]`$, half the range, it is $`\frac{2\gamma}3`$ for three experts and between $`0.99`$ and $`1`$ for four. It is always the best constant of a martingale inequality. All theorems are proved in Lean 4.
+Not knowing when the game stops costs a learner a larger constant in front of $`\sqrt T`$. In online linear optimization on a convex set, with losses of range at most $`2`$, the price of an unknown horizon is the least constant that one learner can have in front of $`\sqrt T`$ at every time $`T`$, up to $`o(\sqrt T)`$. On Euclidean balls it is $`1.3069\ldots`$, twice that of Harvey et al. for two experts. No compact convex set of $`\mathbb R^d`$ with at least two points has a lower price, and only ellipsoids have this one. On the unit ball of the sequence space $`\ell_p`$ it is the root of an explicit equation if $`1<p\le2`$, and infinite otherwise. With costs in $`[0,1]`$, half the range, it is $`0.8712\ldots`$ for three experts and between $`0.99`$ and $`1`$ for four. On every convex set, an adversary who draws the sign of each loss with a fair coin is already the worst one. All theorems are proved in Lean 4.
 
-The constant in front of $`\sqrt T`$. With the horizon unknown it is the price; the last column divides it by the constant for a known horizon.
+The constant in front of $`\sqrt T`$, when the learner knows $`T`$ and when it does not:
 
-| The learner plays in | horizon unknown | horizon known | what not knowing costs |
-| --- | --- | --- | --- |
-| ***Linear losses of range at most 2*** | | | |
-| Euclidean ball, ellipsoid | $`\gamma=1.3069\ldots`$ | $`1`$, if $`d\ge3`$ | × 1.3069…, if $`d\ge3`$ |
-| $`\ell_p`$ ball, infinite dimension, $`1<p\le2`$ | $`\omega(1/(p-1))`$ | $`1/\sqrt{p-1}`$ | between $`1`$ and $`\gamma`$ |
-| $`\ell_p`$, $`p=2`$ | 1.3069… | 1 | × 1.3069… |
-| $`\ell_p`$, $`p=1.5`$ | 1.5777… | 1.4142… | × 1.1156… |
-| $`\ell_p`$, $`p=1.25`$ | 2.1050… | 2 | × 1.0525… |
-| $`\ell_p`$, $`p=1.1`$ | 3.2253… | 3.1622… | × 1.0199… |
-| $`\ell_p`$, $`p\to1`$ | tends to $`+\infty`$ | tends to $`+\infty`$ | tends to 1 |
-| $`\ell_p`$ ball, infinite dimension, $`p=1`$ or $`p>2`$ | $`+\infty`$ | $`+\infty`$ | |
-| ***Experts, with costs in [0,1]*** (range at most 1: double these constants to compare them with those above) | | | |
-| 2 experts (Harvey et al.) | $`\gamma/2=0.6534\ldots`$ | 0.3989… | × 1.6379… |
-| 3 experts | $`2\gamma/3=0.8712\ldots`$ | 0.5319… | × 1.6379… |
-| 4 experts | between 0.99 and 1 | 0.6266… | between 1.57 and 1.60 |
-| 5 experts | between 1.065 and 1.114 | 0.6921… | between 1.53 and 1.61 |
-| $`k\to\infty`$ experts (limit: Cai et al.) | $`\sim\sqrt{(\log k)/2}`$ | $`\sim\sqrt{(\log k)/2}`$ | tends to 1 |
+| | $`T`$ unknown | $`T`$ known | ratio |
+| :-- | :-: | :-: | :-: |
+| Euclidean ball | $`\gamma\approx1.307`$ | 1 | $`\gamma\approx1.307`$ |
+| $`\ell_{1.5}`$ ball | $`\approx1.578`$ | $`\sqrt2\approx1.414`$ | $`\approx1.116`$ |
+| $`\ell_{1.1}`$ ball | $`\approx3.225`$ | $`\sqrt{10}\approx3.162`$ | $`\approx1.020`$ |
+| 2 experts | $`\gamma/2\approx0.653`$ | $`1/\sqrt{2\pi}\approx0.399`$ | $`\gamma\sqrt{\pi/2}\approx1.638`$ |
+| 3 experts | $`2\gamma/3\approx0.871`$ | $`2\sqrt{2/\pi}/3\approx0.532`$ | $`\gamma\sqrt{\pi/2}\approx1.638`$ |
+| 4 experts | 0.99 to 1 | $`\sqrt{\pi/8}\approx0.627`$ | 1.57 to 1.60 |
+| $`k`$ experts, $`k\to\infty`$ | $`\sqrt{\frac12\log k}`$ | $`\sqrt{\frac12\log k}`$ | 1 |
 
-Here $`\gamma`$ is the positive root of the first equation, and $`\omega(D)`$ the root $`y>\sqrt{D-1}`$ of the second, which is the first one for $`D=1`$:
-
-```math
-y\int_0^ye^{u^2/2}\,du=e^{y^2/2},\qquad\int_{\sqrt{D-1}}^ye^{u^2/2}\,du=\frac{e^{y^2/2}}y-\frac{\sqrt{D-1}\;e^{(D-1)/2}}D .
-```
-
-An interval ($`d=1`$) has twice the constants of two experts. In dimension $`n`$ the price of the unit ball of $`\ell_p`$ is finite (for $`p=1`$ and $`n=2`$, the square, it is $`1.7236\ldots`$) and tends to that of the table as $`n`$ grows. The values with a known horizon are earlier results, quoted with their sources in the paper; the value $`+\infty`$ for $`p=1`$ and $`p>2`$ also has a direct proof there.
+Here $`\gamma`$ is the positive root of $`\gamma\int_0^\gamma e^{u^2/2}\,du=e^{\gamma^2/2}`$, and $`\approx`$ marks a value rounded to three decimals. The Euclidean ball has dimension at least 3 and the $`\ell_p`$ balls infinite dimension, with losses of range at most 2. The costs of the experts are in $`[0,1]`$. The value for two experts is due to Harvey, Liaw, Perkins and Randhawa, the limit for many experts to Cai et al., and the values for a known $`T`$ to earlier work that the paper cites.
 
 The main theorems in Lean:
 
@@ -71,7 +57,7 @@ theorem HorizonPrices.expertPrice_tendsto :
     Tendsto (fun k : ℕ => expertPrice k / ((√(log k / 2) : ℝ) : EReal)) atTop (𝓝 1)
 ```
 
-`bodyPrice` is the price of a convex set, `price` that of the unit ball of a normed space and `expertPrice` that of $`k`$ experts. `martingaleConst` is the best constant of the martingale inequality, `Parallelogram` the parallelogram identity, `Ell p` the space $`\ell_p`$ and `omega D` the number $`\omega(D)`$. The definitions are in the six files `UnknownHorizon/Defs*.lean` and `HorizonPrices/Defs*.lean`.
+`bodyPrice` is the price of a convex set, `price` that of the unit ball of a normed space and `expertPrice` that of $`k`$ experts. `martingaleConst` is the least constant in the martingale inequality, `Parallelogram` the parallelogram identity, `Ell p` the space $`\ell_p`$, `gamma` the number $`\gamma`$ and `omega D` the root that gives the price of $`\ell_p`$ for $`D=1/(p-1)`$. The definitions are in the six files `UnknownHorizon/Defs*.lean` and `HorizonPrices/Defs*.lean`.
 
 ## What is checked
 
@@ -126,7 +112,7 @@ As a dependency (Lean and Mathlib `v4.34.1`):
 [[require]]
 name = "unknown-horizon"
 git = "https://github.com/mt0-svg/unknown-horizon"
-rev = "v2.1.0"
+rev = "v2.2.0"
 ```
 
 then `lake update unknown-horizon`, `lake exe cache get` and `lake build`, which downloads the build archive of the release.

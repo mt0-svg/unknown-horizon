@@ -1,6 +1,10 @@
 \section{Experts}\label{sec:experts}
 
-The next theorem bounds the price of $k$ experts from both sides, with $\beta_k$ the root of \eqref{eq:beta}.
+The next theorem bounds the price of $k$ experts from both sides. The upper bound is half the positive root $\beta_k$ of
+\begin{equation}\label{eq:beta}
+m(\beta)+(k-1)\,m\!\left(\frac\beta{k-1}\right)=0 ,
+\end{equation}
+with $m$ the function of \eqref{eq:m}. The root is unique because the left side increases with $\beta\ge0$, from $-k$ to $+\infty$.
 
 \begin{theorem}\label{thm:experts}\leanmap{UnknownHorizon.experts_limsup, HorizonPrices.experts_limsup_gain, HorizonPrices.expertPrice_gain, UnknownHorizon.experts_upper, UnknownHorizon.expertBeta_unique, UnknownHorizon.expertBeta_two, UnknownHorizon.expertBeta_le, UnknownHorizon.expertPrice_bounds, UnknownHorizon.expertPrice_two, UnknownHorizon.expertPrice_three, HorizonPrices.expertPrice_eq_iff, HorizonPrices.expertPrice_lt_beta, HorizonPrices.expertPrice_eq_beta_iff}{UnknownHorizon/General/Simplex.lean, UnknownHorizon/General/ExpertsUpper.lean, UnknownHorizon/Prices.lean, HorizonPrices/Experts/Main.lean, HorizonPrices/Upper/Beta.lean}
 Let $k\ge2$, and consider $k$ experts with costs in $[0,1]$.
@@ -41,7 +45,7 @@ For $i\le k$ let $e_i\in\R^k$ be the loss equal to $-2$ on the expert $i$ and to
 N(e_i)=1,\qquad A(e_i)=\frac{2(k-1)}k,\qquad\sum_ie_i=-2\,\ind .
 \end{equation}
 
-\subsection{The lower bound, and three experts}\label{sec:three}
+\subsection{Lower bound and the case of three experts}\label{sec:three}
 
 For $k\ge3$ the simplex has no centre, and its asymmetry is seen on the losses $e_i$.
 
@@ -71,7 +75,7 @@ Let $u=\bar S-\min_iS_i=S(z)-\inf_KS$. In $S-\bar S\,\ind$ one coordinate is $-u
 and $\mu_1=\sqrt{3/8}$. So $\mu_2/\mu_1=\frac43$, and some learner in $K$ has $R_T\le\frac43\big(\gamma\sqrt{1+V_T}+\frac{2\gamma^2}3\log(1+V_T)-c\big)$. Against the costs $\ell_t\in[0,1]^3$, use it with the losses $2\ell_t$, whose size is at most $1$. Then $V_T\le T$, and $\mathrm{Reg}_T=\frac12R_T$. This is \decl{UnknownHorizon.three_experts_upper} in the formalization.
 \end{proof}
 
-\subsection{An upper bound for \texorpdfstring{$k$}{k} experts}\label{sec:beta}
+\subsection{Upper bound for \texorpdfstring{$k$}{k} experts}\label{sec:beta}
 
 The upper bound for every $k$ uses a sum over the experts of the potential $G$ of \eqref{eq:G}. With $\beta_k$ the root of \eqref{eq:beta} and $\beta_k'=\frac{\beta_k}{k-1}$, let
 \begin{equation}\label{eq:Lambda}

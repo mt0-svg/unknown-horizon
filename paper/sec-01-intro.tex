@@ -1,10 +1,16 @@
 \section{Introduction}\label{sec:intro}
 
-This paper computes the best regret of a learner that does not know when the game stops. In online linear optimization the learner plays a point of a convex set in each round, then sees a linear loss, and after $T$ rounds it is compared with the best fixed point. On a bounded convex set of $\R^d$ with more than one point the least regret is of the order of $\sqrt T$. A learner that knows $T$ can prepare for it. One that does not has to do well at every time with a single strategy, and its constant in front of $\sqrt T$ can only be larger. We call the least such constant the price of an unknown horizon.
+This paper computes the best regret of a learner that does not know when the game stops. In online linear optimization the learner plays a point of a convex set in each round, then sees a linear loss, and after $T$ rounds it is compared with the best fixed point. On a bounded convex set of $\R^d$ with more than one point the least regret is of the order of $\sqrt T$. A learner that knows $T$ can prepare for it. One that does not has to do well at every time with a single strategy, and its constant in front of $\sqrt T$ can only be larger. We call the least such constant the price of an unknown horizon, and write $C(K)$ for the price of the convex set $K$.
 
-Take the Euclidean unit ball of $\R^d$, $d\ge3$, and losses of norm at most $1$. A learner that knows $T$ can have regret at most $\sqrt T$, and no less in the worst case \cite{ABRT08}. A classical learner that does not know $T$ has regret at most $\sqrt2\,\sqrt T$ at every $T$ \cite[Section~3.2]{McMahan17}. The best constant for such a learner is $\gamma=1.3069\ldots$, between the two. We compute it for other sets as well. Table~\ref{tab:prices} gives the values.
+Take the Euclidean unit ball of $\R^d$, $d\ge3$, and losses of norm at most $1$. A learner that knows $T$ can have regret at most $\sqrt T$, and no less in the worst case \cite{ABRT08}. A classical learner that does not know $T$ has regret at most $\sqrt2\,\sqrt T$ at every $T$ \cite[Section~3.2]{McMahan17}. The price of the ball lies between the two. It is the number $\gamma$ with
+\begin{equation}\label{eq:gamma}
+\gamma\int_0^\gamma e^{u^2/2}\,du=e^{\gamma^2/2},\qquad 1.30692<\gamma<1.30694 .
+\end{equation}
+We compute the price of other sets as well. Table~\ref{tab:prices} compares the constant when $T$ is unknown with the constant when it is known; their ratio is what not knowing $T$ costs. The value for two experts is due to Harvey, Liaw, Perkins and Randhawa \cite{HLPR23}, and the limit for many experts to Cai et al.\ \cite{CGJLMVW26}.
 
-\subsection{The game and the price}\label{sec:game}
+\input{sec-01-prices}
+
+\subsection{Definitions}\label{sec:game}
 
 Let $K$ be a nonempty convex set in a real vector space $E$. The losses form a real vector space $\cL$ with a bilinear pairing with $E$, written $g(x)$ for $g\in\cL$ and $x\in E$, and each loss is bounded on $K$. The reader may think of a bounded convex set of $\R^d$ and of all the linear forms. The size of a loss is half the length of its range on $K$,
 \begin{equation}\label{eq:N}
@@ -34,54 +40,38 @@ The learner knows $K$ and the past losses. It is not told $T$, and the same lear
 \end{equation}
 Up to a multiple of $(1,\dots,1)$, which is constant on $K$ and does not change the regret, a loss of size at most $1$ is twice a cost vector in $[0,1]^k$. The \emph{price $C_k$ of $k$ experts}, defined as in Definition~\ref{def:price} with $\mathrm{Reg}_T$ and these costs, is therefore half the price of the simplex.
 
-\subsection{The constants}\label{sec:constants}
+\subsection{Main results}\label{sec:prices}
 
-Three families of constants appear in the results: $\lambda(a)$ for the ball and the square, $\omega(D)$ for $\ell_p$, with $D=\frac1{p-1}$, and $\beta_k$ in a bound for $k$ experts. They all come from the function
-\begin{equation}\label{eq:m}
-m(y)=y\,I(y)-e^{y^2/2},\qquad I(y)=\int_0^ye^{u^2/2}\,du,
-\end{equation}
-which increases from $-1$ to $+\infty$ on $[0,\infty)$. For $a>-1$ let $\lambda(a)$ be the positive root of $m=a$, and let $\gamma=\lambda(0)$, that is
-\begin{equation}\label{eq:gamma}
-\gamma\int_0^\gamma e^{u^2/2}\,du=e^{\gamma^2/2},\qquad 1.30692<\gamma<1.30694 .
-\end{equation}
-For $D\ge1$ let $\omega(D)$ be the root, unique by Proposition~\ref{prop:omega}, of
+An \emph{ellipsoid} is the image of the closed Euclidean unit ball of some $\R^n$ under an injective affine map. The prices of $\ell_p$ and of the square are roots of equations close to \eqref{eq:gamma}. For $\ell_p$ the equation is
 \begin{equation}\label{eq:omega}
-\int_{\sqrt{D-1}}^ye^{u^2/2}\,du=\frac{e^{y^2/2}}y-\frac{\sqrt{D-1}\;e^{(D-1)/2}}D,\qquad y>\sqrt{D-1} .
+\int_{\sqrt{D-1}}^ye^{u^2/2}\,du=\frac{e^{y^2/2}}y-\frac{\sqrt{D-1}\;e^{(D-1)/2}}D,\qquad y>\sqrt{D-1},\qquad D=\frac1{p-1},
 \end{equation}
-For $D=1$ this is the equation of $\gamma$, so $\omega(1)=\gamma$. For $k\ge2$ let $\beta_k$ be the positive root of
-\begin{equation}\label{eq:beta}
-m(\beta)+(k-1)\,m\!\left(\frac\beta{k-1}\right)=0 ,
+which is \eqref{eq:gamma} at $p=2$, and for the square
+\begin{equation}\label{eq:squareroot}
+y\int_0^ye^{u^2/2}\,du-e^{y^2/2}=1,\qquad y>0 .
 \end{equation}
-which is unique because the left side increases with $\beta\ge0$, from $-k$ to $+\infty$.
 
-\subsection{The prices}\label{sec:prices}
-
-\begin{theorem}\label{thm:main}\leanmap{UnknownHorizon.bodyPrice_ge_gamma, UnknownHorizon.K1_ellipsoid, UnknownHorizon.N1, UnknownHorizon.parallelogram_iff_inner, HorizonPrices.price_ell, HorizonPrices.price_ell_top, UnknownHorizon.price_sup_plane, UnknownHorizon.price_l1_plane, UnknownHorizon.triangle_price, UnknownHorizon.expertPrice_two, UnknownHorizon.expertPrice_three, HorizonPrices.expertPrice_four_gt, HorizonPrices.expertPrice_four_lt_one, HorizonPrices.expertPrice_five_gt, HorizonPrices.expertPrice_gain, HorizonPrices.expertPrice_lt_beta, HorizonPrices.expertPrice_le_sqrt_log, HorizonPrices.sqrt_log_le_expertPrice, HorizonPrices.expertPrice_tendsto}{UnknownHorizon/General/BodyEq.lean, UnknownHorizon/General/Ellipsoid.lean, UnknownHorizon/Main.lean, HorizonPrices/Lp/Ell.lean, HorizonPrices/Lp/Top.lean, UnknownHorizon/Sup/Planes.lean, UnknownHorizon/Triangle.lean, UnknownHorizon/Prices.lean, HorizonPrices/Experts/FourFive.lean, HorizonPrices/Upper/Four/Main.lean, HorizonPrices/Experts/Main.lean, HorizonPrices/Upper/Beta.lean}
+\needspace{6\baselineskip}
+\begin{theorem}\label{thm:main}\leanmap{UnknownHorizon.bodyPrice_ge_gamma, UnknownHorizon.K1_ellipsoid, UnknownHorizon.N1, UnknownHorizon.parallelogram_iff_inner, HorizonPrices.price_ell, HorizonPrices.price_ell_top, UnknownHorizon.price_sup_plane, UnknownHorizon.price_l1_plane, UnknownHorizon.triangle_price, UnknownHorizon.expertPrice_two, UnknownHorizon.expertPrice_three, HorizonPrices.expertPrice_four_gt, HorizonPrices.expertPrice_four_lt_one, HorizonPrices.expertPrice_five_gt, HorizonPrices.expertPrice_le_sqrt_log, HorizonPrices.sqrt_log_le_expertPrice, HorizonPrices.expertPrice_tendsto}{UnknownHorizon/General/BodyEq.lean, UnknownHorizon/General/Ellipsoid.lean, UnknownHorizon/Main.lean, HorizonPrices/Lp/Ell.lean, HorizonPrices/Lp/Top.lean, UnknownHorizon/Sup/Planes.lean, UnknownHorizon/Triangle.lean, UnknownHorizon/Prices.lean, HorizonPrices/Experts/FourFive.lean, HorizonPrices/Upper/Four/Main.lean, HorizonPrices/Experts/Many.lean}
 The prices of an unknown horizon are the following.
 \begin{enumerate}[label=(\alph*),nosep]
-\item \emph{Convex sets.} Let $K$ be a bounded convex set of a normed space of finite dimension, with at least two points. Then $C(K)\ge\gamma$, with equality if and only if the closure of $K$ is an ellipsoid, that is, the image of the closed Euclidean unit ball of some $\R^n$ under an injective affine map.
-\item \emph{Normed spaces.} Let $X\ne\{0\}$ be a real normed space. Then $C(X)\ge\gamma$, with equality if and only if the norm of $X$ comes from an inner product.
-\item \emph{The spaces $\ell_p$.} If $1<p\le2$, then $C(\ell_p)=\omega\big(\frac1{p-1}\big)$. If $p=1$ or $2<p\le\infty$, then $C(\ell_p)=+\infty$.
-\item \emph{The square.} The plane with the norm $\max(\abs{x_1},\abs{x_2})$, or with the norm $\abs{x_1}+\abs{x_2}$, has the price $\lambda(1)=1.7236\ldots$.
-\item \emph{Triangles.} Every triangle in a normed space of finite dimension has the price $\frac{4\gamma}3$.
-\item \emph{Experts.} With costs in $[0,1]$, $C_2=\frac\gamma2$, $C_3=\frac{2\gamma}3$, $0.99<C_4<1$ and $C_5>1.065$. For every $k\ge4$,
-\[
-\gamma\,\frac{k-1}k<C_k<\frac{\beta_k}2 .
-\]
-\item \emph{Many experts.} As $k\to\infty$,
-\[
-C_k=\sqrt{\frac{\log k}2}\left(1+O\!\left(\frac{\log\log k}{\log k}\right)\right).
-\]
+\item \emph{Convex sets.} Every bounded convex set $K$ of $\R^d$ with at least two points has $C(K)\ge\gamma$, with equality if and only if the closure of $K$ is an ellipsoid.
+\item \emph{Normed spaces.} Every real normed space $X\ne\{0\}$ has $C(X)\ge\gamma$, with equality if and only if the norm of $X$ comes from an inner product.
+\item \emph{The spaces $\ell_p$.} If $1<p\le2$, then $C(\ell_p)$ is the only root of \eqref{eq:omega}. If $p=1$ or $2<p\le\infty$, then $C(\ell_p)=+\infty$.
+\item \emph{The square.} The plane with the norm $\max(\abs{x_1},\abs{x_2})$, or with the norm $\abs{x_1}+\abs{x_2}$, has the price $1.7236\ldots$, the root of \eqref{eq:squareroot}.
+\item \emph{Triangles.} Every triangle in $\R^d$ has the price $\frac{4\gamma}3$.
+\item \emph{Experts.} With costs in $[0,1]$, $C_2=\frac\gamma2$, $C_3=\frac{2\gamma}3$, $0.99<C_4<1$ and $C_5>1.065$.
+\item \emph{Many experts.} As $k\to\infty$, $C_k=\sqrt{\frac12\log k}\,\big(1+O\big(\frac{\log\log k}{\log k}\big)\big)$.
 \end{enumerate}
 \end{theorem}
 
-The value of $C_2$ is due to Harvey, Liaw, Perkins and Randhawa \cite{HLPR23}, and the limit of $C_k/\sqrt{\frac12\log k}$ in~(g) to Cai et al.\ \cite{CGJLMVW26} for the upper bound and to Cesa-Bianchi et al.\ \cite{CFHHSW97} for the lower one. The sections that prove the other parts open with fuller statements: Sections~\ref{sec:lower} and~\ref{sec:upper} for (a) and~(b), Sections~\ref{sec:lpupper} to~\ref{sec:lp} for~(c), Section~\ref{sec:plane} for~(d), Sections~\ref{sec:experts} and~\ref{sec:gain} to~\ref{sec:belowone} for (e) and~(f), and Section~\ref{sec:many} for~(g).
+The value of $C_2$ is due to Harvey, Liaw, Perkins and Randhawa \cite{HLPR23}, and the limit of $C_k/\sqrt{\frac12\log k}$ in~(g) to Cai et al.\ \cite{CGJLMVW26} for the upper bound and to Cesa-Bianchi et al.\ \cite{CFHHSW97} for the lower one. The sections that prove the other parts open with fuller statements: Sections~\ref{sec:lower} and~\ref{sec:upper} for (a) and~(b), Sections~\ref{sec:lpupper} to~\ref{sec:lp} for~(c), Section~\ref{sec:plane} for~(d), Sections~\ref{sec:experts} and~\ref{sec:gain} to~\ref{sec:belowone} for (e) and~(f), and Section~\ref{sec:many} for~(g). Theorems~\ref{thm:experts} and~\ref{thm:many} bound $C_k$ from both sides for every $k$.
 
 The size of a loss is measured on $K$ itself. An invertible affine map therefore changes nothing: every ellipse has the price of the disc, and every parallelogram that of the square.
 
-The unit ball of $\ell_p$ has infinite dimension. In dimension $n$, the price of $\ell_p^n$ is finite, it does not decrease as $n$ grows, and it tends to $C(\ell_p)$ (Proposition~\ref{prop:findim}). For example the square, the unit ball of $\ell_1^2$, has the price $\lambda(1)$ by (d), and the price of $\ell_1^n$ grows to $+\infty$ with $n$.
+The unit ball of $\ell_p$ has infinite dimension. In dimension $n$, the price of $\ell_p^n$ is finite, it does not decrease as $n$ grows, and it tends to $C(\ell_p)$ (Proposition~\ref{prop:findim}). For example the square, the unit ball of $\ell_1^2$, has the price $1.7236\ldots$ by (d), and the price of $\ell_1^n$ grows to $+\infty$ with $n$.
 
-To see what not knowing $T$ costs, divide by the constant for a known $T$ (Table~\ref{tab:prices}, Figure~\ref{fig:prices}). On the Euclidean ball of $\R^d$, $d\ge3$, the quotient is $\gamma$. For two experts the quotient is $\gamma\sqrt{\pi/2}=1.6379\ldots$, and it is the same for three; for four it is smaller, below $1.60$, and it tends to $1$ as the number of experts grows. In $\ell_p$ it is $\gamma$ at $p=2$ and never larger (Section~\ref{sec:lpupper}), it stays above $1$, and it tends to $1$ as $p$ tends to $1$, because $\omega(D)>\sqrt D$ for $D>1$ and $\omega(D)/\sqrt D$ tends to $1$ as $D\to\infty$ (Proposition~\ref{prop:omega}).
+To see what not knowing $T$ costs, divide by the constant for a known $T$ (Table~\ref{tab:prices}, Figure~\ref{fig:prices}). On the Euclidean ball of $\R^d$, $d\ge3$, the quotient is $\gamma$. For two experts the quotient is $\gamma\sqrt{\pi/2}=1.6379\ldots$, and it is the same for three; for four it is smaller, below $1.60$, and it tends to $1$ as the number of experts grows. In $\ell_p$ it is $\gamma$ at $p=2$ and never larger (Section~\ref{sec:lpupper}), it stays above $1$, and it tends to $1$ as $p$ tends to $1$ (Proposition~\ref{prop:omega}).
 
 \input{sec-01-data}
 \begin{figure}[!ht]
@@ -104,12 +94,16 @@ To see what not knowing $T$ costs, divide by the constant for a known $T$ (Table
 \node[font=\footnotesize, anchor=west] at (axis cs:5.3,0.66) {$T$ known};
 \end{groupplot}
 \end{tikzpicture}
-\caption{The constant in front of $\sqrt T$. Left: $\omega\big(\frac1{p-1}\big)$ and $\frac1{\sqrt{p-1}}$. Right: the price is known for two and three experts; for $k\ge4$ it lies strictly between the two ends of the bar, given by Theorem~\ref{thm:main}(f).}\label{fig:prices}
+\caption{The constant in front of $\sqrt T$. Left: $C(\ell_p)$ and $\frac1{\sqrt{p-1}}$. Right: the price is known for two and three experts; for $k\ge4$ it lies strictly between the two ends of the bar, given by Theorem~\ref{thm:experts}(c).}\label{fig:prices}
 \end{figure}
 
-\subsection{A learner one can write down}\label{sec:exact}
+\subsection{An optimal learner on the Euclidean ball}\label{sec:exact}
 
-On a Euclidean ball the best constant is reached by a formula. With $c=\gamma e^{-\gamma^2/2}$, let
+On a Euclidean ball the best constant is reached by a formula. Let
+\begin{equation}\label{eq:m}
+m(y)=y\,I(y)-e^{y^2/2},\qquad I(y)=\int_0^ye^{u^2/2}\,du .
+\end{equation}
+On $[0,\infty)$ the function $m$ increases from $-1$ to $+\infty$, and by \eqref{eq:gamma} it vanishes at $\gamma$. With $c=\gamma e^{-\gamma^2/2}$, let
 \begin{equation}\label{eq:h}
 h(y)=\begin{cases}c\,m(y)&\text{if }0\le y\le\gamma,\\ y-\gamma&\text{if }y>\gamma .\end{cases}
 \end{equation}
@@ -135,9 +129,9 @@ In particular $R_T\le\gamma\sqrt{V_T}+\frac{2\gamma^2}3\log(1+V_T)+\gamma-c$.
 
 The learner is told neither $T$ nor $V_T$. On the losses $\pm e$ the game is that of two experts, and (b) extends a theorem of Harvey et al.\ \cite[Theorem~4.6]{HLPR23}, who find, in our scale, for every learner and every $\epsilon>0$, an adversary with $\limsup_TR_T/\sqrt T\ge\gamma-\epsilon$. Their theorem already shows that the constant of (a) cannot be improved in any dimension.
 
-\subsection{Where the constants come from}\label{sec:mart}
+\subsection{Reduction to martingales}\label{sec:mart}
 
-Every price is the best constant of an inequality between a martingale and its square function, the square root of the sum of the squared sizes of its steps. Let $\varepsilon_1,\varepsilon_2,\dots$ be independent random signs, equal to $1$ or $-1$ with probability $\frac12$ each. A \emph{finite dyadic martingale} with values in $\cL$ is a sum
+Every price is the least constant $C$ in one inequality on martingales: the mean of the largest value on $K$ is at most $C$ times the mean of the square function, which is the square root of the sum of the squared sizes of the steps. Let $\varepsilon_1,\varepsilon_2,\dots$ be independent random signs, equal to $1$ or $-1$ with probability $\frac12$ each. A \emph{finite dyadic martingale} with values in $\cL$ is a sum
 \begin{equation}\label{eq:dyadic}
 f=d_1+\dots+d_n,\qquad d_j=\varepsilon_j\,y_j(\varepsilon_1,\dots,\varepsilon_{j-1}),
 \end{equation}
@@ -168,13 +162,13 @@ By (a), one good martingale gives a lower bound of a price. An upper bound comes
 \begin{enumerate}[label=\arabic*.,nosep]
 \item \emph{Learners} (Section~\ref{sec:martingale}). Given the sum of the past losses, take a martingale that starts there and is nearly the worst for the learner. Each of its ends has a best fixed point, and the learner plays the mean of these points. One round then costs it a term of second order, and the clock pays for it.
 \item \emph{Every convex set} (Sections~\ref{sec:lower} and~\ref{sec:upper}). An adversary who moves the sum of the losses along one line forces $\gamma$. If the set has no centre, or if $N$ is not Euclidean, other martingales force more. For an ellipsoid the learner is the gradient of the potential $\sqrt W\,h(\norm S/\sqrt W)$ at the sum $S$ and the clock $W=1+V$.
-\item \emph{The spaces $\ell_p$} (Sections~\ref{sec:lpupper} to~\ref{sec:lp}). The adversary can move the norm of the sum up or down on a line, or increase it whatever the sign, by a step along a new coordinate. The second move is the better one while the norm is small and the first one after, and $\omega$ comes from gluing the two.
+\item \emph{The spaces $\ell_p$} (Sections~\ref{sec:lpupper} to~\ref{sec:lp}). The adversary can move the norm of the sum up or down on a line, or increase it whatever the sign, by a step along a new coordinate. The second move is the better one while the norm is small and the first one after, and \eqref{eq:omega} comes from gluing the two.
 \item \emph{Experts} (Sections~\ref{sec:experts}, \ref{sec:gain} and~\ref{sec:potentials}). For $k\ge3$ the simplex has no centre, which gives $\gamma\frac{k-1}k$. For $k\ge4$ a loss that moves two leaders (the experts with the least total cost) at once has the size of one that moves a single leader, and this makes the price higher. From above, a function of $k$ variables that satisfies three inequalities gives a learner, and with polynomials the bound comes as close to the price as wanted.
 \item \emph{Four and five experts} (Sections~\ref{sec:certificates} and~\ref{sec:belowone}). The lower bounds come from two explicit adversaries, which play walks on integer scores, and $C_4<1$ from an explicit polynomial.
-\item \emph{Many experts} (Section~\ref{sec:many}). The lower bound comes from $k$ independent walks of signs, and the upper bound is $\frac{\beta_k}2$.
+\item \emph{Many experts} (Section~\ref{sec:many}). The lower bound comes from $k$ independent walks of signs, and the upper bound from a sum over the experts of one function of one variable.
 \end{enumerate}
 
-\subsection{What was known}\label{sec:known}
+\subsection{Previous results}\label{sec:known}
 
 Luo and Schapire \cite{LS14} studied games in which the adversary chooses the horizon and the regret is scaled by its optimal value at that horizon. They write: ``The exact optimal solution in this case is unfortunately not found and remains an open problem, even for the extremely simple case.'' For one of their games, the ball, they give a learner with regret $\pi\sqrt T+o(\sqrt T)$ at every $T$ \cite[Theorem~6]{LS14}.
 

@@ -25,7 +25,7 @@ C(K)\ge\max\left(\gamma\left(1+\alpha(K)\right),\ \gamma+\frac{\kappa(K)^{3/2}}{
 \[
 R_T\le\gamma\sqrt{1+V_T}+\frac{2\gamma^2}3\log(1+V_T)+1-c .
 \]
-\item If $K$ is a bounded convex set of a normed space of finite dimension, with at least two points, then $C(K)=\gamma$ if and only if the closure of $K$ is an ellipsoid, that is, the image of the closed unit ball of some $\R^n$ under an injective affine map.
+\item If $K$ is a bounded convex set of a normed space of finite dimension, with at least two points, then $C(K)=\gamma$ if and only if the closure of $K$ is an ellipsoid.
 \end{enumerate}
 \end{theorem}
 
@@ -110,7 +110,7 @@ By Lemma~\ref{lem:value}(b) and $A\le2N$, $\psi$ is continuous. It satisfies $\p
 
 The coefficient of $N(S)$ may be negative, and $b$ may be smaller than $C$: the adversary then stops at a loss.
 
-\subsection{Every martingale, at a large clock}\label{sec:large}
+\subsection{The value at a large clock}\label{sec:large}
 
 At $b=\gamma$ the coefficient of $N(S)$ in Lemma~\ref{lem:ray} no longer depends on $\nu$. A martingale played at a large clock compares the two ends of the lemma.
 
@@ -151,7 +151,7 @@ At $S$ this says that $A(S)-N(S)+\varphi'(S)\le\alpha N(S)$. At $-S$, as $A(-S)=
 Let $\alpha=\frac C\gamma-1$, which is nonnegative by \eqref{eq:EN} for one step of size $1$. Proposition~\ref{prop:EN} and Lemma~\ref{lem:linear} give a linear form $\varphi$ with $\abs{A-N-\varphi}\le\alpha N$. Since $A(g)-N(g)=g(x_0)-\operatorname{mid}(g)$, the linear form $g\mapsto g(x_0)-\varphi(g)$ is within $\alpha N$ of $\operatorname{mid}$, and $\alpha(K)\le\alpha$.
 \end{proof}
 
-\subsection{Two steps, for the defect}\label{sec:two}
+\subsection{A martingale with two steps}\label{sec:two}
 
 The function $A-N$ is odd, so it has mean $0$ on a martingale $f$ with the same law as $-f$. The second bound comes from such a martingale with two steps, of small size at the clock $1$. Its gain is of second order. It has to pay for an exit level $b$ slightly larger than $\gamma$, where $m(b)>0$.
 
