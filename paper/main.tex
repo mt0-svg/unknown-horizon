@@ -1,0 +1,106 @@
+\PassOptionsToPackage{table}{xcolor}
+\documentclass[pmlr,11pt,oneside]{jmlr}
+\usepackage{times}
+\usepackage[T1]{fontenc}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\usepackage{array}
+\usepackage{booktabs}
+\definecolor{leangreen}{RGB}{0,122,61}
+\definecolor{paperorange}{RGB}{190,90,0}
+\newcommand{\badge}[2]{\colorbox{#1}{\strut\textcolor{white}{\sffamily\bfseries\small #2}}}
+\usepackage{enumitem}
+\usepackage{xurl}
+\hypersetup{pdfauthor={311859884+mt0-svg@users.noreply.github.com},
+            pdftitle={The price of an unknown horizon on a convex body},
+            pdfkeywords={online linear optimization, prediction with expert advice, anytime regret, unknown horizon, dyadic martingales, square function, ellipsoids, inner product spaces, confluent hypergeometric function},
+            bookmarksnumbered=true}
+\hypersetup{colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue}
+\emergencystretch=3em
+
+\numberwithin{theorem}{section}
+\providecommand{\qed}{\hfill\BlackBox}
+\setcitestyle{numbers,square}
+\makeatletter\let\ps@jmlrtps\ps@plain\makeatother
+\renewenvironment{proof}[1][\proofname]{\par\addvspace{\medskipamount}\noindent{\bfseries\upshape #1.\ }}{\jmlrQED}
+\makeatletter\def\@jmlrmaketitle{{\jmlrpretitle{\def\titletag##1{##1}\@title}\jmlrposttitle\begin{center}\authorlink\end{center}\vskip\aftermaketitskip}}\makeatother
+% Upright definitions, numbered with the theorems through a counter of their own name, which the class needs.
+\makeatletter
+\ifdefined\newcounteralias\else\RequirePackage{aliascnt}\fi
+\def\uprightthm#1#2{\expandafter\let\csname#1\endcsname\relax\expandafter\let\csname end#1\endcsname\relax
+  \expandafter\let\csname c@#1\endcsname\@undefined
+  \ifdefined\newcounteralias\newtheorem{#1}[theorem]{#2}\else\newaliascnt{#1}{theorem}\newtheorem{#1}[#1]{#2}\aliascntresetthe{#1}\fi}
+\makeatother
+\theorembodyfont{\upshape}
+\uprightthm{definition}{Definition}
+\theorembodyfont{\itshape}
+\numberwithin{equation}{section}
+
+% The one declaration named at the end of a formalized proof; breaks at the dots and underscores.
+\DeclareUrlCommand\decl{\def\UrlBreaks{\do\.\do\_}\def\UrlBigBreaks{}\urlstyle{tt}}
+% Statement map, not printed: {declarations}{module}. Read by the script that writes formalization.yaml.
+\newcommand{\leanmap}[2]{}
+\newcommand{\leadin}[1]{\par\smallskip\noindent\emph{#1}\ }
+\newcommand{\repo}{https://github.com/mt0-svg/unknown-horizon}
+\DeclareRobustCommand{\authorlink}{\href{\repo/issues/new/choose}{\nolinkurl{311859884+mt0-svg@users.noreply.github.com}}}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\ip}[1]{\langle #1\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\cD}{\mathcal{D}}
+\newcommand{\cR}{\mathcal{R}}
+\newcommand{\cL}{\mathcal{L}}
+\newcommand{\cT}{\mathcal{T}}
+\newcommand{\cB}{\mathcal{B}}
+% The lower-order constant of the learner of the martingale theorem, one place for the whole paper.
+\newcommand{\lowerconst}[1]{\left(4\,#1+28\right)}
+
+\begin{document}
+
+\title[The price of an unknown horizon]{The price of an unknown horizon on a convex body}
+\author{\Name[M]{{\authorlink}}}
+
+\maketitle
+
+\input{sec-0-abstract}
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.5}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.2\textwidth} >{\raggedright\arraybackslash}p{0.7\textwidth}}
+\rowcolor{black!6}
+\multicolumn{2}{>{\raggedright\arraybackslash}p{0.93\textwidth}}{\textit{This is AI-generated research: the results, proofs and code were found and written by AI. Credit goes to all the humans whose work it builds on.}}\\
+\badge{leangreen}{Proved in Lean 4} & All the theorems of this paper are proved in Lean~4 with Mathlib, with no hypothesis and only the standard axioms (the main ones are \decl{UnknownHorizon.bodyPrice_eq_martingaleConst} and \decl{UnknownHorizon.K1}).\\
+\rowcolor{black!6}
+\multicolumn{2}{>{\raggedright\arraybackslash}p{0.93\textwidth}}{Lean proofs, code and the \TeX{} source: \href{\repo}{\texttt{github.com/mt0-svg/unknown-horizon}}}\\
+\end{tabular}
+\end{center}
+
+{\leftskip 20pt\rightskip 20pt \small\noindent{\bfseries MSC 2020:} Primary 68Q32; Secondary 46C15, 52A20, 60G42, 91A25\par}\vskip 0.25ex
+
+\begin{keywords}
+Online linear optimization; prediction with expert advice; anytime regret; unknown horizon; dyadic martingales; square function; ellipsoids; inner product spaces; confluent hypergeometric function.
+\end{keywords}
+
+\clearpage
+
+\input{sec-1-intro}
+\input{sec-2-martingale}
+\input{sec-3-onevar}
+\input{sec-4-lower}
+\input{sec-5-upper}
+\input{sec-6-experts}
+
+\input{sec-8-plane}
+\input{sec-9-open}
+\input{sec-10-formal}
+
+\section*{Contact}
+Questions, corrections and comments are welcome as issues on the repository: \url{\repo/issues/new/choose}.
+
+\bibliography{refs}
+
+\end{document}

@@ -1,0 +1,41 @@
+{
+  "challenge_module": "UnknownHorizon.ChallengeGeneral",
+  "solution_module": "UnknownHorizon.Solution",
+  "theorem_names": [
+    "UnknownHorizon.halfRange_le_iff",
+    "UnknownHorizon.bodyRegret_le_iff",
+    "UnknownHorizon.normed_body",
+    "UnknownHorizon.halfRange_ball",
+    "UnknownHorizon.bodyPrice_ball",
+    "UnknownHorizon.asymmetry_eq_zero_iff",
+    "UnknownHorizon.bodyDefect_eq_zero_iff",
+    "UnknownHorizon.body_limsup",
+    "UnknownHorizon.body_limsup_randomized",
+    "UnknownHorizon.bodyLower_le_price",
+    "UnknownHorizon.body_equality_learner",
+    "UnknownHorizon.K1",
+    "UnknownHorizon.K1_ellipsoid",
+    "UnknownHorizon.body_upper",
+    "UnknownHorizon.experts_limsup",
+    "UnknownHorizon.three_experts_lower",
+    "UnknownHorizon.three_experts_upper",
+    "UnknownHorizon.bodyPrice_eq_martingaleConst",
+    "UnknownHorizon.bodyPrice_attained",
+    "UnknownHorizon.bodyPrice_le_limsup",
+    "UnknownHorizon.bodyPrice_le_limsup_randomized",
+    "UnknownHorizon.price_eq_martingaleConst",
+    "UnknownHorizon.price_le_limsup",
+    "UnknownHorizon.price_le_limsup_randomized",
+    "UnknownHorizon.expertBeta_unique",
+    "UnknownHorizon.expertBeta_two",
+    "UnknownHorizon.expertBeta_le",
+    "UnknownHorizon.experts_upper_beta"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true,
+  "lean_kernel": false
+}

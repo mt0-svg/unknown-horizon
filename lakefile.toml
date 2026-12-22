@@ -1,0 +1,39 @@
+name = "unknown-horizon"
+version = "1.0.0"
+description = "Online linear optimization with an unknown horizon: the least constant C in a regret C sqrt(T) + o(sqrt(T)) on a convex body is the best constant of a martingale inequality; it is at least gamma = 1.30693, with equality exactly for ellipsoids"
+keywords = ["math", "formal verification", "online learning", "online linear optimization", "expert advice", "martingales", "convex geometry", "inner product spaces"]
+license = "Apache-2.0"
+licenseFiles = ["LICENSE", "NOTICE"]
+preferReleaseBuild = true
+releaseRepo = "https://github.com/mt0-svg/unknown-horizon"
+defaultTargets = ["Statement", "Main", "Challenge", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+autoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.34.1"
+
+# The definitions: the constant, learners, regret and price; the sup norm; convex bodies and martingales; experts.
+[[lean_lib]]
+name = "Statement"
+globs = ["UnknownHorizon.Defs", "UnknownHorizon.DefsSup", "UnknownHorizon.DefsGeneral", "UnknownHorizon.DefsPrices"]
+
+# The proofs, and the module All that imports them all.
+[[lean_lib]]
+name = "Main"
+globs = ["UnknownHorizon.Gamma", "UnknownHorizon.Kummer", "UnknownHorizon.OneVar", "UnknownHorizon.Duality", "UnknownHorizon.Price", "UnknownHorizon.Upper.+", "UnknownHorizon.Lower.+", "UnknownHorizon.Main", "UnknownHorizon.Sup.+", "UnknownHorizon.General.+", "UnknownHorizon.Prices", "UnknownHorizon.Triangle", "UnknownHorizon.All"]
+
+# The statements with `sorry`, which nothing imports, and the module that proves them: the pairs Comparator checks
+# (config*.json).
+[[lean_lib]]
+name = "Challenge"
+globs = ["UnknownHorizon.Challenge", "UnknownHorizon.Challenge.+", "UnknownHorizon.ChallengeSup", "UnknownHorizon.ChallengeGeneral", "UnknownHorizon.ChallengePrices"]
+
+[[lean_lib]]
+name = "Solution"
+globs = ["UnknownHorizon.Solution"]

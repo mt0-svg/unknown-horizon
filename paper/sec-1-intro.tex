@@ -1,0 +1,278 @@
+\section{Introduction}\label{sec:intro}
+
+This paper determines what it costs a learner not to know when the game stops, in online linear optimization on a convex set. The cost is the best constant of an inequality for martingales with values in the space of losses. Among the bounded convex sets of finite dimension with at least two points, it is smallest on the ellipsoids, where it is the constant of the game of two experts, and it is strictly larger on every set whose closure is not an ellipsoid.
+
+\subsection{The game on a convex set}\label{sec:game}
+
+Let $K$ be a nonempty convex set in a real vector space $E$. The losses form a real vector space $\cL$ with a bilinear pairing with $E$, written $g(x)$ for $g\in\cL$ and $x\in E$, and each loss is bounded on $K$. This covers affine losses, since an affine function on $E$ is the restriction of a linear form on $E\times\R$ to $E\times\{1\}$. The size of a loss $g\in\cL$ is half the length of its range on $K$,
+\begin{equation}\label{eq:N}
+N(g)=\frac12\left(\sup_Kg-\inf_Kg\right) .
+\end{equation}
+In each round $t=1,2,\dots$
+\begin{enumerate}[nosep]
+\item the learner plays a point $x_t$ of $K$, a function of the past losses $g_1,\dots,g_{t-1}$;
+\item the loss $g_t\in\cL$, with $N(g_t)\le1$, is revealed, and the learner pays $g_t(x_t)$.
+\end{enumerate}
+A \emph{learner} is the sequence of these functions. Its regret after $T$ rounds, against the best fixed point of $K$, is
+\begin{equation}\label{eq:regret}
+R_T=\sum_{t=1}^Tg_t(x_t)-\inf_KS_T,\qquad S_T=g_1+\dots+g_T .
+\end{equation}
+The learner is not told $T$: one sequence $(x_t)$ has to do well at every time at once.
+
+\begin{definition}\label{def:price}\leanmap{UnknownHorizon.bodyPrice, UnknownHorizon.BodyAchieves, UnknownHorizon.halfRange_le_iff, UnknownHorizon.bodyRegret_le_iff}{UnknownHorizon/DefsGeneral.lean}
+A real number $C$ is \emph{achieved} on $K$ if there are a learner and real numbers $r_T=o(\sqrt T)$ such that $R_T\le C\sqrt T+r_T$ for every $T$ and every sequence of losses. The \emph{price} $C(K)$ of an unknown horizon on $K$ is the infimum of the achieved numbers, and $+\infty$ if there are none.
+\end{definition}
+
+The price depends on the space $\cL$ and its pairing as well, which are fixed with $K$. If $K$ is a bounded subset of a normed space, $\cL$ is the space of the continuous linear forms, unless we say otherwise. Two examples lead the paper.
+
+\leadin{The unit ball of a normed space.} Let $X$ be a real normed space and $K$ its unit ball. Then $\cL$ is the dual $X^*$, the size $N$ is the dual norm, and $R_T=\sum_{t\le T}g_t(x_t)+N(S_T)$. We write $C(X)$ for the price of the unit ball of $X$.
+
+\leadin{Experts.} Here $K$ is the simplex of the weights $w=(w_1,\dots,w_k)$ on $k\ge2$ experts, and $\cL=\R^k$. In the usual form of this game the losses are costs $\ell_t\in[0,1]^k$, and the regret is
+\begin{equation}\label{eq:expertregret}
+\mathrm{Reg}_T=\sum_{t=1}^T\sum_{i=1}^kw_{t,i}\,\ell_{t,i}-\min_{i\le k}\sum_{t=1}^T\ell_{t,i} .
+\end{equation}
+Up to a multiple of $(1,\dots,1)$, which is constant on $K$ and does not change the regret, a loss of size at most $1$ is twice a cost vector in $[0,1]^k$. The \emph{price of $k$ experts}, defined as in Definition~\ref{def:price} with $\mathrm{Reg}_T$ and these costs, is therefore half the price of the simplex.
+
+\medskip
+When $T$ is known in advance and $K$ is the Euclidean unit ball of $\R^d$, $d\ge3$, the least regret that a learner can guarantee is exactly $\sqrt T$ (Abernethy, Bartlett, Rakhlin and Tewari \cite[Theorem~6]{ABRT08}). There, the price is the factor lost by not knowing $T$. Luo and Schapire \cite{LS14} studied games in which the adversary chooses the horizon and the regret is scaled by its optimal value at that horizon. They write: ``The exact optimal solution in this case is unfortunately not found and remains an open problem, even for the extremely simple case.'' For one of their games, the ball, they give a learner with regret $\pi\sqrt T+o(\sqrt T)$ at every $T$ \cite[Theorem~6]{LS14}.
+
+Harvey, Liaw, Perkins and Randhawa \cite{HLPR23} solved the game of two experts. The constants of this paper come from the function
+\begin{equation}\label{eq:m}
+m(y)=y\int_0^ye^{u^2/2}\,du-e^{y^2/2},
+\end{equation}
+which increases from $-1$ to $+\infty$ on $[0,\infty)$, and theirs is $\gamma/2$, with $\gamma$ the positive zero of $m$:
+\begin{equation}\label{eq:gamma}
+\gamma\int_0^\gamma e^{u^2/2}\,du=e^{\gamma^2/2},\qquad 1.30692<\gamma<1.30694 .
+\end{equation}
+This $\gamma$ is also the positive zero of $y\mapsto M(-\frac12,\frac12,\frac{y^2}2)$, with $M$ the confluent hypergeometric function, and $\gamma/\sqrt2$ is the point where Dawson's integral $e^{-t^2}\int_0^te^{s^2}ds$ is largest \cite[A133841]{OEIS}. With two experts, the point $x=w_1-w_2$ runs over $[-1,1]$, and the bounds of \cite[Theorems~3.11 and~4.6]{HLPR23} say that $C([-1,1])=\gamma$.
+
+\subsection{The price is a martingale constant}\label{sec:mart}
+
+Let $\varepsilon_1,\varepsilon_2,\dots$ be independent random signs, equal to $1$ or $-1$ with probability $\frac12$ each. A \emph{finite dyadic martingale} with values in $\cL$ is a sum
+\begin{equation}\label{eq:dyadic}
+f=d_1+\dots+d_n,\qquad d_j=\varepsilon_j\,y_j(\varepsilon_1,\dots,\varepsilon_{j-1}),
+\end{equation}
+where $y_j$ is any function with values in $\cL$; the steps can have any size. A \emph{randomized learner} is a family of learners indexed by a probability space and drawn once, independently of the losses, such that for every past $g_1,\dots,g_{t-1}$ and every $g\in\cL$ the payment $g(x_t)$ is a measurable function of the draw.
+
+\begin{theorem}\label{thm:mart}\leanmap{UnknownHorizon.bodyPrice_eq_martingaleConst, UnknownHorizon.bodyPrice_attained, UnknownHorizon.bodyPrice_le_limsup, UnknownHorizon.bodyPrice_le_limsup_randomized, UnknownHorizon.price_eq_martingaleConst}{UnknownHorizon/General/Martingale.lean}
+Let $K$ be a nonempty convex set and $\cL$ a space of losses on $K$, as in Section~\ref{sec:game}.
+\begin{enumerate}[label=(\alph*),nosep]
+\item The price $C(K)$ is the least $C\in[0,\infty]$ such that every finite dyadic martingale $f=\sum_jd_j$ with values in $\cL$ satisfies
+\begin{equation}\label{eq:M}
+\E\Big[\sup_{x\in K}f(x)\Big]\le C\;\E\bigg[\Big(\sum_jN(d_j)^2\Big)^{1/2}\bigg] .
+\end{equation}
+\item If $C(K)$ is finite, some learner has, for every $T\ge0$ and every sequence of losses, with $V_T=\sum_{t\le T}N(g_t)^2$,
+\[
+R_T\le C(K)\sqrt{1+V_T}+\lowerconst{C(K)}(1+V_T)^{1/4} .
+\]
+\item If some loss is not constant on $K$, then for every learner there is a sequence of losses with $N(g_t)=1$ for every $t$ and
+\[
+\limsup_{T\to\infty}\frac{R_T}{\sqrt T}\ge C(K) .
+\]
+This also holds for a randomized learner, with its expected regret in place of $R_T$.
+\end{enumerate}
+\end{theorem}
+
+On the unit ball of a normed space $X$, \eqref{eq:M} reads $\E N(f)\le C\,\E\big(\sum_jN(d_j)^2\big)^{1/2}$ for the martingales with values in $X^*$. The adversary who shows a loss $\pm y$ with a fair sign plays a dyadic martingale, and this gives one inequality between the two constants. The other is less direct. The learner of (b) does not see the loss before it plays, it is not told $T$, and the losses it faces need not have symmetric laws; yet it pays the constant of the dyadic martingales. By (c), a price is reached against every learner on one sequence, so that nothing is gained by a lower-order term that depends on the sequence.
+
+\subsection{The convex sets with the least price}\label{sec:bodies}
+
+Two numbers measure how far $K$ is from an ellipsoid. The first is the defect of the parallelogram identity for $N$,
+\begin{equation}\label{eq:defect}
+\kappa(K)=\sup\frac{N(g+g')^2+N(g-g')^2}{2N(g)^2+2N(g')^2}-1,
+\end{equation}
+over the pairs of losses with $N(g)^2+N(g')^2>0$. The second measures how far $K$ is from having a centre. Let $\operatorname{mid}(g)=\frac12(\sup_Kg+\inf_Kg)$ be the middle of the range of $g$. If $K$ is symmetric about a point $z$, then $\operatorname{mid}(g)=g(z)$, which is linear in $g$. In general let
+\begin{equation}\label{eq:alpha}
+\alpha(K)=\inf\left\{\beta\ge0:\ \text{some linear form $\ell$ on $\cL$ has }\abs{\operatorname{mid}(g)-\ell(g)}\le\beta N(g)\text{ for all }g\in\cL\right\} .
+\end{equation}
+Minkowski's measure of asymmetry, the least $r$ for which $rK$ contains a translate of $-K$ \cite{BGM17}, is of the same kind.
+
+\begin{theorem}\label{thm:bodies}\leanmap{UnknownHorizon.bodyLower_le_price, UnknownHorizon.K1, UnknownHorizon.asymmetry_eq_zero_iff, UnknownHorizon.bodyDefect_eq_zero_iff, UnknownHorizon.body_equality_learner, UnknownHorizon.K1_ellipsoid}{UnknownHorizon/General/BodyEq.lean, UnknownHorizon/General/Ellipsoid.lean}
+Let $K$ be a convex set and $\cL$ a space of losses on $K$, as in Section~\ref{sec:game}, not all constant on $K$.
+\begin{enumerate}[label=(\alph*),nosep]
+\item We have
+\[
+C(K)\ge\max\left(\gamma\left(1+\alpha(K)\right),\ \gamma+\frac{\kappa(K)^{3/2}}{19}\right) .
+\]
+\item The price $C(K)$ is $\gamma$ if and only if $\alpha(K)=\kappa(K)=0$, that is, if and only if $\operatorname{mid}$ is a linear form and $N^2$ a quadratic form on $\cL$. Some learner then has, for every $T\ge0$ and every sequence of losses, with $V_T=\sum_{t\le T}N(g_t)^2$ and $c=\gamma e^{-\gamma^2/2}$,
+\[
+R_T\le\gamma\sqrt{1+V_T}+\frac{2\gamma^2}3\log(1+V_T)+1-c .
+\]
+\item If $K$ is a bounded convex set of a normed space of finite dimension, with at least two points, then $C(K)=\gamma$ if and only if the closure of $K$ is an ellipsoid, that is, the image of the closed unit ball of some $\R^n$ under an injective affine map.
+\end{enumerate}
+\end{theorem}
+
+For a set with a centre the first bound says $C(K)\ge\gamma$ and no more, and only the second sees that $N$ is not Euclidean. We do not claim that the factor $\frac1{19}$ is the best possible.
+
+For the unit ball of a normed space $X$, $\alpha=0$. The defect can be read on the norm of $X$ itself,
+\begin{equation}\label{eq:defectX}
+\kappa(X)=\sup_{(x,y)\ne(0,0)}\frac{\norm{x+y}^2+\norm{x-y}^2}{2\norm x^2+2\norm y^2}-1 ,
+\end{equation}
+where $1+\kappa(X)$ is the von Neumann-Jordan constant of $X$ (Clarkson \cite{Clarkson37}, as quoted in \cite{KT97}), and $\kappa(X)=0$ exactly when the norm comes from an inner product (Jordan and von Neumann \cite{JvN35}).
+
+\begin{corollary}\label{cor:norms}\leanmap{UnknownHorizon.N1, UnknownHorizon.defect_le_price, UnknownHorizon.parallelogram_iff_inner}{UnknownHorizon/Main.lean}
+Let $X\ne\{0\}$ be a real normed space. Then
+\[
+C(X)\ge\gamma+\frac{\kappa(X)^{3/2}}{19},
+\]
+and $C(X)=\gamma$ if and only if the norm of $X$ comes from an inner product.
+\end{corollary}
+
+The constant of two experts is thus the price of the unit ball in every inner product space other than $\{0\}$, of finite or infinite dimension, complete or not, and in no other normed space.
+
+When $K$ is not an ellipsoid, a comparison with one gives an upper bound.
+
+\begin{theorem}\label{thm:compare}\leanmap{UnknownHorizon.body_upper, UnknownHorizon.bodyPrice_le_ellipsoid}{UnknownHorizon/General/BodyUpper.lean, UnknownHorizon/Prices.lean}
+Let $K$ be a compact convex set of a normed space of finite dimension, let $z\in K$, and let $\abs\cdot$ be a seminorm on the linear forms that comes from an inner product, $\abs S=\norm{\Lambda S}$ with $\Lambda$ a linear map to an inner product space. Suppose that $\mu_1,\mu_2>0$ satisfy, for every linear form $S$,
+\begin{equation}\label{eq:ab}
+S(z)-\inf_KS\le \mu_2\abs S,\qquad N(S)\ge \mu_1\abs S .
+\end{equation}
+Then some learner has, for every $T\ge0$ and every sequence of losses, with $V_T=\sum_{t\le T}N(g_t)^2$ and $c=\gamma e^{-\gamma^2/2}$,
+\[
+R_T\le\frac{\mu_2}{\mu_1}\left(\gamma\sqrt{1+V_T}+\frac{2\gamma^2}3\log(1+V_T)-c\right) .
+\]
+In particular $C(K)\le\gamma\,\mu_2/\mu_1$.
+\end{theorem}
+
+In words, $K$ lies in a ball of radius $\mu_2$ centred at one of its points and has width at least $2\mu_1$ in every direction, for one and the same Euclidean structure. If some linear form is not constant on $K$, Theorem~\ref{thm:bodies}(a) then gives $1+\alpha(K)\le\mu_2/\mu_1$, and when there is equality the two theorems give the price exactly.
+
+\subsection{Exact prices}\label{sec:exact}
+
+The first case of equality is the triangle, that is, the game of three experts. For $k\ge2$ let $\beta_k$ be the positive root of
+\begin{equation}\label{eq:beta}
+m(\beta)+(k-1)\,m\!\left(\frac\beta{k-1}\right)=0 ,
+\end{equation}
+which is unique because the left side increases with $\beta\ge0$, from $-k$ to $+\infty$. For $a>-1$ let $\lambda(a)$ be the positive root of $m=a$, so that $\lambda(0)=\gamma$.
+
+\begin{theorem}\label{thm:experts}\leanmap{UnknownHorizon.experts_limsup, UnknownHorizon.experts_upper_beta, UnknownHorizon.expertBeta_unique, UnknownHorizon.expertBeta_two, UnknownHorizon.expertBeta_le, UnknownHorizon.three_experts_lower, UnknownHorizon.three_experts_upper}{UnknownHorizon/General/Simplex.lean, UnknownHorizon/General/ExpertsUpper.lean}
+Let $k\ge2$, and consider $k$ experts with costs in $[0,1]$.
+\begin{enumerate}[label=(\alph*),nosep]
+\item For every learner there is a sequence of costs with
+\[
+\limsup_{T\to\infty}\frac{\mathrm{Reg}_T}{\sqrt T}\ge\gamma\,\frac{k-1}k .
+\]
+\item Some learner has, for every $T\ge0$ and every sequence of costs,
+\[
+\mathrm{Reg}_T\le\frac{\beta_k}2\sqrt{1+T}+\frac{\Lambda_k}2\log(1+T) ,
+\]
+where the constant $\Lambda_k$, given in \eqref{eq:Lambda}, depends on $k$ only. Moreover $\beta_2=\gamma$ and $\beta_k\le\lambda(k-1)$.
+\item For $k=3$ some learner has, for every $T\ge0$ and every sequence of costs, with $c=\gamma e^{-\gamma^2/2}$,
+\[
+\mathrm{Reg}_T\le\frac{2\gamma}3\sqrt{1+T}+\frac{4\gamma^2}9\log(1+T)-\frac{2c}3 .
+\]
+\end{enumerate}
+\end{theorem}
+
+The price of $k$ experts is therefore between $\gamma\,\frac{k-1}k$ and $\frac{\beta_k}2$. At $k=2$ the two bounds are the constant $\frac\gamma2$ of Harvey et al. For three experts, (a) and (c) give the price $\frac{2\gamma}3$, which is $\frac43$ of that of two. The same ratio holds when $T$ is known, where the constants of two and three experts are $\frac1{\sqrt{2\pi}}$ (Cover, as quoted in \cite{GPS16}) and $\sqrt{\frac8{9\pi}}$ (Abbasi-Yadkori, Bartlett and Gabillon \cite[Theorem~2]{ABG17}). For $k\ge4$ we do not know the price.
+In the formalization the price of $k$ experts is \decl{UnknownHorizon.expertPrice}. The two bounds are \decl{UnknownHorizon.expertPrice_bounds}, the value for two experts is \decl{UnknownHorizon.expertPrice_two}, and the value for three is \decl{UnknownHorizon.expertPrice_three}.
+
+Seen on convex sets, (a) and (c) say that every triangle in a normed space of finite dimension has price $\frac{4\gamma}3$. Indeed a linear form on the triangle is given by its values at the three vertices and, up to a constant, every triple of values at the vertices comes from a linear form. This is \decl{UnknownHorizon.triangle_price} in the formalization. The price is $\frac{4\gamma}3$ however flat the triangle, and it is $\gamma$ for a segment, by Theorem~\ref{thm:bodies}(c). As triangles with a fixed base and a height that tends to $0$ converge to a segment, the price is not a continuous function of $K$.
+
+The next exact price belongs to a set with a centre.
+
+\begin{theorem}\label{thm:plane}\leanmap{UnknownHorizon.price_sup_plane, UnknownHorizon.price_l1_plane, UnknownHorizon.lam_one_bounds}{UnknownHorizon/Sup/Planes.lean}
+Let $X$ be the plane with the norm $\max(\abs{x_1},\abs{x_2})$ or with the norm $\abs{x_1}+\abs{x_2}$. Then $C(X)=\lambda(1)$, the positive root of
+\[
+y\int_0^ye^{u^2/2}\,du-e^{y^2/2}=1,\qquad1.72368<\lambda(1)<1.72370 .
+\]
+\end{theorem}
+
+Table~\ref{tab:prices} collects the exact prices.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact prices of an unknown horizon. The losses have range at most $2$, except for experts, where the costs are in $[0,1]$.}\label{tab:prices}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+The learner plays in & Price & Source\\
+\midrule
+the unit ball of an inner product space, an ellipsoid (not a point) & $\gamma=1.3069\ldots$ & Theorem~\ref{thm:bodies}\\
+the weights on two experts & $\frac\gamma2=0.6534\ldots$ & \cite{HLPR23}\\
+the weights on three experts & $\frac{2\gamma}3=0.8712\ldots$ & Theorem~\ref{thm:experts}\\
+the unit ball of the plane, sup norm or sum norm & $\lambda(1)=1.7236\ldots$ & Theorem~\ref{thm:plane}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{An explicit learner}\label{sec:explicit}
+
+The learner of Theorem~\ref{thm:mart} is defined through a supremum over martingales. In an inner product space there is a formula. With $c=\gamma e^{-\gamma^2/2}$, let
+\begin{equation}\label{eq:h}
+h(y)=\begin{cases}c\,m(y)&\text{if }0\le y\le\gamma,\\ y-\gamma&\text{if }y>\gamma .\end{cases}
+\end{equation}
+This function is continuously differentiable, with $h'(y)=c\int_0^ye^{u^2/2}du$ up to $\gamma$ and $h'(y)=1$ beyond. In an inner product space $H$ the losses are vectors $g_t\in H$ with $\norm{g_t}\le1$, and the learner pays $\ip{x_t,g_t}$. Let $S_t=g_1+\dots+g_t$ and $V_t=\norm{g_1}^2+\dots+\norm{g_t}^2$, and consider the learner
+\begin{equation}\label{eq:learner}
+x_t=-h'\!\left(\frac{\norm{S_{t-1}}}{\sqrt{1+V_{t-1}}}\right)\frac{S_{t-1}}{\norm{S_{t-1}}},\qquad x_t=0\ \text{ if }S_{t-1}=0 .
+\end{equation}
+
+\begin{theorem}\label{thm:learner}\leanmap{UnknownHorizon.U1, UnknownHorizon.U1_energy, UnknownHorizon.hasDerivAt_h, UnknownHorizon.L1, UnknownHorizon.L1_randomized}{UnknownHorizon/Upper/Inner.lean, UnknownHorizon/Lower/Targets.lean}
+Let $H$ be a real inner product space.
+\begin{enumerate}[label=(\alph*),nosep]
+\item The learner \eqref{eq:learner} plays in the unit ball of $H$ and has, for every $T\ge0$ and every sequence of losses $g_t\in H$ with $\norm{g_t}\le1$,
+\[
+R_T\le\gamma\sqrt{1+V_T}+\frac{2\gamma^2}3\log(1+V_T)-c .
+\]
+In particular $R_T\le\gamma\sqrt{V_T}+\frac{2\gamma^2}3\log(1+V_T)+\gamma-c$.
+\item Let $e\in H$ with $\norm e=1$. For every learner in the unit ball of $H$ there are signs $s_t$ such that the losses $g_t=s_te$ give $\limsup_TR_T/\sqrt T\ge\gamma$. This also holds for a randomized learner, with its expected regret.
+\end{enumerate}
+\end{theorem}
+
+The learner is told neither $T$ nor $V_T$. On the losses $\pm e$ the game is that of two experts, and (b) extends a theorem of Harvey et al.\ \cite[Theorem~4.6]{HLPR23}, who find, for every learner and every $\epsilon>0$, an adversary with $\limsup_TR_T/\sqrt T\ge\gamma-\epsilon$. Their theorem already shows that the constant of (a) cannot be improved in any dimension.
+
+The same method gives an upper bound when the dual norm is smooth.
+
+\begin{theorem}\label{thm:smooth}\leanmap{UnknownHorizon.smooth_upper, UnknownHorizon.smooth_achieves}{UnknownHorizon/Upper/Smooth.lean}
+Let $X$ be a real normed space and $D\ge0$ a real number such that the dual norm satisfies
+\begin{equation}\label{eq:smooth}
+N(S+g)^2+N(S-g)^2\le2N(S)^2+2D\,N(g)^2\qquad\text{for all }S,g\in X^* .
+\end{equation}
+Then some learner has, for every $T\ge0$ and every sequence of losses, with $V_T=\sum_{t\le T}N(g_t)^2$,
+\[
+R_T\le\gamma\sqrt{D(1+V_T)}+\frac{2\gamma^2}3\log(1+V_T)+1-c\sqrt D .
+\]
+In particular $\gamma\sqrt D$ is achieved in $X$, so $C(X)\le\gamma\sqrt D$.
+\end{theorem}
+
+Condition \eqref{eq:smooth} is the $(2,\sqrt D)$-smoothness of Pinelis \cite[(2.1)]{Pinelis94}. For $D=1$ it is the parallelogram inequality, and the constant is the best one. For $D>1$ we do not claim that $\gamma\sqrt D$ is the least constant that \eqref{eq:smooth} allows.
+
+\subsection{What was known}\label{sec:known}
+
+\leadin{Experts.} In the dictionary above, the upper bound of Harvey et al.\ \cite[Theorem~3.11]{HLPR23} is $R_T\le\gamma\sqrt T$ on $[-1,1]$, with no lower-order term. In continuous time they state the bound $\gamma\sqrt{[Z]_T}$ for a gap that follows a continuous semimartingale $Z$ with quadratic variation $[Z]$, with a sketch of its proof \cite[Theorem~B.10 of the arXiv version]{HLPR23}; this is the form that Theorem~\ref{thm:learner} takes in discrete time, where it costs a logarithm. Their potential on the line and ours are the same function: for a gap $y$ it is $R(t,y)$ in their notation, and $\sqrt t\,h(y/\sqrt t)=y-2R(t,y)$. For many experts, they conjectured the limit that Cai et al.\ \cite{CGJLMVW26} have now proved: with an unknown horizon the price of $k$ experts is $(1+o(1))\sqrt{\frac12\log k}$, as with a known one. Theorem~\ref{thm:experts} has nothing to add to this limit, and concerns fixed $k$. With a known horizon, the constant is due to Cover for two experts, as quoted in \cite{GPS16}, to Abbasi-Yadkori, Bartlett and Gabillon \cite{ABG17} and Kobzar, Kohn and Wang \cite{KKW20} for three, and to Bayraktar, Ekren and Zhang \cite{BEZ20b} for four. Zhang and Ramdas \cite{ZR26} name general dimension and unknown horizon among the directions left open by their work on the line with a known horizon.
+
+\leadin{Regret and martingales.} Passing from martingale inequalities to strategies without loss is the subject of Rakhlin and Sridharan \cite{RS17}, Foster, Rakhlin and Sridharan \cite{FRS18} and Beiglb\"ock and Nutz \cite{BN14}. In the first two the learner is shown the loss up to a scalar factor before it plays. For this protocol \cite[Proposition~19]{FRS18} has an equivalence of the kind of Theorem~\ref{thm:mart}(a): for linear classes, a bound on the regret can be achieved if and only if the martingale inequality with the same bound holds, the martingales being dyadic. Here the learner plays before it sees anything of the loss. It faces every law of the loss with mean $0$, and the constant of \eqref{eq:M} for all martingales with values in a Hilbert space is $2$ and not $\gamma$ (Os\k{e}kowski \cite{Osekowski05}, as quoted in \cite[Theorem~8.7]{Osekowski12}). For the protocol where the loss is not seen, \cite{FRS15} passes to dyadic martingales at the cost of a factor $2$, for a fixed horizon. The lower half of Theorem~\ref{thm:mart}(a) is in Portella's thesis for experts in continuous time, where the constant is that of the stopped Brownian motions in the sup norm. The thesis adds that upper bounds on this constant ``do not directly translate to upper bounds in the optimal anytime regret in continuous time'' \cite[p.~17]{Portella24}. For this sup norm on $\R^n$, Harvey, Liaw and Portella \cite[Corollary~3.4 and Theorem~4.1]{HLP25} bound the constant from both sides, by $\lambda(n-1)$ from above, and leave its exact value open.
+
+\leadin{The constant $\gamma$.} Neither $\gamma$ nor the potential is new in Hilbert spaces. Wang \cite[Theorem~1]{Wang91} proved that $\E\norm f\le\gamma\,\E\big(\sum_j\norm{d_j}^2\big)^{1/2}$ for every conditionally symmetric martingale $f$ with values in a Hilbert space, and that $\gamma$ is the best constant; for exponents below $2$, that of this inequality among them, the details are in the thesis \cite{Wang89}, as quoted in \cite{Wang91}. The majorant there \cite[Section~10]{Wang91} is the function $\sqrt W\,h(\norm S/\sqrt W)$ of Section~\ref{sec:upper}. The real case is due to Davis \cite{Davis76}, as quoted in \cite{Wang91}, and Pedersen and Peskir \cite{PP00} solve the stopping problem behind it. Through Theorem~\ref{thm:mart}, Wang's theorem gives the price of the ball of a Hilbert space; what Theorem~\ref{thm:learner} has of its own is the formula of the learner and a logarithm in place of $V_T^{1/4}$. As the threshold at which the exit time $\tau$ from a square root boundary stops having a finite $\E\sqrt\tau$, the constant goes back to Shepp \cite{Shepp67}, for Brownian motion, and to Breiman \cite{Breiman67}, for random walks.
+
+\leadin{Learners on the Euclidean ball.} Table~\ref{tab:constants} gives the bounds at every $T$ that we compare with. The value $\sqrt2$ in terms of $V_T$ is not printed for the ball: it is Theorem~1 of McMahan \cite{McMahan17} with the regularizer $\frac12\sqrt{2(1+V_t)}\,\norm x^2$. Zhang, Cutkosky and Paschalidis \cite{ZCP22} use the function $\sqrt t\,h(y/\sqrt t)$, without its part of slope $1$, for a learner on the line that is not confined to a ball, and treat $\R^d$ by learning the direction and the length separately, which adds a second term of order $\sqrt T$.
+
+\begin{table}[htbp]
+\centering
+\caption{Regret on the Euclidean unit ball with losses of norm at most $1$ and the horizon unknown. The bound of the third row is stated as a sketch, in a protocol where a feature is shown before the prediction.}\label{tab:constants}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Source & Bound & Lower-order terms\\
+\midrule
+Luo and Schapire \cite[Theorem~6]{LS14} & $\pi\sqrt T$ & $o(\sqrt T)$\\
+Streeter and McMahan \cite{SM10}, Orabona \cite[Theorem~4.14]{Orabona19} & $2\sqrt2\,\sqrt{V_T}$ & none\\
+Foster, Rakhlin and Sridharan \cite{FRS18} & $2\sqrt{V_T}$ & none\\
+McMahan \cite[Section~3.2]{McMahan17} & $\sqrt2\,\sqrt T$ & none\\
+McMahan \cite[Theorem~1]{McMahan17}, applied to the ball & $\sqrt2\,\sqrt{1+V_T}$ & none\\
+Harvey et al.\ \cite[Theorem~3.11]{HLPR23}, dimension $1$ & $\gamma\sqrt T$ & none\\
+Theorem~\ref{thm:learner} & $\gamma\sqrt{1+V_T}$ & $\frac{2\gamma^2}3\log(1+V_T)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\leadin{Characterizations.} That a sharp martingale constant can single out Hilbert spaces is known for other inequalities, from Burkholder \cite{Burkholder81}, as quoted in \cite{Lee93}, and Lee \cite{Lee93} to Os\k{e}kowski \cite{Osekowski11,Osekowski14}. One step of our lower bound is in \cite[Theorem~1.2 and Lemma~3.3]{Osekowski14}, on the weak type inequality between a martingale and its square function: a local gain at a point is carried to $0$ along a line, and an expansion of second order at $0$ then gives the parallelogram identity. On the side of regret, Srebro, Sridharan and Tewari \cite{SST11}, after \cite{ST10}, relate the value of the game in a normed space to its martingale type, up to constants.
+
+\subsection{The arguments}\label{sec:plan}
+
+\begin{enumerate}[label=\arabic*.]
+\item \emph{From martingales to a learner} (Section~\ref{sec:martingale}). Let $v(S,W)$ be the largest mean gain of an adversary who starts from the sum $S$ and shows losses of any size with fair signs, when the sum of the squared sizes of the losses, the \emph{clock}, starts at $W$. If \eqref{eq:M} holds with a constant $C$, this value is finite. The learner takes a nearly optimal martingale from the present state, and plays the mean of the best answers at its end. The loss of one round is of second order, and the clock pays for it.
+\item \emph{Lower bounds} (Section~\ref{sec:lower}). Since the steps have any size, $v$ is homogeneous, and $v(0,W)=-q\sqrt W$ for a number $q$. On a ray from $0$ the value is a function of one variable, and a comparison with $m$ bounds it from below. Every martingale played at a large clock then gives $\E\sup_Kf\le\frac C\gamma\,\E N(f)$, and the theorem of Hahn and Banach turns this family of inequalities into $\alpha(K)\le\frac C\gamma-1$. One martingale with two steps gives the bound in $\kappa$.
+\item \emph{Upper bounds} (Section~\ref{sec:upper}). The learner is the gradient of $\sqrt W\,h(\norm S/\sqrt W)$ in $S$, at the clock $W=1+V$. The function $\omega(y)=\min(ce^{y^2/2},\gamma)$ governs both variables: a loss of norm $a$ raises the potential by at most $\frac{a^2\omega}{2\sqrt W}$ beyond its linear part, and the clock, which advances by $a^2$, lowers it by the same amount. What remains is of third order and sums to the logarithm. For a set that is not an ellipsoid, an infimal convolution brings the play back into $K$.
+\end{enumerate}
+
+Section~\ref{sec:onevar} studies the functions $m$ and $h$. Section~\ref{sec:experts} treats the experts, and Section~\ref{sec:plane} the plane with the sup norm. Section~\ref{sec:open} states open questions, and Section~\ref{sec:formal} describes the formal proof.

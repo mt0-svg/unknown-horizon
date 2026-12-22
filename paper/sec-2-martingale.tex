@@ -1,0 +1,237 @@
+\section{The price as a martingale constant}\label{sec:martingale}
+
+This section proves Theorem~\ref{thm:mart}. Fix a point $x_0\in K$ and put, for $S\in\cL$,
+\begin{equation}\label{eq:A}
+A(S)=S(x_0)-\inf_KS ,
+\end{equation}
+the \emph{advantage} of the best fixed point over $x_0$ against the sum $S$. For $S,S'\in\cL$ and $\rho\ge0$,
+\begin{equation}\label{eq:gain}
+A(S+S')\le A(S)+A(S'),\qquad A(\rho S)=\rho A(S),\qquad A\ge0,\qquad A(S)+A(-S)=2N(S) .
+\end{equation}
+It follows that $N$ is a seminorm, that $A\le2N$ and that $A(S)-A(S')\le A(S-S')$. On the unit ball of a normed space with $x_0=0$, $A=N$ is the dual norm.
+
+The regret depends on a play $x_t$ only through the numbers $g(x_t)-g(x_0)$, and the adversary uses two of their properties. A \emph{payment rule} is a sequence of maps $\xi_t$, $t\ge1$, that associate with the past losses $g_1,\dots,g_{t-1}$ an odd function $\xi_t(g_1,\dots,g_{t-1})$ on $\cL$, with $\xi_t(g_1,\dots,g_{t-1})(g)\ge-A(g)$ for every $g$. Its regret is
+\begin{equation}\label{eq:payregret}
+R_T=\sum_{t=1}^T\xi_t(g_1,\dots,g_{t-1})(g_t)+A(S_T) .
+\end{equation}
+A learner in $K$ is the payment rule $\xi_t(g)=g(x_t)-g(x_0)$, with the regret \eqref{eq:regret}. For a randomized learner, $\xi_t(g)$ is the mean of $g(x_t)-g(x_0)$ over the draw at a fixed past, and \eqref{eq:payregret} is the expected regret.
+
+For a finite dyadic martingale $f=\sum_jd_j$ let $\tau=\sum_jN(d_j)^2$. Its value at the end has mean $0$, so $\E\sup_K(-f)=\E A(f)$, and since $-f$ is a dyadic martingale with the same $\tau$, \eqref{eq:M} for all $f$ is the same as
+\begin{equation}\label{eq:M0}
+\E A(f)\le C\,\E\sqrt\tau\qquad\text{for every finite dyadic martingale $f$ with values in $\cL$.}
+\end{equation}
+The two halves of the theorem are the following statements.
+
+\begin{theorem}\label{thm:tomart}\leanmap{UnknownHorizon.treeBound_of_learner}{UnknownHorizon/General/Learner.lean}
+Let $C,B\ge0$, and suppose that some payment rule has $R_T\le C\sqrt T+B$ for every $T\ge0$ and every sequence of losses with $N(g_t)=1$. Then \eqref{eq:M0} holds with the constant $C$.
+\end{theorem}
+
+\begin{theorem}\label{thm:tolearner}\leanmap{UnknownHorizon.body_anytime}{UnknownHorizon/General/Anytime.lean}
+Suppose that \eqref{eq:M0} holds with a constant $C\ge0$. Then some learner in $K$ has, for every $T\ge0$ and every sequence of losses, with $V_T=\sum_{t\le T}N(g_t)^2$,
+\[
+R_T\le C\sqrt{1+V_T}+\lowerconst{C}(1+V_T)^{1/4} .
+\]
+\end{theorem}
+
+\subsection{From a learner to martingales}\label{sec:tomart}
+
+An adversary who may only play losses of size $1$ imitates a step $\pm y$ of any size by a walk with steps of size $1$ in the direction of $y$, and the walk takes a random time of mean $N(y)^2$. The function $\sqrt\cdot$ is concave, so that a random clock favours the adversary. The two lemmas below make this precise without any stopping theorem. The first compares two functions along a walk; the function $\psi$ controls the time spent in the set $\cD$, which has no bound.
+
+\begin{lemma}\label{lem:compare}\leanmap{UnknownHorizon.comparison}{UnknownHorizon/Lower/Game.lean}
+Let $\cD\subset\cR$ be sets of pairs $(j,n)$ of integers with $n\ge0$, such that $(j\pm1,n+1)\in\cR$ for every $(j,n)\in\cD$. For a function $f$ on $\cR$ write $\hat f(j,n)=\frac12\big(f(j+1,n+1)+f(j-1,n+1)\big)$. Let $f,\varphi,\psi$ be real functions on $\cR$ such that
+\begin{enumerate}[label=(\roman*),nosep]
+\item on $\cD$, $f\ge\hat f$, $\varphi\le\hat\varphi$ and $\psi\ge\hat\psi$;
+\item on $\cR\setminus\cD$, $\varphi\le f$ and $\psi\ge0$;
+\item for every $\epsilon>0$ there is $n_0$ with $\varphi-\epsilon\psi\le f$ at the points of $\cD$ with $n\ge n_0$.
+\end{enumerate}
+Then $\varphi\le f$ on $\cR$.
+\end{lemma}
+
+\begin{proof}
+Fix $\epsilon>0$ and its $n_0$. The inequality $\varphi-\epsilon\psi\le f$ holds on $\cR\setminus\cD$ by (ii), and on $\cD$ for $n\ge n_0$ by (iii). If it holds at the points of $\cR$ with $n\ge n_1+1$, then at $(j,n_1)\in\cD$ we have $f\ge\hat f\ge\hat\varphi-\epsilon\hat\psi\ge\varphi-\epsilon\psi$. By descending induction from $n_0$ it holds on $\cR$. Let $\epsilon$ tend to $0$ at each point. This is \decl{UnknownHorizon.comparison} in the formalization.
+\end{proof}
+
+The second lemma is the exit of a walk from an interval, when the value at each end decreases linearly with the time, at two different speeds.
+
+\begin{lemma}\label{lem:exit}\leanmap{UnknownHorizon.exit_two}{UnknownHorizon/General/Learner.lean}
+Let $C\ge0$ and $u\in\cL$, and let $v$ be a real function on $\cL\times[0,\infty)$ such that $v(S,W)\ge\frac12\big(v(S+u,W+1)+v(S-u,W+1)\big)$ and $v(S,W)\ge-C\sqrt W$ for all $S$ and $W$. Let $L\ge0$ be an integer and $\nu_+,\nu_-\ge0$, and suppose that at some $(S,W)$, for each of the two signs, $v(S\pm Lu,W+n)\ge a_\pm-\nu_\pm n$ for every integer $n\ge0$. Then
+\[
+v(S,W)\ge\frac{a_++a_-}2-\frac{\nu_++\nu_-}2\,L^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+If $L=0$ take $n=0$. Otherwise let $\bar\nu=\frac{\nu_++\nu_-}2$ and $\nu'=\frac{\nu_+-\nu_-}2$. Apply Lemma~\ref{lem:compare} with $\abs j\le L$ on $\cR$, $\abs j<L$ on $\cD$, and
+\begin{gather*}
+f(j,n)=v(S+ju,W+n),\qquad\psi(j,n)=n+L^2-j^2,\\
+\varphi(j,n)=\frac{a_++a_-}2+\frac{a_+-a_-}{2L}\,j-\bar\nu\left(n+L^2-j^2\right)-\frac{\nu'j}L\left(n+\frac{L^2-j^2}3\right).
+\end{gather*}
+The means of $(j\pm1)^2$ and $(j\pm1)^3$ are $j^2+1$ and $j^3+3j$, so $\varphi=\hat\varphi$ and $\psi=\hat\psi$. At $j=\pm L$, $\varphi=a_\pm-\nu_\pm n\le f$ and $\psi=n\ge0$. On $\cD$, as $\abs{\nu'}\le\bar\nu$, the terms in $n$ and in $L^2-j^2$ add up to at most $0$, and $\varphi\le\abs{a_+}+\abs{a_-}$, whereas $\psi\ge n$ and $f\ge-C\sqrt{W+n}$; this gives (iii). The claim is $\varphi(0,0)\le f(0,0)$. This is \decl{UnknownHorizon.exit_two} in the formalization.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tomart}]
+If $N=0$ on $\cL$, then $A=0$ by \eqref{eq:gain}, and \eqref{eq:M0} holds. Otherwise some loss has size $1$.
+
+\emph{The game with steps of size $1$.} Consider the finite dyadic martingales $f$, with $\tau=\sum_jN(d_j)^2$, all of whose steps $y_j$ are $0$ or have $N(y_j)=1$, and let $v_1(S,W)$ be the supremum of $\E\big[A(S+f)-C\sqrt{W+\tau}\big]$ over them, for $S\in\cL$ and $W\ge0$. We claim that for each such $f$, each $(S,W)$ and each payment rule there are $T\ge0$ and losses $g_1,\dots,g_T$ of size $1$ with
+\begin{equation}\label{eq:against}
+\E\left[A(S+f)-C\sqrt{W+\tau}\right]\le\sum_{t=1}^T\xi_t(g_1,\dots,g_{t-1})(g_t)+A(S+S_T)-C\sqrt{W+T} .
+\end{equation}
+The proof is by induction on the number of steps, and $T=0$ if there is none. Let $y$ be the first step. Given $\varepsilon_1$, the other steps form a martingale of the same kind, started from $(S+\varepsilon_1y,W+N(y)^2)$. Let $\mu_+$ and $\mu_-$ be the means that these two martingales give; the left side is $\frac12(\mu_++\mu_-)$. If $y=0$, one of $\mu_\pm$ is at least the left side, and we use the induction hypothesis for it. If $N(y)=1$, let $\pi=\xi_1(y)$. As $\xi_1$ is odd, the left side is the half sum of $\pi+\mu_+$ and $-\pi+\mu_-$. Play the loss $\pm y$ for which this number is the larger, then the losses that the induction hypothesis gives against the payment rule that continues after this loss.
+
+At $S=0$, \eqref{eq:against} and the hypothesis of the theorem give $v_1(0,W)\le C\sqrt T+B-C\sqrt{W+T}\le B$. Since $A(S+f)\le A(S)+A(f)$, $v_1(S,W)\le A(S)+B$, which is finite. The martingale without steps gives $v_1(S,W)\ge A(S)-C\sqrt W$, and for $N(u)=1$, putting the step $u$ before two martingales, $v_1(S,W)\ge\frac12\big(v_1(S+u,W+1)+v_1(S-u,W+1)\big)$. So Lemma~\ref{lem:exit} applies to $v_1$.
+
+\emph{Steps of any size.} Let $\rho\ge1$. We claim the following for every finite dyadic martingale $f$, with $J$ steps, every $z\in\cL$, $W\ge0$ and $S\in\cL$, and every integer $n\ge0$: with $w=1+\rho^2(W+\tau)$,
+\begin{equation}\label{eq:rounded}
+v_1(S,1+n)\ge\E\left[\rho A(z+f)-C\sqrt w\right]-(n-\rho^2W)\,\E\left[\frac C{2\sqrt w}\right]-A(\rho z-S)-2J .
+\end{equation}
+Without steps, $\tau=0$ and $v_1(S,1+n)\ge A(S)-C\sqrt{1+n}$, where $A(S)\ge\rho A(z)-A(\rho z-S)$ and $\sqrt{1+n}\le\sqrt w+\frac{1+n-w}{2\sqrt w}$. Otherwise let $y$ be the first step, $L$ the integer part of $\rho N(y)$, and $u=y/N(y)$, or any $u$ of size $1$ if $N(y)=0$. Then $N(\rho y-Lu)\le1$, so
+\[
+A\big(\rho(z\pm y)-(S\pm Lu)\big)\le A(\rho z-S)+2 .
+\]
+The induction hypothesis for the two martingales that follow the first step, started from $z\pm y$ at the clock $W+N(y)^2$, bounds $v_1(S\pm Lu,1+n+n')$ from below for every $n'\ge0$. These are the hypotheses of Lemma~\ref{lem:exit}, with $\nu_\pm$ the mean of $\frac C{2\sqrt w}$ given $\varepsilon_1=\pm1$. The lemma gives \eqref{eq:rounded} with $n-\rho^2W-\rho^2N(y)^2+L^2$ in place of $n-\rho^2W$, and $L^2\le\rho^2N(y)^2$.
+
+\emph{Conclusion.} Take $z=S=0$, $W=0$ and $n=0$ in \eqref{eq:rounded}. As $\sqrt{1+\rho^2\tau}\le1+\rho\sqrt\tau$,
+\[
+B\ge v_1(0,1)\ge\rho\left(\E A(f)-C\,\E\sqrt\tau\right)-C-2J .
+\]
+Divide by $\rho$ and let $\rho\to\infty$. This is \decl{UnknownHorizon.treeBound_of_learner} in the formalization.
+\end{proof}
+
+\subsection{From martingales to a learner}\label{sec:tolearner}
+
+Suppose that \eqref{eq:M0} holds with the constant $C\ge0$. For $S\in\cL$ and $W\ge0$ let
+\begin{equation}\label{eq:value}
+v(S,W)=\sup_f\E\left[A(S+f)-C\sqrt{W+\tau}\right],
+\end{equation}
+the supremum over all the finite dyadic martingales $f$ with values in $\cL$, with steps of any size. This is the value of the game for an adversary who starts from the sum $S$ at the clock $W$, shows losses with fair signs and stops when it wants. Section~\ref{sec:lower} uses this function too.
+
+\begin{lemma}\label{lem:value}\leanmap{UnknownHorizon.le_treeValue, UnknownHorizon.homValue_le, UnknownHorizon.treeValue_lip, UnknownHorizon.treeValue_step, UnknownHorizon.treeValue_smul, UnknownHorizon.treeValue_clock, UnknownHorizon.mean_treeValue_le}{UnknownHorizon/General/Value.lean, UnknownHorizon/General/Average.lean}
+For $S,S',y\in\cL$, and $W\ge0$:
+\begin{enumerate}[label=(\alph*),nosep]
+\item $A(S)-C\sqrt W\le v(S,W)\le A(S)$;
+\item $v(S,W)\le v(S',W)+A(S-S')$;
+\item $v(S,W)\ge\frac12\big(v(S+y,W+N(y)^2)+v(S-y,W+N(y)^2)\big)$, and $v(S,W)\ge\E v(S+f,W+\tau)$ for every finite dyadic martingale $f$;
+\item $v(\rho S,\rho^2W)=\rho\,v(S,W)$ for $\rho>0$;
+\item $0\le v(S,W)-v(S,W')\le\frac{C(W'-W)}{2\sqrt W}$ if $W'\ge W>0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) The martingale without steps gives the first inequality, and for every $f$, $\E A(S+f)\le A(S)+\E A(f)\le A(S)+C\,\E\sqrt{W+\tau}$ by \eqref{eq:M0}. (b) For each $f$, $A(S+f)\le A(S'+f)+A(S-S')$. (c) Put the step $y$ before two martingales whose means are close to the two values. The second claim follows by induction on the number of steps. (d) Multiplying the steps of $f$ by $\rho$ multiplies $A(S+f)$ and $\sqrt{W+\tau}$, taken from $(\rho S,\rho^2W)$, by $\rho$; so $v(\rho S,\rho^2W)\ge\rho\,v(S,W)$, and the same holds with $\frac1\rho$. (e) For each $f$, $0\le\sqrt{W'+\tau}-\sqrt{W+\tau}\le\frac{W'-W}{2\sqrt W}$. Part~(c) is \decl{UnknownHorizon.treeValue_step} in the formalization.
+\end{proof}
+
+The next lemma finds the play, as a mean of points of $K$; this is where the convexity of $K$ is used. For $x\in K$ and $g\in\cL$ write $\xi_x(g)=g(x)-g(x_0)$.
+
+\begin{lemma}\label{lem:play}\leanmap{UnknownHorizon.touches_homValue}{UnknownHorizon/General/Anytime.lean}
+For all $S\in\cL$, $W\ge0$ and $\zeta>0$ there is $x\in K$ with $v(S+g,W)\ge v(S,W)-\zeta-\xi_x(g)$ for every $g\in\cL$.
+\end{lemma}
+
+\begin{proof}
+Take $f$ whose mean in \eqref{eq:value} is at least $v(S,W)-\frac\zeta2$. For each value $s$ of $f$ take $x_s\in K$ with $(S+s)(x_0)-(S+s)(x_s)\ge A(S+s)-\frac\zeta2$. For every $g\in\cL$,
+\[
+A(S+g+s)\ge(S+g+s)(x_0)-(S+g+s)(x_s)\ge A(S+s)-\frac\zeta2-\xi_{x_s}(g) .
+\]
+Take the mean over the values of $f$, and $x=\E x_f$, which is in $K$ by convexity. As $g(x)$ is linear in $x$, $\E\xi_{x_f}(g)=\xi_x(g)$. This is \decl{UnknownHorizon.touches_homValue} in the formalization.
+\end{proof}
+
+The learner thus plays the mean of the best answers at the end of a nearly optimal martingale started from the present state. If the clock did not move, this play would cost nothing at the first order. The clock moves by $N(g)^2$, and the change of $v$ with the clock has to be compared at the points $S$ and $S+g$. For this we replace $v$ by its mean over a grid of clocks. For integers $r,P\ge1$ let $\delta=\frac1{r^2}$, $M=r^2P$ and
+\begin{equation}\label{eq:U}
+\begin{gathered}
+U_{r,P}(S,W)=\frac1M\sum_{i=0}^{M-1}v(S,W+i\delta),\\
+\Delta_{r,P}(S,W)=U_{r,P}(S,W)-U_{r,P}(S,W+\delta)=\frac{v(S,W)-v(S,W+P)}M .
+\end{gathered}
+\end{equation}
+This is a mean over a window of length $P$. What it loses during the time $\delta$ is $\Delta_{r,P}$, which varies little with $S$ and with $W$.
+
+\begin{lemma}\label{lem:Q}\leanmap{UnknownHorizon.avg_le, UnknownHorizon.le_avg, UnknownHorizon.avg_anti, UnknownHorizon.avg_mono, UnknownHorizon.avg_step, UnknownHorizon.drop_nonneg, UnknownHorizon.drop_le, UnknownHorizon.drop_space, UnknownHorizon.avg_clock}{UnknownHorizon/General/Average.lean}
+Let $r,P\ge1$ be integers, $W\ge1$ and $S,S',y\in\cL$. Write $U=U_{r,P}$ and $\Delta=\Delta_{r,P}$.
+\begin{enumerate}[label=(\alph*),nosep]
+\item $A(S)-C\sqrt{W+P}\le U(S,W)\le A(S)$, and $U(S,W)$ is nonincreasing in $W$;
+\item $U_{nr,P'}(S,W)\le U(S,W)$ for all integers $n\ge1$ and $P'\ge P$;
+\item $U(S,W)\ge\frac12\big(U(S+y,W+\delta)+U(S-y,W+\delta)\big)$ if $N(y)^2\le\delta$;
+\item $0\le\Delta(S,W)\le\frac{C\delta}2$ and $\Delta(S',W)\le\Delta(S,W)+\frac2M N(S'-S)$;
+\item $U(S,W+j\delta)\le U(S,W)-j\big(\Delta(S,W)-\frac C{2M}\big)$ for every integer $j\ge0$ with $j\delta\le1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We use Lemma~\ref{lem:value} for $v$, which is nonincreasing in the clock. (a) This is Lemma~\ref{lem:value}(a) for each term. (b) The mean over a longer window is smaller, and in the finer grid each term $v(S,W+i\delta)$ is replaced by the mean of $n^2$ values at clocks at least $W+i\delta$. (c) This is Lemma~\ref{lem:value}(c) for each term, with $N(y)^2\le\delta$. (d) By Lemma~\ref{lem:value}(e), $v(S,W)-v(S,W+P)$ is between $0$ and $\frac{CP}2$. By Lemma~\ref{lem:value}(b), its value at $S'$ exceeds its value at $S$ by at most $A(S'-S)+A(S-S')=2N(S'-S)$. (e) For $W\le w\le W+1$, $v(S,w)\ge v(S,W)-\frac C2$ and $v(S,w+P)\le v(S,W+P)$, so $\Delta(S,w)\ge\Delta(S,W)-\frac C{2M}$. Add this over the $j$ steps of length $\delta$. Part~(e) is \decl{UnknownHorizon.avg_clock} in the formalization.
+\end{proof}
+
+Lemma~\ref{lem:play} holds for $U_{r,P}(\cdot,W)$ in place of $v(\cdot,W)$: use it for each of the $M$ terms, with the same $\zeta$, and take the mean of the $M$ points of $K$.
+
+\begin{lemma}\label{lem:round}\leanmap{UnknownHorizon.avg_round, UnknownHorizon.touches_avg}{UnknownHorizon/General/Average.lean, UnknownHorizon/General/Anytime.lean}
+Let $r,P\ge1$ be integers, $W\ge1$, $S\in\cL$ and $\zeta>0$. There is $x\in K$ such that for every $g\in\cL$ with $a=N(g)\le1$
+\[
+\xi_x(g)+U_{r,P}(S+g,W+a^2)\le U_{r,P}(S,W)+\left(4+\frac C2\right)\frac{a^2}P+\frac{3C+20}r+(r+1)\zeta .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $x$ be the point that Lemma~\ref{lem:play} gives for $U=U_{r,P}$ at $(S,W)$ with this $\zeta$. It does not depend on $g$. Let $n$ be the integer part of $ar$ plus $1$, $j$ the integer part of $a^2r^2$, and $d=\Delta_{r,P}(S+g,W)$.
+
+\emph{The loss, at the clock $W$.} Let $u_i=U(S+\frac ing,W)$ for $-1\le i\le n$. These points are at distance at most $2a\le2$ from $S+g$, so by Lemma~\ref{lem:Q}(d) the quotient $\Delta_{r,P}$ is at most $d+\frac4M$ there. As $ar\le n$, $N(\frac1ng)^2\le\delta$, and Lemma~\ref{lem:Q}(c) gives
+\[
+u_{i+1}+u_{i-1}-2u_i\le2\left(d+\frac4M\right)\qquad(0\le i<n) .
+\]
+So $u_{i+1}-u_i\le u_0-u_{-1}+2(i+1)\big(d+\frac4M\big)$, and the sum over $i$ is $u_n\le u_0+n(u_0-u_{-1})+(n^2+n)\big(d+\frac4M\big)$. By the choice of $x$, at $-\frac1ng$, $u_{-1}\ge u_0-\zeta+\frac1n\xi_x(g)$, that is, $n(u_0-u_{-1})\le n\zeta-\xi_x(g)$.
+
+\emph{The clock.} As $j\delta\le a^2\le1$, Lemma~\ref{lem:Q}(a) and~(e) give $U(S+g,W+a^2)\le u_n-j\big(d-\frac C{2M}\big)$.
+
+\emph{The sum.} The left side of the claim is therefore at most
+\[
+U(S,W)+n\zeta+(n^2+n-j)\,d+\frac{4(n^2+n)}M+\frac{jC}{2M} .
+\]
+Since $n\le ar+1$, $n^2+n\le a^2r^2+3ar+2\le a^2r^2+5r$, and since $j\ge a^2r^2-1$, $n^2+n-j\le6r$. With $d\le\frac C{2r^2}$ the third term is at most $\frac{3C}r$. The fourth is at most $\frac{4a^2}P+\frac{20}r$, and the last at most $\frac{Ca^2}{2P}$. This is \decl{UnknownHorizon.avg_round} in the formalization.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:tolearner}]
+Let $r_0\ge4(3C+20)$ be an integer. For $t\ge0$ let $W_t=1+V_t$, let $r_t=2^tr_0$ and $\zeta_t=\frac{2^{-t-2}}{r_t+1}$, and let $P_t$ be the least integer with $P_t\ge W_t^{3/4}$. At round $t\ge1$ the learner plays the point $x_t$ of Lemma~\ref{lem:round} for $S_{t-1}$, $W_{t-1}$, $r_{t-1}$, $P_{t-1}$ and $\zeta_{t-1}$. The last two errors of the lemma are then at most $\frac{2^{1-t}}4$ each. After the round the grid is refined and the window lengthened, which does not increase the mean, by Lemma~\ref{lem:Q}(b). With $a_t=N(g_t)$,
+\[
+\xi_{x_t}(g_t)+U_{r_t,P_t}(S_t,W_t)\le U_{r_{t-1},P_{t-1}}(S_{t-1},W_{t-1})+\left(4+\frac C2\right)\frac{a_t^2}{W_{t-1}^{3/4}}+2^{-t} .
+\]
+As $W_t=W_{t-1}+a_t^2\le2W_{t-1}$, the sum of the $a_t^2W_{t-1}^{-3/4}$ over $t\le T$ is at most $2^{3/4}\int_1^{W_T}w^{-3/4}dw\le7(W_T^{1/4}-1)$. Let $\theta=W_T^{1/4}\ge1$. By Lemma~\ref{lem:Q}(a), $U_{r_0,P_0}(0,1)\le A(0)=0$, and summing over $t\le T$
+\[
+\sum_{t=1}^T\xi_{x_t}(g_t)+A(S_T)-C\sqrt{W_T+P_T}\le\left(28+\frac{7C}2\right)(\theta-1)+1 .
+\]
+Finally $W_T+P_T\le\theta^4+\theta^3+1\le\big(\theta^2+\frac{\theta+1}2\big)^2$, so that $\sqrt{W_T+P_T}\le\sqrt{W_T}+\frac{\theta+1}2$ and
+\[
+\begin{aligned}
+R_T=\sum_{t=1}^T\xi_{x_t}(g_t)+A(S_T)&\le C\sqrt{W_T}+C\,\frac{\theta+1}2+\left(28+\frac{7C}2\right)(\theta-1)+1\\
+&\le C\sqrt{W_T}+(4C+28)\,\theta .
+\end{aligned}
+\]
+This is \decl{UnknownHorizon.body_anytime} in the formalization.
+\end{proof}
+
+\subsection{One sequence for each learner}\label{sec:limsup}
+
+The proof of Theorem~\ref{thm:mart}(c) puts end to end finite sequences on which the regret is large.
+
+\begin{proposition}\label{prop:limsup}\leanmap{UnknownHorizon.exists_extension', UnknownHorizon.exists_limsup}{UnknownHorizon/General/Limsup.lean}
+Let $0<C^*\le\infty$ be such that \eqref{eq:M0} fails for every $C\in[0,C^*)$. For every payment rule there is a sequence of losses with $N(g_t)=1$ and $\limsup_TR_T/\sqrt T\ge C^*$.
+\end{proposition}
+
+\begin{proof}
+\emph{Extension.} Let $0\le C<C^*$, and let $g_1,\dots,g_n$ be losses of size $1$. We find $T\ge1$ more losses of size $1$ with $R_{n+T}>C\sqrt{n+T}$. The payment rule that continues after the first $n$ losses is again a payment rule. By Theorem~\ref{thm:tomart} with $B=2n+C\sqrt n$, there are $T$ and losses of sum $S'$ for which its regret exceeds $C\sqrt T+2n+C\sqrt n$, and $T\ge1$ because the regret at $0$ is $0$. As $A(S')\le A(S_n+S')+A(-S_n)$, the regret at $n+T$ exceeds this one by at least
+\[
+\sum_{t\le n}\xi_t(g_t)-A(-S_n)\ge-\sum_{t\le n}\left(A(g_t)+A(-g_t)\right)=-2n .
+\]
+So $R_{n+T}>C\sqrt T+C\sqrt n\ge C\sqrt{n+T}$.
+
+\emph{One sequence.} Take $C_1<C_2<\dots$ in $[0,C^*)$ with limit $C^*$, and extend the sequence with $C_1$, then with $C_2$, and so on. For every $j$, $R_T>C_j\sqrt T$ for some $T\ge j$. The proposition is \decl{UnknownHorizon.exists_limsup} in the formalization.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mart}]
+Let $C^*$ be the infimum of the $C\ge0$ for which \eqref{eq:M0} holds. When it is finite, \eqref{eq:M0} holds with $C^*$, since each of its inequalities is a closed condition on $C$.
+
+\emph{$C^*\le C(K)$.} Let $C'$ be achieved on $K$. The losses $g_t=0$ show that $C'\ge0$. For $C>C'$, some learner has $R_T\le C\sqrt T+B$ for every $T$ and every sequence of losses, with a constant $B$, and Theorem~\ref{thm:tomart} gives $C^*\le C$.
+
+\emph{$C(K)\le C^*$, and} (b). If $C^*$ is finite, Theorem~\ref{thm:tolearner} gives a learner with the bound of (b) for $C=C^*$. As $V_T\le T$, $C^*$ is achieved. This proves (a) and (b).
+
+(c) Let $g$ be a loss that is not constant on $K$, and let $y=g/N(g)$. The martingale $f=\varepsilon_1y$ has $\E A(f)=N(y)=1$ and $\tau=1$, so $C^*\ge1$. By (a), Proposition~\ref{prop:limsup} applies with $C^*=C(K)$ to the payment rule of the learner, deterministic or randomized. The three parts are \decl{UnknownHorizon.bodyPrice_eq_martingaleConst}, \decl{UnknownHorizon.bodyPrice_attained} and \decl{UnknownHorizon.bodyPrice_le_limsup} in the formalization.
+\end{proof}
+
+In (c) the convexity of $K$ is used through (a) only.
+
+The value \eqref{eq:value} is the extremal function of a martingale inequality in the method of Burkholder, which Foster, Rakhlin and Sridharan \cite{FRS18} brought to regret. The losses of size $1$ in Theorem~\ref{thm:tomart}, and the restart in Proposition~\ref{prop:limsup}, are those of Harvey et al.\ \cite[Section~4]{HLPR23} on the line.

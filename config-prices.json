@@ -1,0 +1,18 @@
+{
+  "challenge_module": "UnknownHorizon.ChallengePrices",
+  "solution_module": "UnknownHorizon.Solution",
+  "theorem_names": [
+    "UnknownHorizon.bodyPrice_le_ellipsoid",
+    "UnknownHorizon.expertPrice_bounds",
+    "UnknownHorizon.expertPrice_two",
+    "UnknownHorizon.expertPrice_three",
+    "UnknownHorizon.triangle_price"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true,
+  "lean_kernel": false
+}

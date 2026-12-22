@@ -1,0 +1,33 @@
+{
+  "challenge_module": "UnknownHorizon.Challenge",
+  "solution_module": "UnknownHorizon.Solution",
+  "theorem_names": [
+    "UnknownHorizon.gamma_unique",
+    "UnknownHorizon.kummerM_eq",
+    "UnknownHorizon.gamma_kummer",
+    "UnknownHorizon.gamma_bounds",
+    "UnknownHorizon.hasDerivAt_h",
+    "UnknownHorizon.U1",
+    "UnknownHorizon.U1_energy",
+    "UnknownHorizon.L1",
+    "UnknownHorizon.L1_randomized",
+    "UnknownHorizon.no_smaller_constant",
+    "UnknownHorizon.parallelogram_iff_inner",
+    "UnknownHorizon.N1_lower",
+    "UnknownHorizon.N1_inner",
+    "UnknownHorizon.N1_not_inner",
+    "UnknownHorizon.N1",
+    "UnknownHorizon.defect_le_price",
+    "UnknownHorizon.defect_le_limsup",
+    "UnknownHorizon.defect_le_limsup_randomized",
+    "UnknownHorizon.smooth_upper",
+    "UnknownHorizon.smooth_achieves"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true,
+  "lean_kernel": false
+}

@@ -1,0 +1,25 @@
+{
+  "challenge_module": "UnknownHorizon.ChallengeSup",
+  "solution_module": "UnknownHorizon.Solution",
+  "theorem_names": [
+    "UnknownHorizon.lam_unique",
+    "UnknownHorizon.lam_zero",
+    "UnknownHorizon.lam_one_bounds",
+    "UnknownHorizon.price_sup_plane",
+    "UnknownHorizon.price_l1_plane",
+    "UnknownHorizon.isometry_sup_l1",
+    "UnknownHorizon.lam_one_le_price",
+    "UnknownHorizon.l1_upper",
+    "UnknownHorizon.price_l1_le",
+    "UnknownHorizon.lam_one_le_limsup",
+    "UnknownHorizon.sup_plane_limsup",
+    "UnknownHorizon.experts_lower"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true,
+  "lean_kernel": false
+}
