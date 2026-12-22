@@ -10,9 +10,13 @@
     "HorizonPrices.omega_le_price",
     "HorizonPrices.price_ell",
     "HorizonPrices.price_ell_top",
+    "HorizonPrices.price_ellFin_lt_top",
+    "HorizonPrices.price_ellFin_mono",
+    "HorizonPrices.price_ellFin_tendsto",
     "HorizonPrices.ell_known_upper",
     "HorizonPrices.ell_known_lower",
     "HorizonPrices.knownPrice_ell",
+    "HorizonPrices.knownPrice_ell_top",
     "HorizonPrices.omega_sub_gamma",
     "HorizonPrices.ell_price_le_defect",
     "HorizonPrices.defect_exponent_optimal"

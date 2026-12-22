@@ -1,6 +1,15 @@
 \section{The plane with the sup norm}\label{sec:plane}
 
-This section proves Theorem~\ref{thm:plane}, by an upper bound for the norm $\abs{x_1}+\dots+\abs{x_n}$ in every dimension and a matching adversary in the plane. Eight terms of \eqref{eq:series} with a geometric bound of the rest give $1.72368<\lambda(1)<1.72370$.
+For $k\ge3$ the simplex has no centre. The next exact price belongs to a set with a centre, for which only the bound in $\kappa$ of Theorem~\ref{thm:bodies} exceeds $\gamma$.
+
+\begin{theorem}\label{thm:plane}\leanmap{UnknownHorizon.price_sup_plane, UnknownHorizon.price_l1_plane, UnknownHorizon.lam_unique, UnknownHorizon.lam_one_bounds}{UnknownHorizon/Sup/Planes.lean, UnknownHorizon/Sup/Lam.lean}
+Let $X$ be the plane with the norm $\max(\abs{x_1},\abs{x_2})$ or with the norm $\abs{x_1}+\abs{x_2}$. Then $C(X)=\lambda(1)$, the positive root of
+\[
+y\int_0^ye^{u^2/2}\,du-e^{y^2/2}=1,\qquad1.72368<\lambda(1)<1.72370 .
+\]
+\end{theorem}
+
+The proof consists of an upper bound for the norm $\abs{x_1}+\dots+\abs{x_n}$ in every dimension and a matching adversary in the plane. Eight terms of \eqref{eq:series} with a geometric bound of the rest give $1.72368<\lambda(1)<1.72370$.
 
 \subsection{A learner for the norm \texorpdfstring{$\ell_1$}{l1}}\label{sec:lone}
 

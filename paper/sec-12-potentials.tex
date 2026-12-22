@@ -1,6 +1,30 @@
 \section{Experts, from above: potentials}\label{sec:potentials}
 
-This section proves Theorem~\ref{thm:potential}, the inequality $C_k<\frac{\beta_k}2$ for $k\ge3$ of Theorem~\ref{thm:experts}, and Theorem~\ref{thm:polynomials}, by which polynomials prove every rational bound above the price. The costs are in $[0,1]^k$, and $S\in\R^k$ now stands for the vector of the total costs of the experts. The notation $\Psi'(y)[u]$, $\Psi''(y)[u,v]$, $\bar y$ and $\ind_J$ is that of Section~\ref{sec:introexperts}. As for the functions of one variable in \eqref{eq:circ}, $\Psi^\circ(y)=\Psi'(y)[y]-\Psi(y)$, and the derivative of $\sqrt W\,\Psi(z/\sqrt W)$ in $W$ is $-\Psi^\circ(z/\sqrt W)/(2\sqrt W)$.
+Better upper bounds than that of Theorem~\ref{thm:experts} come from the next theorem, for every $k$. For a function $\Psi$ of class $C^2$ on $\R^k$, $\Psi'(y)[u]$ and $\Psi''(y)[u,v]$ are its first two derivatives at $y$ in the directions $u$ and $v$, $\bar y$ is the mean of the coordinates of $y$, $\ind=(1,\dots,1)$, and $\ind_J$ is the indicator of a set $J$ of experts.
+
+\begin{theorem}\label{thm:potential}\leanmap{HorizonPrices.experts_upper_of_potential, HorizonPrices.expertPrice_le_of_potential}{HorizonPrices/Upper/Potential.lean}
+Let $k\ge2$, let $L>0$ and $P$ be real numbers, and let $\Psi$ be a function of class $C^2$ on $\R^k$ with $\Psi(y+a\,\ind)=\Psi(y)$ for every real $a$. Suppose that, for every $y\in\R^k$ with $\max y-\min y\le L$,
+\begin{enumerate}[label=(\roman*),nosep]
+\item $\Psi''(y)[\ind_J,\ind_J]\le\Psi'(y)[y]-\Psi(y)$ for every $J\subset\{1,\dots,k\}$;
+\item $\Psi(y)\ge\bar y-\min y-P$;
+\item $\partial_i\Psi(y)>\frac1k$ for all $i,j$ with $y_i-y_j=L$.
+\end{enumerate}
+Then there are a learner and a constant $c_0$ such that, for every $T\ge0$ and every sequence of costs in $[0,1]^k$,
+\[
+\mathrm{Reg}_T\le P\,\sqrt T+c_0\,\big(1+\log(1+T)\big) .
+\]
+In particular $C_k\le P$.
+\end{theorem}
+
+If $\Psi$ is a polynomial, the hypotheses are finitely many polynomial inequalities on a compact set, up to the multiples of $\ind$. Nothing is lost by looking for potentials among the polynomials, if their degree is free.
+
+\begin{theorem}\label{thm:polynomials}\leanmap{HorizonPrices.exists_polyPotential, HorizonPrices.expertPrice_eq_iInf_polyPotential}{HorizonPrices/Upper/Poly/Main.lean}
+Let $k\ge2$. For every rational number $P>C_k$ there are a rational number $L>0$ and a polynomial $\Psi$ with rational coefficients that satisfy the hypotheses of Theorem~\ref{thm:potential}, with strict inequalities in~(i) and~(ii). So $C_k$ is the infimum of the bounds $P$ that such polynomials give.
+\end{theorem}
+
+We give no bound on the degree. Section~\ref{sec:belowone} gives, for four experts, a polynomial with $P<1$.
+
+This section proves the two theorems, and the inequality $C_k<\frac{\beta_k}2$ for $k\ge3$ of Theorem~\ref{thm:experts}. The costs are in $[0,1]^k$, and $S\in\R^k$ now stands for the vector of the total costs of the experts. As for the functions of one variable in \eqref{eq:circ}, $\Psi^\circ(y)=\Psi'(y)[y]-\Psi(y)$, and the derivative of $\sqrt W\,\Psi(z/\sqrt W)$ in $W$ is $-\Psi^\circ(z/\sqrt W)/(2\sqrt W)$.
 
 \subsection{One step}\label{sec:onestep}
 

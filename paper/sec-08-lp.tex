@@ -1,6 +1,22 @@
 \section{The spaces \texorpdfstring{$\ell_p$}{l\_p}: price, known horizon, exponent of the defect}\label{sec:lp}
 
-This section proves Theorems~\ref{thm:ell} and~\ref{thm:exponent}, the last line of Proposition~\ref{prop:omega}, and Theorem~\ref{thm:known} on the game with a known horizon.
+This section proves the results on $\ell_p$ itself and the last line of Proposition~\ref{prop:omega}. The first theorem is the price.
+
+\begin{theorem}\label{thm:ell}\leanmap{HorizonPrices.price_ell, HorizonPrices.price_ell_top}{HorizonPrices/Lp/Ell.lean, HorizonPrices/Lp/Top.lean}
+If $1<p\le2$, then
+\[
+C(\ell_p)=\omega\!\left(\frac1{p-1}\right) .
+\]
+If $p=1$ or $2<p\le\infty$, then $C(\ell_p)=+\infty$.
+\end{theorem}
+
+For $p=2$ this is the price $\gamma$ of a Hilbert space. For $p=\frac32$, that is $D=2$, it is between $\sqrt2$ and $1+\log2$ by Proposition~\ref{prop:omega}. The second theorem shows that the exponent $\frac32$ of Corollary~\ref{cor:norms} is the right one.
+
+\begin{theorem}\label{thm:exponent}\leanmap{HorizonPrices.ell_price_le_defect, HorizonPrices.defect_exponent_optimal}{HorizonPrices/Lp/Exponent.lean}
+For $\frac32\le p\le2$, $C(\ell_p)\le\gamma+10\,\kappa(\ell_p)^{3/2}$. For every $a>0$ and every $\theta<\frac32$, there is $p\in(1,2)$ with $C(\ell_p)<\gamma+a\,\kappa(\ell_p)^\theta$.
+\end{theorem}
+
+So the exponent $\frac32$ is the least one in a lower bound of this form that holds in every normed space. The third, Theorem~\ref{thm:known}, is on the game with a known horizon.
 
 \subsection{The price}\label{sec:ellprice}
 
@@ -48,9 +64,29 @@ Let $p=1$. Index the first $2^T$ coordinates by the points $z$ of $\{-1,1\}^T$, 
 In both cases $r/\sqrt T$ is unbounded, no $C$ bounds the martingales, and the price is $+\infty$ by Theorem~\ref{thm:mart}(a). The two claims are \decl{HorizonPrices.price_ell} and \decl{HorizonPrices.price_ell_top} in the formalization.
 \end{proof}
 
+The unit ball of $\ell_p$ has infinite dimension. The next proposition compares it with the unit balls of the spaces $\ell_p^n$.
+
+\begin{proposition}\label{prop:findim}\leanmap{HorizonPrices.price_ellFin_lt_top, HorizonPrices.price_ellFin_mono, HorizonPrices.price_ellFin_tendsto}{HorizonPrices/Lp/Finite.lean}
+Let $1\le p\le\infty$. For every $n\ge1$ the price $C(\ell_p^n)$ is finite and at most $C(\ell_p^{n+1})$, and $C(\ell_p^n)$ tends to $C(\ell_p)$ as $n\to\infty$.
+\end{proposition}
+
+\begin{proof}
+\emph{Finite.} All the norms on $\R^n$ are equivalent, so Theorem~\ref{thm:compare} applies with $z=0$ and the Euclidean norm, for some $\mu_1$ and $\mu_2$.
+
+\emph{Monotone.} Let $X$ be $\ell_p^{n+1}$ or $\ell_p$. We see $\ell_p^n$ as the space of the $x\in X$ whose coordinates vanish after the first $n$. Let $\pi_n$ be the projection of $X$ onto it that keeps the first $n$ coordinates; it does not increase the norm. From a learner in the unit ball of $X$ we make one in the unit ball of $\ell_p^n$: when the losses are $g_1,g_2,\dots$, show the losses $g_t\circ\pi_n$ to the first learner, and if it plays $x_t$, play $\pi_nx_t$. The payments are the same, and so are the sizes of the losses and of their sums, since $S$ and $S\circ\pi_n$ have the same supremum on the two unit balls. So the two regrets are equal, and $C(\ell_p^n)\le C(X)$.
+
+\emph{The limit, for $p<\infty$.} Let $C'$ be the limit of $C(\ell_p^n)$, and suppose that it is finite, since otherwise $C(\ell_p)=+\infty$ as well. Let $f=\sum_jd_j$ be a finite dyadic martingale with values in the dual of $\ell_p$. The restrictions of the $d_j$ to $\ell_p^n$ are the steps of a martingale with values in the dual of $\ell_p^n$, and their sizes are at most those of the $d_j$. By Theorem~\ref{thm:mart}(a),
+\[
+\E N(f\circ\pi_n)\le C'\,\E\Big(\sum_jN(d_j)^2\Big)^{1/2} .
+\]
+For $x\in\ell_p$ we have $\pi_nx\to x$, because $p<\infty$. So $S(\pi_nx)\to S(x)$ for each of the finitely many values $S$ of $f$ and, as $N(S\circ\pi_n)\le N(S)$, $N(S\circ\pi_n)\to N(S)$. The inequality holds for $f$ in the limit, and $C(\ell_p)\le C'$.
+
+\emph{The limit, for $p=\infty$.} Here $C(\ell_\infty)=+\infty$ by Theorem~\ref{thm:ell}. The $n$ coordinate forms $g_t$ of $\ell_\infty^n$ have $N\big(\sum_t\varepsilon_tg_t\big)=n$ for every choice of the signs. By \eqref{eq:M0}, $n\le C\sqrt n$ for every $C$ that bounds the martingales, so $C(\ell_\infty^n)\ge\sqrt n$. The three claims are \decl{HorizonPrices.price_ellFin_lt_top}, \decl{HorizonPrices.price_ellFin_mono} and \decl{HorizonPrices.price_ellFin_tendsto} in the formalization.
+\end{proof}
+
 \subsection{A known horizon}\label{sec:known-proof}
 
-A number $C$ is achieved with a known horizon in $X$ if there are $r_T=o(\sqrt T)$ and, for each $T$, a learner that may depend on $T$ and has $R_T\le C\sqrt T+r_T$ for every sequence of losses. Let $C^{\mathrm{known}}(X)$ be the infimum of these numbers.
+A number $C$ is achieved with a known horizon in $X$ if there are $r_T=o(\sqrt T)$ and, for each $T$, a learner that may depend on $T$ and has $R_T\le C\sqrt T+r_T$ for every sequence of losses. Let $C^{\mathrm{known}}(X)$ be the infimum of these numbers, and $+\infty$ if there are none.
 
 \begin{theorem}\label{thm:known}\leanmap{HorizonPrices.ell_known_upper, HorizonPrices.ell_known_lower, HorizonPrices.knownPrice_ell}{HorizonPrices/Lp/Known.lean}
 Let $1<p\le2$.
@@ -64,7 +100,7 @@ R_T\ge\sqrt{\frac T{p-1}}-c_0\,\frac{1+\log T}{\sqrt T} .
 So $C^{\mathrm{known}}(\ell_p)=\frac1{\sqrt{p-1}}$.
 \end{theorem}
 
-The constant follows from two known results, given in Section~\ref{sec:known}. The theorem adds the remainders.
+The constant follows from two known results, given in Section~\ref{sec:related}. The theorem bounds the lower-order terms.
 
 In the proofs $q=\frac p{p-1}$ and $D=q-1=\frac1{p-1}\ge1$.
 
@@ -113,6 +149,16 @@ By Lemma~\ref{lem:Blow}, $r_t^2\ge t$, and then $r_{t+1}^2\ge r_t^2+D-\frac\Gamm
 Part~(a) with $\epsilon=1$ shows that $\frac1{\sqrt{p-1}}$ is achieved with a known horizon. By part~(b) no smaller number is. This is \decl{HorizonPrices.knownPrice_ell} in the formalization.
 \end{proof}
 
+For the other values of $p$, no multiple of $\sqrt T$ is enough, even if $T$ is known. This follows from Sridharan and Tewari \cite[Theorem~4]{ST10}; the proof below is direct.
+
+\begin{proposition}\label{prop:knowntop}\leanmap{HorizonPrices.knownPrice_ell_top}{HorizonPrices/Lp/FiniteKnown.lean}
+If $p=1$ or $2<p\le\infty$, then $C^{\mathrm{known}}(\ell_p)=+\infty$.
+\end{proposition}
+
+\begin{proof}
+Let $T\ge1$, and let $g_1,\dots,g_T$ be the losses of the proof of Theorem~\ref{thm:ell}, for which $N\big(\sum_t\varepsilon_tg_t\big)\ge r$ for every choice of the signs, with $r=T^{1-1/p}$ if $p>2$ and $r=T$ if $p=1$. Against a learner that may depend on $T$, show in round $t$ the loss $g_t$ or $-g_t$, the one for which the learner pays at least $0$. Then $R_T\ge N(S_T)\ge r$, and $r/\sqrt T$ is unbounded. This is \decl{HorizonPrices.knownPrice_ell_top} in the formalization.
+\end{proof}
+
 \subsection{The exponent of the defect}\label{sec:exponent}
 
 It remains to prove the last line of Proposition~\ref{prop:omega} and Theorem~\ref{thm:exponent}.
@@ -131,7 +177,7 @@ I(\gamma)\,\delta\le m(\omega)\le\tfrac23\,y_0^3\,(\gamma+\delta) .
 Moreover $I(\gamma)=\frac{e^{\gamma^2/2}}\gamma\ge\frac23(1+\gamma)$, because $e^{\gamma^2/2}\ge1+\frac{\gamma^2}2+\frac{\gamma^4}8\ge\frac23\gamma(1+\gamma)$, where the last inequality is checked with $1.30<\gamma<1.31$. As $y_0\le1$, the terms in $\delta$ leave $\frac23\gamma\delta\le\frac23y_0^3\gamma$, that is $\delta\le y_0^3$. This is \decl{HorizonPrices.omega_sub_gamma} in the formalization.
 \end{proof}
 
-The proof needs only the following bounds of the defect of $\ell_p$, whose exact value is in Section~\ref{sec:known}.
+The proof needs only the following bounds of the defect of $\ell_p$, whose exact value is in Section~\ref{sec:related}.
 
 \begin{lemma}\label{lem:defect}\leanmap{HorizonPrices.le_ell_defect, HorizonPrices.ell_defect_le}{HorizonPrices/Lp/Exponent.lean}
 Let $1<p\le2$ and $\xi=\frac2p-1$. Then $\frac{69}{100}\,\xi\le\kappa(\ell_p)\le\xi$.

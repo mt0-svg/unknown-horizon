@@ -1,0 +1,117 @@
+\section{Many experts}\label{sec:many}
+
+This section proves the bounds behind Theorem~\ref{thm:main}(g). They hold for every $k$. Throughout, $L=\log k$.
+
+\begin{theorem}\label{thm:many}\leanmap{HorizonPrices.expertPrice_le_sqrt_log, HorizonPrices.sqrt_log_le_expertPrice, HorizonPrices.expertPrice_tendsto}{HorizonPrices/Experts/Many.lean}
+For every integer $k\ge2$, with $L=\log k$,
+\[
+\sqrt{\frac L2}\left(1-\frac{5\,(1+\log L)}L\right)\le C_k\le\sqrt{\frac{\log\big(3k\,(1+L)\big)}2} .
+\]
+In particular $C_k/\sqrt{\frac12\log k}$ tends to $1$ as $k\to\infty$.
+\end{theorem}
+
+As $\sqrt{1+u}\le1+\frac u2$, the upper bound is at most $\sqrt{\frac L2}\,\big(1+\frac{\log(3(1+L))}{2L}\big)$. So both corrections are of the relative order of $\frac{\log\log k}{\log k}$, as Theorem~\ref{thm:main}(g) says. The left side is negative for $k\le4\cdot10^8$, and the bound says nothing there. It is not sharp: the classical bound of Section~\ref{sec:known} has the correction $-\frac{\log\log k}{2\log k}$ to the first order. For the sup norm of $n$ independent Brownian motions, stopped at a well chosen time, Harvey, Liaw and Portella \cite[Theorem~4.1]{HLP25} even find a constant above $\sqrt{2\log n}$ for large $n$.
+
+\subsection{The upper bound}\label{sec:manyupper}
+
+By Theorem~\ref{thm:experts}, $C_k\le\frac{\beta_k}2\le\frac{\lambda(k-1)}2$. It remains to bound the root $\lambda(k-1)$ of $m=k-1$. Harvey, Liaw and Portella \cite[Lemma~2.3]{HLP25} prove $\lambda(n)\le3+\sqrt{2\log(n+1)}$ and that $\lambda(n)/\sqrt{2\log n}$ tends to $1$. The next lemma gives a smaller correction.
+
+\begin{lemma}\label{lem:mexp}\leanmap{HorizonPrices.exp_le_m}{HorizonPrices/Experts/Many.lean}
+For every real $y$, with $x=\frac{y^2}2$, $e^x-1-x+\frac{3x^2}2\le2x\,\big(m(y)+1\big)$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:series},
+\[
+2x\,\big(m(y)+1\big)=2x^2+\sum_{i\ge1}\frac{2\,x^{i+2}}{(i+1)!\,(2i+1)}\ge2x^2+\sum_{i\ge1}\frac{x^{i+2}}{(i+2)!}=2x^2+e^x-1-x-\frac{x^2}2 ,
+\]
+because $2(i+2)\ge2i+1$. This is \decl{HorizonPrices.exp_le_m} in the formalization.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound of Theorem~\ref{thm:many}]
+Let $\theta=3(1+L)$, $x=\log(k\theta)=L+\log\theta$ and $y=\sqrt{2x}$. We show that $m(y)\ge k-1$. Then $\lambda(k-1)\le y$, and $C_k\le\frac y2=\sqrt{\frac x2}$, which is the claim.
+
+As $L>\frac12$, we have $\theta>4.5$ and $x\ge\frac32$, so $\frac{3x^2}2\ge1+x$, and Lemma~\ref{lem:mexp} gives $2x\,(m(y)+1)\ge e^x=k\theta$. It is enough that $\theta\ge2x$, that is $2\log\theta\le3+L$. As $\log\theta\le\log6+\frac\theta6-1$ and $\log6<2$, we get $2\log\theta\le4+(1+L)-2=3+L$. This is \decl{HorizonPrices.expertPrice_le_sqrt_log} in the formalization.
+\end{proof}
+
+\subsection{Independent walks}\label{sec:manywalks}
+
+For the lower bound let the $k$ experts follow independent walks of signs, as in the lower bound of Cesa-Bianchi et al.\ \cite[Lemma~3.2.1]{CFHHSW97} and of Orabona and P\'al \cite[Section~4]{OP15} for a known horizon. The best of $k$ walks of length $t$ is ahead of the mean by about $\sqrt{2t\log k}$. A step of a dyadic martingale is one vector with a fair sign, so the signs of the $k$ experts cannot be independent. We choose the vector at each step to do at least as well as the mean over all of them.
+
+For real $a$ and $s$ let $q_t(s)$ be the probability that a walk of $t$ independent fair signs started at $s$ ends at $-a$ or below. So $q_0(s)$ is $1$ if $s\le-a$ and $0$ otherwise, and $q_{t+1}(s)=\frac12\big(q_t(s+1)+q_t(s-1)\big)$. We use $K$, $A$ and $N$ as in Section~\ref{sec:experts}, where $A(S)=\bar S-\min_iS_i$.
+
+\begin{lemma}\label{lem:walks}\leanmap{HorizonPrices.exists_signs, HorizonPrices.exists_tree}{HorizonPrices/Experts/ManyTree.lean}
+Let $a,b$ be real numbers with $a+b\ge0$, and let $t\ge0$ be an integer. For every $S\in\R^k$ with $\bar S+t\le b$ there is a dyadic martingale $f$ of $t$ steps, each of them in $\{-1,1\}^k$, with
+\[
+\E A(S+f)\ge\bar S+a-(a+b)\prod_{i=1}^k\big(1-q_t(S_i)\big) .
+\]
+\end{lemma}
+
+\begin{proof}
+By induction on $t$. Let $t=0$. If some $S_i\le-a$, the product is $0$ and $A(S)\ge\bar S-S_i\ge\bar S+a$. Otherwise the product is $1$ and the right side is $\bar S-b\le0\le A(S)$.
+
+From $t$ to $t+1$, let $F(S)=\prod_i\big(1-q_t(S_i)\big)$. Expanding the product,
+\[
+\sum_{y\in\{-1,1\}^k}F(S+y)=\prod_{i=1}^k\big(2-q_t(S_i+1)-q_t(S_i-1)\big)=2^k\prod_{i=1}^k\big(1-q_{t+1}(S_i)\big),
+\]
+and the sum of the $F(S-y)$ is the same. So some $y\in\{-1,1\}^k$ has $\frac12\big(F(S+y)+F(S-y)\big)\le\prod_i\big(1-q_{t+1}(S_i)\big)$. Take the first step $y$, then the martingales that the induction gives from $S+y$ and from $S-y$. They exist because the means of these two vectors are at most $\bar S+1$. The average of the two means is $\bar S$, and $a+b\ge0$, so the average of the two lower bounds is at least the right side of the claim. This is \decl{HorizonPrices.exists_tree} in the formalization.
+\end{proof}
+
+The next lemma bounds the probability that one walk goes far.
+
+\begin{lemma}\label{lem:binomial}\leanmap{HorizonPrices.choose_div_ge}{HorizonPrices/Experts/ManyTree.lean}
+For integers $0\le j<n$, $\displaystyle4^{-n}\binom{2n}{n+j}\ge\frac{e^{-j^2/(n-j)}}{2n}$.
+\end{lemma}
+
+\begin{proof}
+For $0\le i<j$ the quotient of $\binom{2n}{n+i}$ by $\binom{2n}{n+i+1}$ is
+\[
+\frac{n+i+1}{n-i}=1+\frac{2i+1}{n-i}\le e^{(2i+1)/(n-j)} .
+\]
+The sum of the $2i+1$ over $i<j$ is $j^2$, so $\binom{2n}{n+j}\ge\binom{2n}ne^{-j^2/(n-j)}$. Finally $4^n\le2n\binom{2n}n$. This is \decl{HorizonPrices.choose_div_ge} in the formalization.
+\end{proof}
+
+\begin{proposition}\label{prop:manyn}\leanmap{HorizonPrices.tree_le_expertPrice}{HorizonPrices/Experts/ManyTree.lean}
+For integers $k\ge2$ and $0\le j<n$,
+\[
+C_k\ge\frac1{\sqrt{2n}}\left(j-\frac{4n^2}k\,e^{j^2/(n-j)}\right).
+\]
+\end{proposition}
+
+\begin{proof}
+Apply Lemma~\ref{lem:walks} with $S=0$, $t=b=2n$ and $a=2j$. A walk of $2n$ signs with $n+j$ signs $-1$ ends at $-2j$, so by Lemma~\ref{lem:binomial} the number $q=q_{2n}(0)$ is at least $\frac1{2n}e^{-j^2/(n-j)}$. As $ue^{-u}\le1$ for $u>0$,
+\[
+(1-q)^k\le e^{-kq}\le\frac1{kq}\le\frac{2n}k\,e^{j^2/(n-j)} .
+\]
+With $a+b=2j+2n\le4n$, the martingale $f$ of the lemma has
+\[
+\E A(f)\ge2j-\frac{8n^2}k\,e^{j^2/(n-j)} .
+\]
+Its $2n$ steps $y$ have $N(y)\le1$, so its square function is at most $\sqrt{2n}$. By Theorem~\ref{thm:mart}(a) the price $2C_k$ of the simplex bounds the martingales, that is, $\E A(f)\le2C_k\sqrt{2n}$. This is \decl{HorizonPrices.tree_le_expertPrice} in the formalization.
+\end{proof}
+
+\subsection{The lower bound}\label{sec:manylower}
+
+It remains to choose $n$ and $j$. To have $j$ close to $\sqrt{2n}\,\sqrt{L/2}$, and a small second term, we take $\frac{j^2}n$ slightly below $L$, and $n$ equal to a power of $L$.
+
+\begin{proof}[Proof of the lower bound of Theorem~\ref{thm:many}]
+As $C_k\ge0$, we may suppose that $5(1+\log L)<L$. Then $L>8$. Indeed $\log L\ge1-\frac1L$, so $L(10-L)<5$, whereas the concave function $L\mapsto L(10-L)$ is above $5$ at $\log2$ and at $8$, and $L\ge\log2$.
+
+Put
+\[
+s=\sqrt L,\qquad x=\sqrt{L-5\log L-4},\qquad M=\lceil s^3\rceil,\qquad n=M^2,\qquad j=\lfloor xM\rfloor .
+\]
+Then $0\le x\le s$, $s^3=Ls\ge8s$ and $s^3\le M\le s^3+1\le\frac{17}{16}s^3$. So $x\le\frac M8$, hence $j<n$, and
+\[
+\frac{j^2}{n-j}\le\frac{x^2M^2}{M^2-xM}=x^2+\frac{x^3}{M-x}\le x^2+\frac M{M-M/8}=x^2+\frac87 .
+\]
+It follows that $\frac1ke^{j^2/(n-j)}\le e^{x^2+8/7-L}=L^{-5}e^{-20/7}\le\frac17L^{-5}$. By Proposition~\ref{prop:manyn}, with $\sqrt{2n}=\sqrt2\,M$, $j\ge xM-1$ and $L^5=s^{10}$,
+\[
+\sqrt2\,C_k\ge x-\frac1M-\frac47\cdot\frac{M^3}{s^{10}}\ge x-\frac1{8s}-\frac47\left(\frac{17}{16}\right)^3\frac1s\ge x-\frac1s .
+\]
+Finally $x\ge\frac{x^2}s=s-\frac{5\log L+4}s$, because $0\le x\le s$. So
+\[
+\sqrt2\,C_k\ge s-\frac{5(1+\log L)}s=\sqrt L\left(1-\frac{5(1+\log L)}L\right),
+\]
+which is the bound. This is \decl{HorizonPrices.sqrt_log_le_expertPrice} in the formalization, and the limit is \decl{HorizonPrices.expertPrice_tendsto}.
+\end{proof}

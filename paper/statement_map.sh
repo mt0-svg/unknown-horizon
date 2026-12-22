@@ -35,7 +35,7 @@ head='# From the paper to the proof
 
 The Lean declarations behind each numbered statement of the paper, all proved, with the axioms `propext`, `Classical.choice` and `Quot.sound` only. `paper/statement_map.sh` writes this table from the TeX source. The rounds are numbered from 0 in Lean and from 1 in the paper.
 
-The declarations of the theorems, propositions and corollaries state all of them. Those of fifteen lemmas state less than the text, or state it in another form. The part that the text adds is:
+The declarations of the theorems, propositions and corollaries state all of them. For Theorem @thm:main@(g), they give the two explicit bounds of Theorem @thm:many@, from which the form with $`O`$ follows, and the limit. Those of sixteen lemmas state less than the text, or state it in another form. The part that the text adds is:
 
 - Lemma @lem:compare@: the general form. `comparison` is the case of the walk `z ± 1` on the integers, `le_of_exit` that of any two successors and a constant `ϑ`. The text uses these two cases only;
 - Lemma @lem:value@(e): the bound of `√W′ - √W` by `(W′ - W)/(2√W)`;
@@ -49,8 +49,9 @@ The declarations of the theorems, propositions and corollaries state all of them
 - Lemma @lem:log@: the signs `ε`, `ε′` (the declaration writes the half sum without them, and it is the same for every choice);
 - Lemma @lem:onestep@: the symmetry of the second derivative (the declaration has a bound for each order of its arguments);
 - Lemma @lem:contact@(a): the sign of the right side;
-- Lemma @lem:excess@(a) and (c): the scores that are not integers in decreasing order, which no certificate uses;
-- Lemma @lem:cut@: the equality of the two sets (the declaration has its consequence for the sign of a polynomial).
+- Lemma @lem:excess@(a) and (c): the scores that are not integers in decreasing order, which the two adversaries do not use;
+- Lemma @lem:cut@: the equality of the two sets (the declaration has its consequence for the sign of a polynomial);
+- Lemma @lem:walks@: that the steps are in `{-1, 1}^k` (the declaration bounds the mean of the square function by `√t`, which is what the proof of Proposition @prop:manyn@ uses).
 
 | Paper | Lean | File |
 | --- | --- | --- |'

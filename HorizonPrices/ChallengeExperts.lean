@@ -6,11 +6,14 @@ Authors: mt0-svg
 module
 
 public import UnknownHorizon.DefsPrices
+public import Mathlib.Analysis.SpecialFunctions.Log.Basic
+public import Mathlib.Data.EReal.Inv
+public import Mathlib.Topology.Instances.EReal.Lemmas
 
 @[expose] public section
 
 /-!
-# The statements: lower bounds for the experts
+# The statements: lower bounds for the experts, and many experts
 
 The theorems of `config-experts.json`, each with a `sorry` proof, over the definitions `UnknownHorizon/Defs*.lean`.
 Comparator checks that `HorizonPrices.Solution` proves them. Nothing imports this module, and the warnings
@@ -21,6 +24,7 @@ Comparator checks that `HorizonPrices.Solution` proves them. Nothing imports thi
 set_option linter.deprecated false
 
 open Real Finset Filter UnknownHorizon
+open scoped Topology
 
 namespace HorizonPrices
 
@@ -44,5 +48,17 @@ theorem expertPrice_four_gt : ((99 / 100 : ℝ) : EReal) < expertPrice 4 := sorr
 
 /-- The price of five experts is above `1.065`. -/
 theorem expertPrice_five_gt : ((1065 / 1000 : ℝ) : EReal) < expertPrice 5 := sorry
+
+/-- Many experts, upper bound. -/
+theorem expertPrice_le_sqrt_log {k : ℕ} (hk : 2 ≤ k) :
+    expertPrice k ≤ ((√(log (3 * k * (1 + log k)) / 2) : ℝ) : EReal) := sorry
+
+/-- Many experts, lower bound. The left side is negative when `log k < 19`. -/
+theorem sqrt_log_le_expertPrice {k : ℕ} (hk : 2 ≤ k) :
+    ((√(log k / 2) * (1 - 5 * (1 + log (log k)) / log k) : ℝ) : EReal) ≤ expertPrice k := sorry
+
+/-- The price of `k` experts divided by `√(log k / 2)` tends to `1`. -/
+theorem expertPrice_tendsto :
+    Tendsto (fun k : ℕ => expertPrice k / ((√(log k / 2) : ℝ) : EReal)) atTop (𝓝 1) := sorry
 
 end HorizonPrices

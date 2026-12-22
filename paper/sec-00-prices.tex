@@ -1,0 +1,29 @@
+% The table of page one. Numbers: table.gp, table.out.
+\begin{center}
+\makeatletter\def\@captype{table}\makeatother
+\small
+\renewcommand{\arraystretch}{1.02}
+\begin{tabular}{@{}l@{\hspace{0.6em}}l@{\hspace{0.6em}}l@{\hspace{0.6em}}l@{}}
+\toprule
+The learner plays in & horizon unknown & horizon known & what not knowing costs\\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Linear losses of range at most $2$}}\\
+Euclidean ball, ellipsoid & $\gamma=1.3069\ldots$ & $1$, if $d\ge3$ & $\times\,1.3069\ldots$, if $d\ge3$\\
+$\ell_p$ ball, infinite dimension, $1<p\le2$ & $\omega(1/(p-1))$ & $1/\sqrt{p-1}$ & between $1$ and $\gamma$\\
+\hspace{1em}$p=2$ & $1.3069\ldots$ & $1$ & $\times\,1.3069\ldots$\\
+\hspace{1em}$p=1.5$ & $1.5777\ldots$ & $1.4142\ldots$ & $\times\,1.1156\ldots$\\
+\hspace{1em}$p=1.25$ & $2.1050\ldots$ & $2$ & $\times\,1.0525\ldots$\\
+\hspace{1em}$p=1.1$ & $3.2253\ldots$ & $3.1622\ldots$ & $\times\,1.0199\ldots$\\
+\hspace{1em}$p\to1$ & tends to $+\infty$ & tends to $+\infty$ & tends to $1$\\
+$\ell_p$ ball, infinite dimension, $p=1$, $p>2$ & $+\infty$ & $+\infty$ & \\
+\addlinespace[2pt]
+\multicolumn{4}{@{}l}{\emph{Experts, with costs in $[0,1]$} (range at most $1$: double these constants to compare them with those above)}\\
+$2$ experts (Harvey et al.) & $\gamma/2=0.6534\ldots$ & $0.3989\ldots$ & $\times\,1.6379\ldots$\\
+$3$ experts & $2\gamma/3=0.8712\ldots$ & $0.5319\ldots$ & $\times\,1.6379\ldots$\\
+$4$ experts & between $0.99$ and $1$ & $0.6266\ldots$ & between $1.57$ and $1.60$\\
+$5$ experts & between $1.065$ and $1.114$ & $0.6921\ldots$ & between $1.53$ and $1.61$\\
+$k\to\infty$ experts (limit: Cai et al.) & $\sim\sqrt{(\log k)/2}$ & $\sim\sqrt{(\log k)/2}$ & tends to $1$\\
+\bottomrule
+\end{tabular}
+\caption{\small The constant in front of $\sqrt T$. With the horizon unknown it is the price; the last column divides it by the constant for a known horizon (Section~\ref{sec:known}). Here $\gamma$ is the positive root of $y\int_0^ye^{u^2/2}du=e^{y^2/2}$, and $\omega(D)$ the root $y>\sqrt{D-1}$ of $\int_{\sqrt{D-1}}^ye^{u^2/2}du=\frac1y\,e^{y^2/2}-\frac{\sqrt{D-1}}D\,e^{(D-1)/2}$. An interval ($d=1$) has twice the constants of two experts. In dimension $n$ the price of the $\ell_p$ ball is finite (for $p=1$ and $n=2$, the square, it is $1.7236\ldots$) and tends to that of the table as $n$ grows.}\label{tab:prices}
+\end{center}

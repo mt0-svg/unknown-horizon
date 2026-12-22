@@ -15,6 +15,7 @@
     "UnknownHorizon.body_equality_learner",
     "UnknownHorizon.K1",
     "UnknownHorizon.K1_ellipsoid",
+    "UnknownHorizon.bodyPrice_ge_gamma",
     "UnknownHorizon.body_upper",
     "UnknownHorizon.experts_limsup",
     "UnknownHorizon.three_experts_lower",

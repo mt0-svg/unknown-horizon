@@ -1,4 +1,4 @@
-// The symmetric polynomials, the rows of the conditions (i), (ii), (iii) of Theorem 1.11 of the paper at a point, and the call of the solver.
+// The symmetric polynomials, the rows of the conditions (i), (ii), (iii) of Theorem 12.1 of the paper at a point, and the call of the solver.
 use clarabel::algebra::*;
 use clarabel::solver::*;
 

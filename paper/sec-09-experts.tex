@@ -1,12 +1,40 @@
 \section{Experts}\label{sec:experts}
 
-This section proves the bounds $\gamma\,\frac{k-1}k\le C_k\le\frac{\beta_k}2$ of Theorem~\ref{thm:experts} and the value of $C_3$. The rest of the theorem, which concerns the cases of equality and the gain for $k\ge4$, is proved in Sections~\ref{sec:gain} and~\ref{sec:potentials}.
+The next theorem bounds the price of $k$ experts from both sides, with $\beta_k$ the root of \eqref{eq:beta}.
+
+\begin{theorem}\label{thm:experts}\leanmap{UnknownHorizon.experts_limsup, HorizonPrices.experts_limsup_gain, HorizonPrices.expertPrice_gain, UnknownHorizon.experts_upper, UnknownHorizon.expertBeta_unique, UnknownHorizon.expertBeta_two, UnknownHorizon.expertBeta_le, UnknownHorizon.expertPrice_bounds, UnknownHorizon.expertPrice_two, UnknownHorizon.expertPrice_three, HorizonPrices.expertPrice_eq_iff, HorizonPrices.expertPrice_lt_beta, HorizonPrices.expertPrice_eq_beta_iff}{UnknownHorizon/General/Simplex.lean, UnknownHorizon/General/ExpertsUpper.lean, UnknownHorizon/Prices.lean, HorizonPrices/Experts/Main.lean, HorizonPrices/Upper/Beta.lean}
+Let $k\ge2$, and consider $k$ experts with costs in $[0,1]$.
+\begin{enumerate}[label=(\alph*),nosep]
+\item For every learner there is a sequence of costs with
+\[
+\limsup_{T\to\infty}\frac{\mathrm{Reg}_T}{\sqrt T}\ge\gamma\,\frac{k-1}k ,
+\]
+and, if $k\ge4$, one with $\limsup_T\mathrm{Reg}_T/\sqrt T\ge\gamma\,\frac{k-1}k+\frac1{50000}$.
+\item Some learner has, for every $T\ge0$ and every sequence of costs,
+\[
+\mathrm{Reg}_T\le\frac{\beta_k}2\sqrt{1+T}+\frac{\Lambda_k}2\log(1+T) ,
+\]
+where the constant $\Lambda_k$, given in \eqref{eq:Lambda}, depends on $k$ only. Moreover $\beta_2=\gamma$ and $\beta_k\le\lambda(k-1)$.
+\item We have $\gamma\,\frac{k-1}k\le C_k\le\frac{\beta_k}2$. There is equality on the left if and only if $k\le3$, and on the right if and only if $k=2$. In particular
+\[
+C_2=\frac\gamma2,\qquad C_3=\frac{2\gamma}3 .
+\]
+\end{enumerate}
+\end{theorem}
+
+At $k=2$ the two bounds are the constant $\frac\gamma2$ of Harvey et al. The price of three experts is $\frac43$ of that of two, and the same ratio holds when $T$ is known (Section~\ref{sec:known}). Theorem~\ref{thm:three} gives the learner for three experts, whose lower-order term is a logarithm. The number $\frac1{50000}$ is what one small martingale with two steps gives, the same for every $k$; we do not claim that it is the best one.
+
+For large $k$ the bound of (a) stays bounded, whereas the price is equivalent to $\sqrt{\frac12\log k}$ by Theorem~\ref{thm:many}. The bound $\frac{\beta_k}2$ is equivalent to $\sqrt{\frac12\log k}$ too, by the proof of that theorem.
+
+Seen on convex sets, the value of $C_3$ says that every triangle in a normed space of finite dimension has price $\frac{4\gamma}3$. Indeed a linear form on the triangle is given by its values at the three vertices and, up to a constant, every triple of values at the vertices comes from a linear form. This is \decl{UnknownHorizon.triangle_price} in the formalization. The price is $\frac{4\gamma}3$ however flat the triangle, and it is $\gamma$ for a segment, by Theorem~\ref{thm:bodies}(c). As triangles with a fixed base and a height that tends to $0$ converge to a segment, the price is not a continuous function of $K$.
+
+This section proves the bounds $\gamma\,\frac{k-1}k\le C_k\le\frac{\beta_k}2$ and the value of $C_3$. The cases of equality and the gain for $k\ge4$ are proved in Sections~\ref{sec:gain} and~\ref{sec:potentials}.
 
 Here $K$ is the simplex of the weights on $k$ experts, with $\cL=\R^k$, and we take its barycentre for $x_0$. For $S\in\R^k$, with $\bar S$ the mean of its coordinates,
 \begin{equation}\label{eq:AN}
 A(S)=\bar S-\min_iS_i,\qquad N(S)=\frac12\left(\max_iS_i-\min_iS_i\right) .
 \end{equation}
-Neither $A$ nor $N$ changes when the coordinates of $S$ are permuted, or when a multiple of $\ind$ is added, and $A(a\ind)=0$ for every real $a$. A loss $g$ of size at most $1$ corresponds to the costs $\frac12(g-\ind\min_ig_i)\in[0,1]^k$, and the regret for these costs is half the regret for the losses, since a constant added to a loss changes nothing. Through these costs, a learner for the costs gives a learner in $K$ for the losses, with twice the regret. So a lower bound $2b$ against every learner in $K$ is a lower bound $b$ for the costs.
+Neither $A$ nor $N$ changes when the coordinates of $S$ are permuted, or when a multiple of $\ind=(1,\dots,1)$ is added, and $A(a\ind)=0$ for every real $a$. A loss $g$ of size at most $1$ corresponds to the costs $\frac12(g-\ind\min_ig_i)\in[0,1]^k$, and the regret for these costs is half the regret for the losses, since a constant added to a loss changes nothing. Through these costs, a learner for the costs gives a learner in $K$ for the losses, with twice the regret. So a lower bound $2b$ against every learner in $K$ is a lower bound $b$ for the costs.
 
 For $i\le k$ let $e_i\in\R^k$ be the loss equal to $-2$ on the expert $i$ and to $0$ on the others: it puts the expert $i$ ahead. We have
 \begin{equation}\label{eq:lead}

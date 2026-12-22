@@ -19,7 +19,7 @@ Comparator checks that `HorizonPrices.Solution` proves them. Nothing imports thi
 -/
 
 open Real Finset Filter MeasureTheory UnknownHorizon
-open scoped ENNReal
+open scoped ENNReal Topology
 
 namespace HorizonPrices
 
@@ -64,6 +64,17 @@ theorem price_ell {p : ℝ≥0∞} [Fact (1 ≤ p)] (h1 : 1 < p) (h2 : p ≤ 2) 
 /-- **The price of `ℓ_p`**, for `p = 1` and `2 < p ≤ ∞`: it is infinite, no constant is achieved. -/
 theorem price_ell_top {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p = 1 ∨ 2 < p) : price (Ell p) = ⊤ := sorry
 
+/-- The price of `ℓ_p^n` is finite, for `1 ≤ p ≤ ∞`. -/
+theorem price_ellFin_lt_top (p : ℝ≥0∞) [Fact (1 ≤ p)] (n : ℕ) : price (PiLp p fun _ : Fin n => ℝ) < ⊤ := sorry
+
+/-- The price of `ℓ_p^n` does not decrease with `n`, for `1 ≤ p ≤ ∞`. -/
+theorem price_ellFin_mono (p : ℝ≥0∞) [Fact (1 ≤ p)] : Monotone fun n : ℕ => price (PiLp p fun _ : Fin n => ℝ) := sorry
+
+/-- The price of `ℓ_p^n` tends to that of `ℓ_p` when `n` grows, for `1 ≤ p ≤ ∞`. The limit is `+∞` for `p = 1` and
+`2 < p`. -/
+theorem price_ellFin_tendsto (p : ℝ≥0∞) [Fact (1 ≤ p)] :
+    Tendsto (fun n : ℕ => price (PiLp p fun _ : Fin n => ℝ)) atTop (𝓝 (price (Ell p))) := sorry
+
 /-- `ℓ_p` with a known horizon `T`: a learner. -/
 theorem ell_known_upper {p : ℝ≥0∞} [Fact (1 ≤ p)] (h1 : 1 < p) (h2 : p ≤ 2) (T : ℕ) {ε : ℝ} (hε : 0 < ε) :
     ∃ x : Learner (StrongDual ℝ (Ell p)) (Ell p), x.InBall ∧
@@ -79,6 +90,9 @@ theorem ell_known_lower {p : ℝ≥0∞} [Fact (1 ≤ p)] (h1 : 1 < p) (h2 : p �
 /-- With a known horizon the constant of `ℓ_p` is `1 / √(p - 1)`. -/
 theorem knownPrice_ell {p : ℝ≥0∞} [Fact (1 ≤ p)] (h1 : 1 < p) (h2 : p ≤ 2) :
     knownPrice (Ell p) = ((1 / √(p.toReal - 1) : ℝ) : EReal) := sorry
+
+/-- With a known horizon no constant is achieved in `ℓ_p`, for `p = 1` and `2 < p ≤ ∞`. -/
+theorem knownPrice_ell_top {p : ℝ≥0∞} [Fact (1 ≤ p)] (hp : p = 1 ∨ 2 < p) : knownPrice (Ell p) = ⊤ := sorry
 
 /-- `ω(D) - γ` for `1 ≤ D ≤ 2`. -/
 theorem omega_sub_gamma {D : ℝ} (h1 : 1 ≤ D) (h2 : D ≤ 2) :

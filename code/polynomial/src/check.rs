@@ -1,4 +1,4 @@
-// Exact check of a polynomial certificate for the price of n experts (paper, Theorem 1.11). Integer arithmetic only.
+// Exact check of a polynomial certificate for the price of n experts (paper, Theorem 12.1). Integer arithmetic only.
 // File: line 1 "n d rn rd pn pd s": degree d, R = rn/rd, P = pn/pd; then one line "e_2 .. e_n C" per monomial,
 // f(y) = sum C/2^s * prod_j p_j(y - mean y)^e_j, p_j the power sums. With an eighth number 1 on line 1, p_j(Y) in place of p_j(y - mean y), Y = (n/R) (y - mean y):
 // this form keeps the powers of n and R out of the integers.

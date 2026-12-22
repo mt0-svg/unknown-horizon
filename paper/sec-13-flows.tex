@@ -1,6 +1,12 @@
-\section{Flows: lower bounds for four and five experts}\label{sec:certificates}
+\section{Lower bounds for four and five experts}\label{sec:certificates}
 
-This section proves that $C_4>0.99$ and $C_5>1.065$, the lower bounds of Theorem~\ref{thm:fourfive}. By Theorem~\ref{thm:mart}(a), $C_k$ is half the least number that bounds the martingales, so it is enough to exhibit one good adversary. The adversary plays a walk on integer scores. Theorem~\ref{thm:check} reads a lower bound off the walk, when the walk is given by finite data that pass a finite check, and Section~\ref{sec:twocert} describes the data for four and five experts. The setting and the notation $A$, $N$, $\ind$ are those of Section~\ref{sec:experts}, $C\ge0$ bounds the martingales and $v$ is the value \eqref{eq:value}.
+For four and five experts we have sharper bounds.
+
+\begin{theorem}\label{thm:fourfive}\leanmap{HorizonPrices.expertPrice_four_gt, HorizonPrices.expertPrice_four_lt_one, HorizonPrices.expertPrice_five_gt}{HorizonPrices/Experts/FourFive.lean, HorizonPrices/Upper/Four/Main.lean}
+The price of four experts satisfies $0.99<C_4<1$, and the price of five experts satisfies $C_5>1.065$.
+\end{theorem}
+
+The upper bound of Theorem~\ref{thm:experts} for four experts is $\frac{\beta_4}2=1.0212\ldots$. This section proves the two lower bounds, and Section~\ref{sec:belowone} the upper bound $C_4<1$. By Theorem~\ref{thm:mart}(a), $C_k$ is half the least number that bounds the martingales, so it is enough to exhibit one good adversary. The adversary plays a walk on integer scores. Theorem~\ref{thm:check} reads a lower bound off the walk, when the walk is given by finite data that pass a finite check, and Section~\ref{sec:twocert} describes the data for four and five experts. The setting and the notation $A$, $N$, $\ind$ are those of Section~\ref{sec:experts}, $C\ge0$ bounds the martingales and $v$ is the value \eqref{eq:value}.
 
 \subsection{What stopping leaves}\label{sec:excess}
 
@@ -46,7 +52,7 @@ Suppose that the flow reproduces its start at twice the scale: at the clock $4W_
 
 Such a flow can lose half of its mass during a period and still reproduce its start, because one unit of mass at the clock $4W_0$ and the scale $2$ is worth two units at the clock $W_0$. In the language of linear programming, it is a feasible solution of the dual program, whose constraints are the balance of the mass, and the scaling identifies the end of the period with its start.
 
-\subsection{The certificate and its check}\label{sec:check}
+\subsection{A flow as finite data}\label{sec:check}
 
 A certificate describes a flow with integer masses in which every state that moves sends half of its mass, rounded down, to each of its two children. The masses are not part of the data, since the check computes them from the start. All the masses at one clock are the digits of one large integer, so that one operation on integers moves many states at once.
 
@@ -146,7 +152,7 @@ does not increase when an entry is applied.
 \emph{The bound.} So \eqref{eq:sumclocks} gives $10^9H\le C\Delta$. By (iv), $H\ge1$, hence $\Delta>0$, and $2a\Delta\le10^{15}H\le10^6C\Delta$, that is $C\ge2a/10^6$. The theorem is \decl{HorizonPrices.le_expertPrice_of_check} in the formalization, for every $k$.
 \end{proof}
 
-\subsection{The two certificates}\label{sec:twocert}
+\subsection{The two adversaries}\label{sec:twocert}
 
 Table~\ref{tab:cert} gives the parameters of the two certificates. In both, $d=29$, so a mass is a digit in base $2^{29}$, and the masses at one clock form an integer of at most $4.3$ kilobytes for four experts and $18$ kilobytes for five.
 

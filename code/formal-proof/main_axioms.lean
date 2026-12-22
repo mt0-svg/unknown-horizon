@@ -50,6 +50,7 @@ import UnknownHorizon.Solution
 #print axioms UnknownHorizon.body_equality_learner
 #print axioms UnknownHorizon.K1
 #print axioms UnknownHorizon.K1_ellipsoid
+#print axioms UnknownHorizon.bodyPrice_ge_gamma
 #print axioms UnknownHorizon.body_upper
 #print axioms UnknownHorizon.experts_limsup
 #print axioms UnknownHorizon.three_experts_lower
@@ -81,9 +82,13 @@ import UnknownHorizon.Solution
 #print axioms HorizonPrices.omega_le_price
 #print axioms HorizonPrices.price_ell
 #print axioms HorizonPrices.price_ell_top
+#print axioms HorizonPrices.price_ellFin_lt_top
+#print axioms HorizonPrices.price_ellFin_mono
+#print axioms HorizonPrices.price_ellFin_tendsto
 #print axioms HorizonPrices.ell_known_upper
 #print axioms HorizonPrices.ell_known_lower
 #print axioms HorizonPrices.knownPrice_ell
+#print axioms HorizonPrices.knownPrice_ell_top
 #print axioms HorizonPrices.omega_sub_gamma
 #print axioms HorizonPrices.ell_price_le_defect
 #print axioms HorizonPrices.defect_exponent_optimal
@@ -92,6 +97,9 @@ import UnknownHorizon.Solution
 #print axioms HorizonPrices.expertPrice_eq_iff
 #print axioms HorizonPrices.expertPrice_four_gt
 #print axioms HorizonPrices.expertPrice_five_gt
+#print axioms HorizonPrices.expertPrice_le_sqrt_log
+#print axioms HorizonPrices.sqrt_log_le_expertPrice
+#print axioms HorizonPrices.expertPrice_tendsto
 #print axioms HorizonPrices.experts_upper_of_potential
 #print axioms HorizonPrices.expertPrice_le_of_potential
 #print axioms HorizonPrices.expertPrice_four_lt_one

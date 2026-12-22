@@ -1,6 +1,38 @@
 \section{Upper bounds near the ellipsoids}\label{sec:upper}
 
-This section proves Theorems~\ref{thm:learner}, \ref{thm:smooth} and~\ref{thm:compare}, and ends the proofs of Theorem~\ref{thm:bodies} and Corollary~\ref{cor:norms}. The learners play along the sum $S$ of the past losses with an intensity $h'(N(S)/\sqrt{DW})$, where the clock $W$ is $1$ plus the sum of the squared sizes of the past losses. The quantity followed from round to round is $\sqrt{DW}\,h(N(S)/\sqrt{DW})$. We first study how it changes in one round, for real numbers $r=N(S)$ and $r'=N(S+g)$. The space then enters in two ways only: $r'$ differs from $r$ by at most $a=N(g)$, and $r'^2$ has an upper bound with a linear part $2J$.
+This section proves Theorem~\ref{thm:learner} and ends the proofs of Theorem~\ref{thm:bodies} and Corollary~\ref{cor:norms}. The same method gives two more upper bounds. The first is for a smooth dual norm; as before, $c=\gamma e^{-\gamma^2/2}$.
+
+\begin{theorem}\label{thm:smooth}\leanmap{UnknownHorizon.smooth_upper, UnknownHorizon.smooth_achieves, UnknownHorizon.price_le_smooth}{UnknownHorizon/Upper/Smooth.lean}
+Let $X$ be a real normed space and $D\ge0$ a real number such that the dual norm satisfies
+\begin{equation}\label{eq:smooth}
+N(S+g)^2+N(S-g)^2\le2N(S)^2+2D\,N(g)^2\qquad\text{for all }S,g\in X^* .
+\end{equation}
+Then some learner in the unit ball of $X$ has, for every $T\ge0$ and every sequence of losses, with $V_T=\sum_{t\le T}N(g_t)^2$,
+\[
+R_T\le\gamma\sqrt{D(1+V_T)}+\frac{2\gamma^2}3\log(1+V_T)+1-c\sqrt D .
+\]
+In particular $\gamma\sqrt D$ is achieved in $X$, so $C(X)\le\gamma\sqrt D$.
+\end{theorem}
+
+Condition \eqref{eq:smooth} is the $(2,\sqrt D)$-smoothness of Pinelis \cite[(2.1)]{Pinelis94}. For $D=1$ it is the parallelogram inequality, and the constant is the best one. For $D>1$ we do not claim that $\gamma\sqrt D$ is the least constant that \eqref{eq:smooth} allows.
+
+When $K$ is not an ellipsoid, a comparison with one gives an upper bound.
+
+\begin{theorem}\label{thm:compare}\leanmap{UnknownHorizon.body_upper, UnknownHorizon.bodyPrice_le_ellipsoid}{UnknownHorizon/General/BodyUpper.lean, UnknownHorizon/Prices.lean}
+Let $K$ be a compact convex set of a normed space of finite dimension, let $z\in K$, and let $\abs\cdot$ be a seminorm on the linear forms that comes from an inner product, $\abs S=\norm{\iota S}$ with $\iota$ a linear map to an inner product space. Suppose that $\mu_1,\mu_2>0$ satisfy, for every linear form $S$,
+\begin{equation}\label{eq:ab}
+S(z)-\inf_KS\le \mu_2\abs S,\qquad N(S)\ge \mu_1\abs S .
+\end{equation}
+Then some learner has, for every $T\ge0$ and every sequence of losses, with $V_T=\sum_{t\le T}N(g_t)^2$ and $c=\gamma e^{-\gamma^2/2}$,
+\[
+R_T\le\frac{\mu_2}{\mu_1}\left(\gamma\sqrt{1+V_T}+\frac{2\gamma^2}3\log(1+V_T)-c\right) .
+\]
+In particular $C(K)\le\gamma\,\mu_2/\mu_1$.
+\end{theorem}
+
+In words, $K$ lies in a ball of radius $\mu_2$ centred at one of its points and has width at least $2\mu_1$ in every direction, for one and the same Euclidean structure. If some linear form is not constant on $K$, Theorem~\ref{thm:bodies}(a) then gives $1+\alpha(K)\le\mu_2/\mu_1$, and when there is equality the two theorems give the price exactly. This is the case of the triangle, that is, of three experts.
+
+The learners play along the sum $S$ of the past losses with an intensity $h'(N(S)/\sqrt{DW})$, where the clock $W$ is $1$ plus the sum of the squared sizes of the past losses. The quantity followed from round to round is $\sqrt{DW}\,h(N(S)/\sqrt{DW})$. We first study how it changes in one round, for real numbers $r=N(S)$ and $r'=N(S+g)$. The space then enters in two ways only: $r'$ differs from $r$ by at most $a=N(g)$, and $r'^2$ has an upper bound with a linear part $2J$.
 
 \subsection{One round, and the sum over the rounds}
 

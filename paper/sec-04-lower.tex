@@ -1,6 +1,55 @@
 \section{Lower bounds for every convex set}\label{sec:lower}
 
-By Theorem~\ref{thm:mart}(a), a lower bound of the price is a lower bound of the constant in an inequality for martingales. This section proves Theorem~\ref{thm:bodies}(a) in the following form.
+As soon as some loss is not constant on $K$, the price is at least $\gamma$. We first say how much larger it is away from the ellipsoids, then prove the lower bounds.
+
+\subsection{The distance to an ellipsoid}\label{sec:bodies}
+
+Two numbers measure how far $K$ is from an ellipsoid. The first is the defect of the parallelogram identity for $N$,
+\begin{equation}\label{eq:defect}
+\kappa(K)=\sup\frac{N(g+g')^2+N(g-g')^2}{2N(g)^2+2N(g')^2}-1,
+\end{equation}
+over the pairs of losses with $N(g)^2+N(g')^2>0$. The second measures how far $K$ is from having a centre. Let $\operatorname{mid}(g)=\frac12(\sup_Kg+\inf_Kg)$ be the middle of the range of $g$. If $K$ is symmetric about a point $z$, then $\operatorname{mid}(g)=g(z)$, which is linear in $g$. In general let
+\begin{equation}\label{eq:alpha}
+\alpha(K)=\inf\left\{\alpha\ge0:\ \text{some linear form $\varphi$ on $\cL$ has }\abs{\operatorname{mid}(g)-\varphi(g)}\le\alpha N(g)\text{ for all }g\in\cL\right\} .
+\end{equation}
+Minkowski's measure of asymmetry, the least $r$ for which $rK$ contains a translate of $-K$ \cite{BGM17}, is of the same kind.
+
+\begin{theorem}\label{thm:bodies}\leanmap{UnknownHorizon.bodyLower_le_price, UnknownHorizon.K1, UnknownHorizon.asymmetry_eq_zero_iff, UnknownHorizon.bodyDefect_eq_zero_iff, UnknownHorizon.body_equality_learner, UnknownHorizon.K1_ellipsoid}{UnknownHorizon/General/BodyEq.lean, UnknownHorizon/General/Ellipsoid.lean}
+Let $K$ be a convex set and $\cL$ a space of losses on $K$, as in Section~\ref{sec:game}, not all constant on $K$.
+\begin{enumerate}[label=(\alph*),nosep]
+\item We have
+\[
+C(K)\ge\max\left(\gamma\left(1+\alpha(K)\right),\ \gamma+\frac{\kappa(K)^{3/2}}{19}\right) .
+\]
+\item The price $C(K)$ is $\gamma$ if and only if $\alpha(K)=\kappa(K)=0$, that is, if and only if $\operatorname{mid}$ is a linear form and $N^2$ a quadratic form on $\cL$. Some learner then has, for every $T\ge0$ and every sequence of losses, with $V_T=\sum_{t\le T}N(g_t)^2$ and $c=\gamma e^{-\gamma^2/2}$,
+\[
+R_T\le\gamma\sqrt{1+V_T}+\frac{2\gamma^2}3\log(1+V_T)+1-c .
+\]
+\item If $K$ is a bounded convex set of a normed space of finite dimension, with at least two points, then $C(K)=\gamma$ if and only if the closure of $K$ is an ellipsoid, that is, the image of the closed unit ball of some $\R^n$ under an injective affine map.
+\end{enumerate}
+\end{theorem}
+
+Part~(a) is proved in this section, (b) and~(c) in Section~\ref{sec:equality}. For a set with a centre the first bound says $C(K)\ge\gamma$ and no more, and only the second sees that $N$ is not Euclidean. We do not claim that the factor $\frac1{19}$ is the best possible.
+
+For the unit ball of a normed space $X$, $\alpha=0$. The defect can be read on the norm of $X$ itself,
+\begin{equation}\label{eq:defectX}
+\kappa(X)=\sup_{(x,y)\ne(0,0)}\frac{\norm{x+y}^2+\norm{x-y}^2}{2\norm x^2+2\norm y^2}-1 ,
+\end{equation}
+where $1+\kappa(X)$ is the von Neumann-Jordan constant of $X$ (Clarkson \cite{Clarkson37}, as quoted in \cite{KT97}), and $\kappa(X)=0$ exactly when the norm comes from an inner product (Jordan and von Neumann \cite{JvN35}). The next statement is deduced from the theorem in Section~\ref{sec:norms}.
+
+\begin{corollary}\label{cor:norms}\leanmap{UnknownHorizon.N1, UnknownHorizon.defect_le_price, UnknownHorizon.parallelogram_iff_inner}{UnknownHorizon/Main.lean}
+Let $X\ne\{0\}$ be a real normed space. Then
+\[
+C(X)\ge\gamma+\frac{\kappa(X)^{3/2}}{19},
+\]
+and $C(X)=\gamma$ if and only if the norm of $X$ comes from an inner product.
+\end{corollary}
+
+The constant $\gamma$ is thus the price of the unit ball in every inner product space other than $\{0\}$, of finite or infinite dimension, complete or not, and in no other normed space. The spaces $\ell_p$ near $p=2$ show that the exponent of the defect is the right one (Theorem~\ref{thm:exponent}).
+
+\subsection{The bounds on the martingales}\label{sec:lowerform}
+
+By Theorem~\ref{thm:mart}(a), a lower bound of the price is a lower bound of the constant in an inequality for martingales. We prove Theorem~\ref{thm:bodies}(a) in the following form.
 
 \begin{theorem}\label{thm:lower}\leanmap{UnknownHorizon.bodyLower_le}{UnknownHorizon/General/BodyLower.lean}
 Suppose that some loss is not constant on $K$, and that $C\ge0$ bounds the martingales. Then, with $\alpha(K)$ and $\kappa(K)$ as in \eqref{eq:alpha} and \eqref{eq:defect},
@@ -9,7 +58,7 @@ C\ge\gamma\left(1+\alpha(K)\right)\qquad\text{and}\qquad C\ge\gamma+\frac{\kappa
 \]
 \end{theorem}
 
-Throughout the section $C\ge0$ bounds the martingales, and $v$ is the value \eqref{eq:value}. By Lemma~\ref{lem:value}(a) and~(d), there is a number
+In the rest of the section $C\ge0$ bounds the martingales, and $v$ is the value \eqref{eq:value}. By Lemma~\ref{lem:value}(a) and~(d), there is a number
 \begin{equation}\label{eq:nu}
 \nu\in[0,C]\qquad\text{with}\qquad v(0,W)=-\nu\sqrt W\quad\text{for every }W>0 .
 \end{equation}

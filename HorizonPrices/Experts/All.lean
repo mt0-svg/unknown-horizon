@@ -7,7 +7,8 @@ module
 
 public import HorizonPrices.Experts.FourFive
 public import HorizonPrices.Experts.Main
+public import HorizonPrices.Experts.Many
 
 @[expose] public section
 
-/-! The five statements of `HorizonPrices.ChallengeExperts`, proved. -/
+/-! The statements of `HorizonPrices.ChallengeExperts`, proved. -/

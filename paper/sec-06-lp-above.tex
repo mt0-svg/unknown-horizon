@@ -1,6 +1,42 @@
 \section{The spaces \texorpdfstring{$\ell_p$}{l\_p}, from above}\label{sec:lpupper}
 
-This section proves Proposition~\ref{prop:omega}, except its last line, and parts (a) and (b) of Theorem~\ref{thm:classes}. By Theorem~\ref{thm:tolearner} it is enough that $\omega(D)$ bounds the martingales, which is Theorem~\ref{thm:lpupper} below.
+The price of $\ell_p$ is the root $\omega(D)$ of \eqref{eq:omega} for $D=\frac1{p-1}$. We first locate this root.
+
+\begin{proposition}\label{prop:omega}\leanmap{HorizonPrices.omega_unique, HorizonPrices.omega_one, HorizonPrices.omega_bounds, HorizonPrices.omega_sub_gamma}{HorizonPrices/Lp/Omega.lean, HorizonPrices/Lp/Exponent.lean}
+For every $D\ge1$, \eqref{eq:omega} has exactly one root, $\omega(D)$. We have $\omega(1)=\gamma$, and
+\begin{align*}
+\sqrt D<\omega(D)&<\sqrt{D-1}+\frac{\log2}{\sqrt{D-1}}&&\text{for }D>1,\\
+0\le\omega(D)-\gamma&\le(D-1)^{3/2}&&\text{for }1\le D\le2 .
+\end{align*}
+\end{proposition}
+
+Both bounds on the price of $\ell_p$ hold for classes of spaces. The upper bound needs one inequality on the norm, that of Ball, Carlen and Lieb \cite[Theorem~1]{BCL94}, and the lower bound needs copies of the spaces $\ell_q^n$ in the dual.
+
+\begin{theorem}\label{thm:classes}\leanmap{HorizonPrices.smooth_q_upper, HorizonPrices.price_le_omega, HorizonPrices.omega_le_price}{HorizonPrices/Lp/Smooth.lean, HorizonPrices/Lp/Cube.lean}
+Let $X$ be a real normed space, with dual norm $N$.
+\begin{enumerate}[label=(\alph*),nosep]
+\item Let $q\ge2$ be a real number, and suppose that for all $S,g\in X^*$
+\begin{equation}\label{eq:S}
+\left(\frac{N(S+g)^q+N(S-g)^q}2\right)^{2/q}\le N(S)^2+(q-1)\,N(g)^2 .
+\end{equation}
+Then some learner in the unit ball of $X$ has, for every $T\ge0$ and every sequence of losses, with $V_T=\sum_{t\le T}N(g_t)^2$ and $\omega=\omega(q-1)$,
+\[
+R_T\le\omega\,\sqrt{1+V_T}+\lowerconst{\omega}\,(1+V_T)^{1/4} .
+\]
+\item Let $1<p\le2$, and suppose that for all $x,y\in X$
+\begin{equation}\label{eq:C}
+\norm x^2+(p-1)\,\norm y^2\le\left(\frac{\norm{x+y}^p+\norm{x-y}^p}2\right)^{2/p} .
+\end{equation}
+Then $C(X)\le\omega\big(\frac1{p-1}\big)$.
+\item Let $2<q<\infty$, and suppose that for every $n$ there is a linear isometry from $\ell_q^n$ into $X^*$. Then $C(X)\ge\omega(q-1)$.
+\end{enumerate}
+\end{theorem}
+
+If $\frac1p+\frac1q=1$ then $q-1=\frac1{p-1}$, and the constants of the three parts are the same. In (c) isomorphic copies are not enough. The dual of $\ell_2$ contains one of every $\ell_q^n$, with constants that grow with $n$, while $C(\ell_2)=\gamma<\sqrt2<\omega(q-1)$ if $q\ge3$, by Proposition~\ref{prop:omega}.
+
+Condition \eqref{eq:S} with $q-1=D$ is stronger than condition \eqref{eq:smooth}, and it gives $\omega(D)$ in place of $\gamma\sqrt D$. This is at most $\gamma\sqrt D$: for $p=1+\frac1D$, $\omega(D)=C(\ell_p)\le\gamma\sqrt D$ by Theorems~\ref{thm:main}(c) and~\ref{thm:smooth}, since the dual norm of $\ell_p$ satisfies both conditions. So the price of $\ell_p$ is at most $\gamma$ times the constant $\sqrt D=\frac1{\sqrt{p-1}}$ of a known horizon.
+
+This section proves Proposition~\ref{prop:omega}, except its last line, and parts (a) and (b) of Theorem~\ref{thm:classes}. Part~(c) is proved in Section~\ref{sec:lplower}, and the last line of the proposition in Section~\ref{sec:exponent}. By Theorem~\ref{thm:tolearner} it is enough that $\omega(D)$ bounds the martingales, which is Theorem~\ref{thm:lpupper} below.
 
 \subsection{The potential}\label{sec:potential}
 

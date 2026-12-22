@@ -6,6 +6,8 @@ Authors: mt0-svg
 module
 
 public import HorizonPrices.Lp.Exponent
+public import HorizonPrices.Lp.Finite
+public import HorizonPrices.Lp.FiniteKnown
 public import HorizonPrices.Lp.Known
 public import HorizonPrices.Lp.Top
 

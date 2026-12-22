@@ -123,6 +123,10 @@ theorem K1_ellipsoid {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [Fin
     (hc : Convex ℝ K) (hb : Bornology.IsBounded K) (hn : K.Nontrivial) :
     bodyPrice (topDualPairing ℝ X) K = (gamma : EReal) ↔ IsEllipsoid (closure K) := sorry
 
+/-- The price of a bounded convex set with at least two points is at least `γ`, in any normed space. -/
+theorem bodyPrice_ge_gamma {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] {K : Set X} (hc : Convex ℝ K)
+    (hb : Bornology.IsBounded K) (hn : K.Nontrivial) : (gamma : EReal) ≤ bodyPrice (topDualPairing ℝ X) K := sorry
+
 /-! ## Bodies: comparison with an ellipsoid -/
 
 /-- **Comparison with an ellipsoid**: `K` in a ball of radius `b` centred at a point `z` of `K`, of half width at least `a` in

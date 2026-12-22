@@ -6,7 +6,10 @@
     "HorizonPrices.experts_limsup_gain",
     "HorizonPrices.expertPrice_eq_iff",
     "HorizonPrices.expertPrice_four_gt",
-    "HorizonPrices.expertPrice_five_gt"
+    "HorizonPrices.expertPrice_five_gt",
+    "HorizonPrices.expertPrice_le_sqrt_log",
+    "HorizonPrices.sqrt_log_le_expertPrice",
+    "HorizonPrices.expertPrice_tendsto"
   ],
   "permitted_axioms": [
     "propext",

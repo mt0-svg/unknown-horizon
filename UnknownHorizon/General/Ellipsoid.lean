@@ -217,4 +217,9 @@ theorem K1_ellipsoid {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [Fin
   exact ⟨fun h => isEllipsoid_of_quadratic hc hb' hn.nonempty h.1 h.2,
     fun h => quadratic_of_isEllipsoid hb' hn.nonempty h⟩
 
+/-- The price of a bounded convex set with at least two points is at least `γ`, in any normed space. -/
+theorem bodyPrice_ge_gamma {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] {K : Set X} (hc : Convex ℝ K)
+    (hb : Bornology.IsBounded K) (hn : K.Nontrivial) : (gamma : EReal) ≤ bodyPrice (topDualPairing ℝ X) K :=
+  (K1 hc (normed_body hb hn).1 (normed_body hb hn).2).1
+
 end UnknownHorizon

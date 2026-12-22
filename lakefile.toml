@@ -1,5 +1,5 @@
 name = "unknown-horizon"
-version = "2.0.0"
+version = "2.1.0"
 description = "Online linear optimization with an unknown horizon: the least constant C in a regret C sqrt(T) + o(sqrt(T)) on a convex set is the best constant of a martingale inequality; on a convex body it is at least gamma = 1.30693, with equality exactly for ellipsoids; on the unit ball of l_p it is the root of an explicit equation for 1 < p <= 2; for experts with costs in [0, 1] it is 2 gamma/3 for three and between 0.99 and 1 for four"
 keywords = ["math", "formal verification", "online learning", "online linear optimization", "expert advice", "martingales", "convex geometry", "inner product spaces", "l_p spaces", "potential functions"]
 license = "Apache-2.0"
